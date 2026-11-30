@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dingut, home em banners (protótipo)</title>
+<meta name="robots" content="noindex">
+<!-- Protótipo (2026-11-30, pedido do Gabriel): home no estilo de lachambredami.com.
+     v4: Bruder na mão da menina (DSC05044/05034); Pólis nítida no celular (DSC05642); Vento maior no celular (DSC05603)
+     e as duas da Vento passadas para noite com a luz acesa (noite.js); cores de base num banner que troca a base ao tocar;
+     títulos em Outfit (escolha do Gabriel, depois de testar Krona, Lexend, Sora, Jost e outras); texto corrido em Inter 300 (escolha do Gabriel); menu novo no PC (painel das luminárias) e no celular (tela cheia); Vento fora até as fotos novas;
+     nomes das luminárias com letras mais marcantes, em tamanho contido. v1 a v3 em index-v1/v2/v3.html. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Inter:wght@300;400&family=UnifrakturMaguntia&family=Monoton&family=Bagel+Fat+One&family=Fraunces:ital,opsz,wght,SOFT@1,144,600,100&family=Cinzel:wght@600&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root {
+  --branco: #fff;
+  --noite: #0d0805;              /* Noite funda, o escuro da marca */
+  --preto: #000;
+  --texto: #1b1714;
+  --cinza-escuro: #c9c1b7;
+  --degrade: linear-gradient(90deg, #521638, #b8366f 30%, #d42a4a 60%, #e3470c);  /* vinho, rubi, laranja da marca */
+  --corpo: 'Inter', system-ui, sans-serif;   /* texto corrido: Inter fina, escolha do Gabriel (leitura impecável) */
+  --corpo-peso: 300;
+  --corpo-tam: 16px;
+  --margem: clamp(20px, 4vw, 64px);
+  /* letra dos títulos: Outfit, escolhida pelo Gabriel (linha da Futura sem as pontas) */
+  --titulo: 'Outfit', sans-serif;
+  --titulo-escala: .6;
+  --titulo-linha: 1.1;
+  --titulo-espaco: .06em;
+}
+/* largas e no peso regular, parecidas com a Krona no traço: o jeito das marcas francesas de moda e perfume */
+.titulo, .cores__nome, .tudo { font-weight: 500; }   /* no médio, o peso parecido com o da Krona */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--branco); color: var(--texto); font-family: var(--corpo); font-weight: var(--corpo-peso); font-size: var(--corpo-tam); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* ---------- Aviso e cabeçalho ---------- */
+.aviso { background: var(--preto); color: var(--branco); text-align: center; font-size: 13px; letter-spacing: .01em; padding: 8px 16px; }
+.topo { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0, 0, 0, .08); transition: background .3s; }
+.menu-aberto .topo { background: #fff; }
+.topo__linha { position: relative; z-index: 2; display: flex; align-items: center; height: 64px; padding: 0 var(--margem); }
+.topo__logo img { height: 24px; width: auto; }
+.topo__menu { display: flex; gap: 34px; margin: 0 auto; }
+.topo__item { position: relative; padding: 10px 0; border: 0; background: none; color: var(--texto); font: 400 15px/1 var(--corpo); cursor: pointer; }
+.topo__item::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2, .7, .1, 1); }
+.topo__item:hover::after, .topo__item[aria-expanded="true"]::after { transform: scaleX(1); }
+.topo__icones { display: flex; align-items: center; }
+.topo__icones a, .topo__icones button { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; color: var(--texto); cursor: pointer; }
+/* hambúrguer: dois traços que viram um X */
+.topo__abrir { display: none !important; position: relative; }
+.topo__abrir span { position: absolute; left: 12px; width: 20px; height: 1.4px; background: currentColor; transition: transform .45s cubic-bezier(.2, .7, .1, 1); }
+.topo__abrir span:first-child { transform: translateY(-4px); }
+.topo__abrir span:last-child { transform: translateY(4px); }
+.topo__abrir[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
+.topo__abrir[aria-expanded="true"] span:last-child { transform: rotate(-45deg); }
+/* o fio de luz: o degradê da marca acende da esquerda para a direita quando um menu abre */
+.topo__fio { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; z-index: 3; background: var(--degrade); transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2, .7, .1, 1); pointer-events: none; }
+.menu-aberto .topo__fio { transform: scaleX(1); }
+
+/* véu escuro sobre a página quando um menu está aberto */
+.veu { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .35); opacity: 0; pointer-events: none; transition: opacity .4s; }
+.menu-aberto .veu { opacity: 1; pointer-events: auto; }
+
+/* ---------- Painel das luminárias (computador) ---------- */
+.painel { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid rgba(0, 0, 0, .08); clip-path: inset(0 0 100% 0); transition: clip-path .55s cubic-bezier(.2, .7, .1, 1); }
+.painel.aberto { clip-path: inset(0 0 0 0); }
+.painel__dentro { display: grid; grid-template-columns: 220px 1fr; gap: clamp(24px, 4vw, 64px); padding: 36px var(--margem) 44px; }
+.painel__links { list-style: none; display: grid; align-content: start; gap: 4px; }
+.painel__links a { display: inline-block; padding: 8px 0; font-size: 15px; color: var(--texto); }
+.painel__links a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.painel__pecas { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.cartao { display: block; color: var(--texto); }
+.cartao-foto { display: block; overflow: hidden; aspect-ratio: 4 / 5; background: #1a1410; }
+/* a foto "acende" ao passar o mouse: começa um pouco apagada e ganha luz */
+.cartao-foto img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.82) saturate(.9); transform: scale(1.001); transition: filter .6s ease, transform .9s cubic-bezier(.2, .7, .1, 1); }
+.cartao:hover .cartao-foto img, .cartao:focus-visible .cartao-foto img { filter: brightness(1.06) saturate(1.05); transform: scale(1.035); }
+.cartao .nome { display: flex; align-items: flex-end; height: 44px; margin-top: 6px; font-size: 30px; }   /* altura fixa: as seis letras ficam na mesma linha de base */
+.cartao .nome--nuvem { font-size: 24px; }
+.cartao .nome--polis { font-size: 26px; }
+.cartao-preco { display: block; margin-top: 4px; font-size: 13px; color: var(--cinza, #6f6861); }
+/* entrada em sequência: cada item aparece um pouco depois do anterior */
+.painel li, .gaveta [style*="--i"] { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .1, 1); transition-delay: 0s; }
+.painel.aberto li, .gaveta.aberta [style*="--i"] { opacity: 1; transform: none; transition-delay: calc(.12s + var(--i) * .05s); }
+
+/* ---------- Gaveta (celular): luz baixa ---------- */
+/* abre como luz se espalhando a partir do botão (círculo que cresce); fundo escuro, os nomes acendem um por um */
+.gaveta { position: fixed; left: 0; right: 0; top: var(--topo-fim, 92px); bottom: 0; z-index: 25; background: var(--noite); color: #fff; overflow-y: auto; overscroll-behavior: contain;
+  clip-path: circle(0 at var(--cx, 90%) var(--cy, 0)); transition: clip-path .85s cubic-bezier(.6, 0, .2, 1); }
+.gaveta.aberta { clip-path: circle(160% at var(--cx, 90%) var(--cy, 0)); }
+/* a foto da luminária acesa no momento, por trás dos nomes */
+.gaveta__luz { position: absolute; left: 0; right: 0; top: 0; height: 640px; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 30%, transparent 92%); mask-image: linear-gradient(#000 30%, transparent 92%); }
+.gaveta__luz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; opacity: 0; transform: scale(1.06); transition: opacity 1s ease, transform 2.4s cubic-bezier(.2, .7, .1, 1); }
+.gaveta__luz img.ativa { opacity: .5; transform: none; }
+.gaveta__luz::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 8, 5, .85), rgba(13, 8, 5, .2) 75%); }
+.gaveta__dentro { position: relative; display: flex; flex-direction: column; min-height: 100%; padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); }
+.gaveta__rotulo { font-size: 13px; color: rgba(255, 255, 255, .6); }
+.gaveta__nomes { list-style: none; margin-top: 10px; }
+.gaveta__nome { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 58px; color: rgba(255, 255, 255, .32); transition: color .6s ease; }
+.gaveta__nome.ativa { color: #fff; }
+.gaveta__nome .nome { font-size: 46px; line-height: 1.12; }
+.gaveta__nome .nome--nuvem { font-size: 36px; }
+.gaveta__nome .nome--polis { font-size: 38px; }
+.gaveta__preco { font-size: 13px; color: rgba(255, 255, 255, .85); opacity: 0; transform: translateX(-6px); transition: opacity .5s, transform .6s cubic-bezier(.2, .7, .1, 1); white-space: nowrap; }
+.gaveta__nome.ativa .gaveta__preco { opacity: 1; transform: none; }
+/* seções em pílulas de vidro (sem borda, como as do site) */
+.gaveta__secoes { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.gaveta__secoes a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: rgba(255, 255, 255, .1); backdrop-filter: blur(10px); color: #fff;
+  font-family: var(--titulo); font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.gaveta__pequenos { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin-top: 26px; }
+.gaveta__pequenos a { display: block; padding: 11px 0; font-size: 15px; color: rgba(255, 255, 255, .78); }
+.gaveta__pe { display: flex; gap: 24px; margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 14px; }
+.gaveta__pe a { padding: 10px 0; color: rgba(255, 255, 255, .6); }
+.gaveta [style*="--i"] { transition-delay: 0s; }
+.gaveta.aberta [style*="--i"] { transition-delay: calc(.28s + var(--i) * .06s); }
+/* com a gaveta aberta, o cabeçalho também vai para o escuro: uma peça só */
+.menu-celular .topo { background: var(--noite); border-bottom-color: transparent; }
+.menu-celular .topo__logo img { filter: invert(1); }
+.menu-celular .topo__icones a, .menu-celular .topo__icones button { color: #fff; }
+.topo, .topo__logo img, .topo__icones a, .topo__icones button { transition: background .5s, color .5s, filter .5s; }
+.menu-aberto { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .painel, .gaveta, .topo__fio, .veu, .painel li, .gaveta [style*="--i"], .gaveta__luz img, .gaveta__nome, .gaveta__preco, .topo__abrir span { transition: none !important; }
+}
+
+/* ---------- Botões ---------- */
+.botao { display: inline-block; margin-top: 24px; padding: 13px 26px; border-radius: 999px; background: var(--branco); color: var(--preto); font: 400 15px/1 var(--corpo); letter-spacing: .02em; transition: opacity .2s; }
+.botao:hover { opacity: .85; }
+
+/* ---------- Banner: foto de ponta a ponta, texto por cima ---------- */
+.banner { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - 98px); overflow: hidden; color: var(--branco); }
+.banner > picture, .banner > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 821px) {
+  /* tela larga: a faixa fica com no mínimo metade da largura de altura (corta menos a foto) e o recorte mira a luminária (--foco em cada faixa) */
+  .banner, .cores { min-height: max(calc(100svh - 98px), 48vw); }
+  .banner > picture img { object-position: var(--foco, center); }
+}
+@media (min-width: 821px) {
+  /* tela larga: a faixa fica no mínimo com metade da largura de altura (corta menos a foto) e o recorte mira a luminária (--foco em cada faixa) */
+  .banner, .cores { min-height: max(calc(100svh - 98px), 48vw); }
+  .banner > picture img { object-position: var(--foco, center); }
+}
+.banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .64), rgba(0, 0, 0, .2) 40%, transparent 62%); }
+.banner__texto { position: relative; z-index: 1; padding: 0 var(--margem) clamp(36px, 6vw, 72px); max-width: 720px; }
+.banner--dir { justify-content: flex-end; text-align: right; }
+.banner--dir .apoio { margin-left: auto; }
+.titulo { text-wrap: balance; font-family: var(--titulo); font-weight: 500; font-size: calc(clamp(44px, 5.4vw, 84px) * var(--titulo-escala)); line-height: var(--titulo-linha); letter-spacing: var(--titulo-espaco); text-transform: uppercase; }
+/* títulos sempre no peso regular (400), nem negrito nem fino: pedido do Gabriel */
+.apoio { margin-top: 12px; max-width: 40ch; font-size: 1em; }
+.preco { margin-top: 8px; font-size: 15px; }
+
+/* o nome de cada peça: uma letra com personalidade, em tamanho contido */
+.nome { font-weight: 400; line-height: 1; }
+.nome--bruder { font-family: 'UnifrakturMaguntia', serif; font-size: clamp(54px, 6vw, 92px); }
+.nome--nuvem  { font-family: 'Monoton', sans-serif; font-size: clamp(42px, 4.8vw, 74px); letter-spacing: .02em; }
+.nome--puffy  { font-family: 'Bagel Fat One', sans-serif; font-size: clamp(50px, 5.6vw, 86px); }
+.nome--mellow { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-variation-settings: 'SOFT' 100, 'opsz' 144; font-size: clamp(52px, 5.8vw, 90px); letter-spacing: -.02em; }
+.nome--polis  { font-family: 'Cinzel', serif; font-weight: 600; font-size: clamp(46px, 5.2vw, 80px); letter-spacing: .06em; }
+.nome--vento  { font-family: 'Yellowtail', cursive; font-size: clamp(58px, 6.4vw, 98px); line-height: 1.1; }
+
+/* ---------- Cores de base: a Bruder acesa troca de base ao tocar ---------- */
+.cores { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; min-height: calc(100svh - 98px); overflow: hidden; color: var(--branco);
+  background: linear-gradient(90deg, #120d09 0%, #2a2018 55%, #3b3026 100%); }
+.cores__fotos { position: relative; align-self: stretch; }
+.cores__fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; opacity: 0; transition: opacity .9s ease;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 28%); mask-image: linear-gradient(to right, transparent, #000 28%); }
+.cores__fotos img.ativa { opacity: 1; }
+.cores__texto { position: relative; z-index: 1; padding: 64px var(--margem); }
+.cores__nome { margin-top: 28px; font-family: var(--titulo); font-size: calc(clamp(40px, 4.6vw, 72px) * var(--titulo-escala)); line-height: 1; text-transform: uppercase; letter-spacing: var(--titulo-espaco); color: var(--cor, #fff); transition: color .6s; min-height: 1em; }
+.cores__bolas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; list-style: none; }
+.cores__bolas button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--b); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); transition: transform .25s, box-shadow .25s; }
+.cores__bolas button[aria-pressed="true"] { transform: scale(1.12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 0 0 3px #120d09, 0 0 0 4px rgba(255, 255, 255, .85); }
+
+/* ---------- Ver tudo ---------- */
+.tudo { display: block; background: var(--degrade); color: var(--branco); text-align: center; padding: clamp(36px, 5vw, 60px) 16px; font-family: var(--titulo); font-size: calc(clamp(36px, 4.4vw, 64px) * var(--titulo-escala)); line-height: 1.05; text-transform: uppercase; letter-spacing: var(--titulo-espaco); }
+.tudo span { display: inline-block; transition: transform .4s ease; }
+.tudo:hover span { transform: translateX(6px); }
+
+.rodape { background: var(--preto); color: var(--cinza-escuro); display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center; padding: 48px var(--margem); font-size: 14px; }
+.rodape img { height: 22px; width: auto; filter: invert(1); }
+.rodape nav { display: flex; gap: 8px 24px; flex-wrap: wrap; }
+.rodape nav a { padding: 8px 0; }
+
+
+/* ---------- A luz acende uma vez, ao abrir ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .banner--abre picture img { animation: acende 2.6s cubic-bezier(.3, 0, .2, 1) .15s both; }
+  .banner--abre .banner__texto { animation: surge 1.4s ease 1.2s both; }
+}
+@keyframes acende { from { filter: brightness(.12); } 50% { filter: brightness(.55); } to { filter: none; } }
+@keyframes surge { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Celular ---------- */
+@media (max-width: 820px) {
+  .topo__linha { height: 56px; }
+  .topo__logo img { height: 21px; }
+  .topo__menu { display: none; }
+  .topo__icones { margin-left: auto; margin-right: -10px; }
+  .topo__abrir { display: grid !important; }
+  .painel { display: none; }
+  .aviso { font-size: 12px; }
+
+  .banner { min-height: calc(100svh - 92px); }
+  .banner::after { background: linear-gradient(to top, rgba(0, 0, 0, .72), rgba(0, 0, 0, .25) 34%, transparent 52%); }
+  .banner--dir { justify-content: flex-start; text-align: left; }
+  .banner--dir .apoio { margin-left: 0; }
+  .banner__texto { padding: 0 20px 40px; }
+  .apoio { font-size: .95em; }
+  #nuvem picture img { object-position: 22% center; }
+  #polis picture img { object-position: 32% center; }
+
+  .cores { grid-template-columns: 1fr; min-height: 0; background: #1c1510; }
+  .cores__fotos { aspect-ratio: 4 / 5; order: -1; }
+  .cores__fotos img { -webkit-mask-image: linear-gradient(to top, transparent, #000 22%); mask-image: linear-gradient(to top, transparent, #000 22%); }
+  .cores__texto { padding: 0 20px 56px; margin-top: -40px; }
+  .cores__nome { margin-top: 20px; }
+
+}
+</style>
+</head>
+<body>
+
+<p class="aviso">Leve 2 luminárias: 5% de desconto e frete grátis</p>
+<header class="topo" id="topo">
+  <div class="topo__linha">
+    <a class="topo__logo" href="#" aria-label="Dingut, início"><img src="logo.svg" alt="Dingut" width="1174" height="456"></a>
+    <nav class="topo__menu" aria-label="Principal">
+      <button class="topo__item topo__item--abre" aria-expanded="false" aria-controls="painel">Luminárias</button>
+      <a class="topo__item" href="#cores">Cores</a>
+      <a class="topo__item" href="#parte">A Dingut</a>
+      <a class="topo__item" href="#">Para empresas</a>
+    </nav>
+    <div class="topo__icones">
+      <a href="#" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+      <a href="#" aria-label="Sacola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+      <button class="topo__abrir" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
+    </div>
+  </div>
+  <span class="topo__fio" aria-hidden="true"></span>
+
+  <!-- Menu do computador: painel das luminárias -->
+  <div class="painel" id="painel" hidden>
+    <div class="painel__dentro">
+      <ul class="painel__links">
+        <li style="--i:0"><a href="#">Todas as luminárias</a></li>
+        <li style="--i:1"><a href="#cores">Seis cores de base</a></li>
+        <li style="--i:2"><a href="#">Tamanho Mini</a></li>
+        <li style="--i:3"><a href="#">Para empresas</a></li>
+      </ul>
+      <ul class="painel__pecas">
+        <li style="--i:0"><a class="cartao" href="#"><span class="cartao-foto"><img src="fotos/menu/bruder.webp" alt=""></span><span class="nome nome--bruder">Bruder</span><span class="cartao-preco">R$ 288 no pix</span></a></li>
+        <li style="--i:1"><a class="cartao" href="#"><span class="cartao-foto"><img src="fotos/menu/nuvem.webp" alt=""></span><span class="nome nome--nuvem">Nuvem</span><span class="cartao-preco">R$ 180 no pix</span></a></li>
+        <li style="--i:2"><a class="cartao" href="#"><span class="cartao-foto"><img src="fotos/menu/puffy.webp" alt=""></span><span class="nome nome--puffy">Puffy</span><span class="cartao-preco">R$ 288 no pix</span></a></li>
+        <li style="--i:3"><a class="cartao" href="#"><span class="cartao-foto"><img src="fotos/menu/mellow.webp" alt=""></span><span class="nome nome--mellow">Mellow</span><span class="cartao-preco">R$ 288 no pix</span></a></li>
+        <li style="--i:4"><a class="cartao" href="#"><span class="cartao-foto"><img src="fotos/menu/polis.webp" alt=""></span><span class="nome nome--polis">Pólis</span><span class="cartao-preco">R$ 180 no pix</span></a></li>
+        <li style="--i:5"><a class="cartao" href="#"><span class="cartao-foto"><img src="fotos/menu/vento.webp" alt=""></span><span class="nome nome--vento">Vento</span><span class="cartao-preco">R$ 180 no pix</span></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- Menu do celular: tela cheia (fora do cabeçalho: o desfoque dele prenderia a gaveta) -->
+<div class="gaveta" id="gaveta" hidden>
+  <div class="gaveta__luz" aria-hidden="true">
+    <img data-k="bruder" src="fotos/menu/bruder.webp" alt="" class="ativa">
+    <img data-k="nuvem" src="fotos/menu/nuvem.webp" alt="">
+    <img data-k="puffy" src="fotos/menu/puffy.webp" alt="">
+    <img data-k="mellow" src="fotos/menu/mellow.webp" alt="">
+    <img data-k="polis" src="fotos/menu/polis.webp" alt="">
+    <img data-k="vento" src="fotos/menu/vento.webp" alt="">
+  </div>
+  <nav class="gaveta__dentro" aria-label="Menu">
+    <p class="gaveta__rotulo" style="--i:0">Luminárias</p>
+    <ul class="gaveta__nomes">
+      <li style="--i:1"><a class="gaveta__nome ativa" data-k="bruder" href="#"><span class="nome nome--bruder">Bruder</span><span class="gaveta__preco">R$ 288 no pix</span></a></li>
+      <li style="--i:2"><a class="gaveta__nome" data-k="nuvem" href="#"><span class="nome nome--nuvem">Nuvem</span><span class="gaveta__preco">R$ 180 no pix</span></a></li>
+      <li style="--i:3"><a class="gaveta__nome" data-k="puffy" href="#"><span class="nome nome--puffy">Puffy</span><span class="gaveta__preco">R$ 288 no pix</span></a></li>
+      <li style="--i:4"><a class="gaveta__nome" data-k="mellow" href="#"><span class="nome nome--mellow">Mellow</span><span class="gaveta__preco">R$ 288 no pix</span></a></li>
+      <li style="--i:5"><a class="gaveta__nome" data-k="polis" href="#"><span class="nome nome--polis">Pólis</span><span class="gaveta__preco">R$ 180 no pix</span></a></li>
+      <li style="--i:6"><a class="gaveta__nome" data-k="vento" href="#"><span class="nome nome--vento">Vento</span><span class="gaveta__preco">R$ 180 no pix</span></a></li>
+    </ul>
+    <ul class="gaveta__secoes" style="--i:8">
+      <li><a href="#">Todas</a></li>
+      <li><a href="#cores">Cores</a></li>
+      <li><a href="#parte">A Dingut</a></li>
+      <li><a href="#">Para empresas</a></li>
+    </ul>
+    <ul class="gaveta__pequenos" style="--i:9">
+      <li><a href="#">Envio e prazos</a></li>
+      <li><a href="#">Garantia</a></li>
+      <li><a href="#">Dúvidas</a></li>
+      <li><a href="#">Contato</a></li>
+    </ul>
+    <div class="gaveta__pe" style="--i:10">
+      <a href="#">Entrar</a>
+      <a href="#">Instagram</a>
+    </div>
+  </nav>
+</div>
+<div class="veu" aria-hidden="true"></div>
+
+<main>
+  <!-- Bruder vermelha: alguém acende a luminária embaixo da escada -->
+  <section class="banner banner--abre" style="--foco: 58% 42%">
+    <picture>
+      <source media="(max-width: 820px)" srcset="fotos/real/DSC05491-0.jpg">
+      <img src="fotos/real/DSC05487-0.jpg" alt="Uma mulher acende a Bruder de base vermelha em cima do toca-discos, embaixo da escada">
+    </picture>
+    <div class="banner__texto">
+      <h1 class="titulo">Luz baixa,<br>conversa longa</h1>
+      <p class="apoio">Luminárias de mesa desenhadas parte a parte. Na foto, a Bruder de base vermelha.</p>
+      <a class="botao" href="#bruder">Ver as luminárias</a>
+    </div>
+  </section>
+
+  <!-- Nuvem: a do gato -->
+  <section class="banner" id="nuvem" style="--foco: 63% 50%">
+    <picture>
+      <source media="(max-width: 820px)" srcset="fotos/real/DSC05375-0.jpg">
+      <img src="fotos/real/DSC05386-0.jpg" alt="Nuvem acesa numa mesa à noite, um gato olhando para a luz">
+    </picture>
+    <div class="banner__texto">
+      <h2 class="nome nome--nuvem">Nuvem</h2>
+      <p class="apoio">Duas curvas e dezenas de linhas finas. Tamanho Mini, cabe na mesa de cabeceira.</p>
+      <p class="preco">R$ 180 no pix</p>
+      <a class="botao" href="#">Escolher a cor</a>
+    </div>
+  </section>
+
+  <!-- Puffy: a da cozinha -->
+  <section class="banner banner--dir" style="--foco: 60% 58%">
+    <picture>
+      <source media="(max-width: 820px)" srcset="fotos/real/DSC05456-0.jpg">
+      <img src="fotos/real/DSC05462.jpg" alt="Puffy acesa no balcão da cozinha enquanto uma mulher cozinha ao fundo">
+    </picture>
+    <div class="banner__texto">
+      <h2 class="nome nome--puffy">Puffy</h2>
+      <p class="apoio">Três bolhas empilhadas, com linhas soltas que a luz desenha por dentro.</p>
+      <p class="preco">R$ 288 no pix</p>
+      <a class="botao" href="#">Escolher a cor</a>
+    </div>
+  </section>
+
+  <!-- Bruder azul-escura: na mão da menina, no jardim -->
+  <section class="banner banner--dir" id="bruder" style="--foco: 50% 30%">
+    <picture>
+      <source media="(max-width: 820px)" srcset="fotos/real/DSC05034.jpg">
+      <img src="fotos/real/DSC05044.jpg" alt="Uma menina segura a Bruder de base azul-escura acesa, no jardim, ao entardecer">
+    </picture>
+    <div class="banner__texto">
+      <h2 class="nome nome--bruder">Bruder</h2>
+      <p class="apoio">Irmão, em alemão. O difusor em anéis finos espalha a luz por igual.</p>
+      <p class="preco">R$ 288 no pix</p>
+      <a class="botao" href="#">Escolher a cor</a>
+    </div>
+  </section>
+
+  <!-- Mellow: a da varanda de dia -->
+  <section class="banner" style="--foco: 38% 60%">
+    <picture>
+      <source media="(max-width: 820px)" srcset="fotos/real/DSC05509-0.jpg">
+      <img src="fotos/real/DSC05522.jpg" alt="Mellow de base verde acesa na varanda, de dia, com o jardim ao fundo">
+    </picture>
+    <div class="banner__texto">
+      <h2 class="nome nome--mellow">Mellow</h2>
+      <p class="apoio">Três bolhas lisas e macias. Acesa também de dia.</p>
+      <p class="preco">R$ 288 no pix</p>
+      <a class="botao" href="#">Escolher a cor</a>
+    </div>
+  </section>
+
+  <!-- Cores de base: a Bruder acesa troca de base -->
+  <section class="cores" id="cores">
+    <div class="cores__texto">
+      <h2 class="titulo">Seis cores de base</h2>
+      <p class="apoio">O difusor é sempre o mesmo. Toque numa cor para ver a Bruder com ela.</p>
+      <p class="cores__nome" aria-live="polite">Vermelho</p>
+      <ul class="cores__bolas">
+        <li><button style="--b:#9a2a24" data-cor="vermelho" data-nome="Vermelho" aria-pressed="true" aria-label="Vermelho"></button></li>
+        <li><button style="--b:#26365a" data-cor="azul-escuro" data-nome="Azul-escuro" aria-pressed="false" aria-label="Azul-escuro"></button></li>
+        <li><button style="--b:#c8b596" data-cor="bege" data-nome="Bege" aria-pressed="false" aria-label="Bege"></button></li>
+        <li><button style="--b:#2b2927" data-cor="preto" data-nome="Preto" aria-pressed="false" aria-label="Preto"></button></li>
+        <li><button style="--b:#c9962e" data-cor="amarelo" data-nome="Amarelo" aria-pressed="false" aria-label="Amarelo"></button></li>
+        <li><button style="--b:#3f5a43" data-cor="verde" data-nome="Verde" aria-pressed="false" aria-label="Verde"></button></li>
+      </ul>
+    </div>
+    <div class="cores__fotos">
+      <img class="ativa" data-cor="vermelho" src="fotos/noite-vermelho.webp" alt="Bruder acesa com base vermelha">
+      <img data-cor="azul-escuro" src="fotos/noite-azul-escuro.webp" alt="Bruder acesa com base azul-escura">
+      <img data-cor="bege" src="fotos/noite-bege.webp" alt="Bruder acesa com base bege">
+      <img data-cor="preto" src="fotos/noite-preto.webp" alt="Bruder acesa com base preta">
+      <img data-cor="amarelo" src="fotos/noite-amarelo.webp" alt="Bruder acesa com base amarela">
+      <img data-cor="verde" src="fotos/noite-verde.webp" alt="Bruder acesa com base verde">
+    </div>
+  </section>
+
+  <!-- Pólis: a do rádio e da poltrona -->
+  <section class="banner" id="polis" style="--foco: 57% 60%">
+    <picture>
+      <source media="(max-width: 820px)" srcset="fotos/real/DSC05642.jpg">
+      <img src="fotos/real/DSC05639.jpg" alt="Pólis de base preta acesa num móvel de madeira ao lado da poltrona, à noite">
+    </picture>
+    <div class="banner__texto">
+      <h2 class="nome nome--polis">Pólis</h2>
+      <p class="apoio">Um cilindro em caneluras, como uma coluna. Tamanho Mini.</p>
+      <p class="preco">R$ 180 no pix</p>
+      <a class="botao" href="#">Escolher a cor</a>
+    </div>
+  </section>
+
+  <!-- Vento: saiu até as fotos novas (pedido do Gabriel, 2026-11-30); a faixa antiga está em index-v6.html -->
+
+  <!-- Bruder amarela na bancada: o processo -->
+  <section class="banner banner--dir" id="parte" style="--foco: 33% 60%">
+    <picture>
+      <source media="(max-width: 820px)" srcset="fotos/real/DSC05753-0.jpg">
+      <img src="fotos/real/DSC05785.jpg" alt="Bruder de base amarela acesa na bancada de trabalho, entre ferramentas, sob luz rosa">
+    </picture>
+    <div class="banner__texto">
+      <h2 class="titulo">Desenhadas parte a parte</h2>
+      <p class="apoio">Base, difusor, interruptor e fio pensados um a um, em Presidente Prudente, por dois irmãos.</p>
+      <a class="botao" href="#">Conhecer a Dingut</a>
+    </div>
+  </section>
+
+  <a class="tudo" href="#"><span>Ver todas as luminárias</span></a>
+</main>
+
+<footer class="rodape">
+  <img src="logo.svg" alt="Dingut" width="1174" height="456">
+  <nav aria-label="Rodapé"><a href="#">Envio e prazos</a><a href="#">Garantia</a><a href="#">Dúvidas</a><a href="#">Contato</a></nav>
+</footer>
+
+<script>
+  // Menus (protótipo): painel das luminárias no computador, gaveta de tela cheia no celular
+  (function () {
+    var corpo = document.body, topo = document.getElementById('topo'), painel = document.getElementById('painel'),
+        gaveta = document.getElementById('gaveta'), botaoPainel = topo.querySelector('.topo__item--abre'),
+        botaoGaveta = topo.querySelector('.topo__abrir'), veu = document.querySelector('.veu'), espera = null;
+    function abre(el, botao, classe) {
+      clearTimeout(el._fecha); el.hidden = false;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add(classe); }); });
+      botao.setAttribute('aria-expanded', 'true'); corpo.classList.add('menu-aberto');
+    }
+    function fecha(el, botao, classe) {
+      if (el.hidden) return;
+      el.classList.remove(classe); botao.setAttribute('aria-expanded', 'false'); corpo.classList.remove('menu-aberto');
+      el._fecha = setTimeout(function () { el.hidden = true; }, 900);
+    }
+    // computador: abre ao clicar ou ao parar o mouse em "Luminárias"; fecha ao sair do cabeçalho
+    botaoPainel.addEventListener('click', function () { painel.hidden || !painel.classList.contains('aberto') ? abre(painel, botaoPainel, 'aberto') : fecha(painel, botaoPainel, 'aberto'); });
+    botaoPainel.addEventListener('mouseenter', function () { espera = setTimeout(function () { abre(painel, botaoPainel, 'aberto'); }, 140); });
+    botaoPainel.addEventListener('mouseleave', function () { clearTimeout(espera); });
+    topo.querySelectorAll('.topo__menu a').forEach(function (a) { a.addEventListener('mouseenter', function () { fecha(painel, botaoPainel, 'aberto'); }); });
+    topo.addEventListener('mouseleave', function () { clearTimeout(espera); fecha(painel, botaoPainel, 'aberto'); });
+    // celular: hambúrguer abre e fecha a gaveta
+    botaoGaveta.addEventListener('click', function () {
+      gaveta.style.setProperty('--topo-fim', topo.getBoundingClientRect().bottom + 'px');
+      if (gaveta.classList.contains('aberta')) { fecha(gaveta, botaoGaveta, 'aberta'); corpo.classList.remove('menu-celular'); botaoGaveta.setAttribute('aria-label', 'Abrir menu'); }
+      else {
+        var r = botaoGaveta.getBoundingClientRect(), fim = topo.getBoundingClientRect().bottom;
+        gaveta.style.setProperty('--cx', (r.left + r.width / 2) + 'px'); gaveta.style.setProperty('--cy', (r.top + r.height / 2 - fim) + 'px');
+        abre(gaveta, botaoGaveta, 'aberta'); corpo.classList.add('menu-celular'); botaoGaveta.setAttribute('aria-label', 'Fechar menu');
+      }
+    });
+    // nomes que acendem um por um; tocar (ou passar o dedo) num nome acende ele e para a sequência
+    var nomes = gaveta.querySelectorAll('.gaveta__nome'), luzes = gaveta.querySelectorAll('.gaveta__luz img'), vez = 0, ciclo = null;
+    var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function acende(n) {
+      vez = n;
+      nomes.forEach(function (x, k) { x.classList.toggle('ativa', k === n); });
+      luzes.forEach(function (f) { f.classList.toggle('ativa', f.dataset.k === nomes[n].dataset.k); });
+    }
+    function para() { clearInterval(ciclo); ciclo = null; }
+    nomes.forEach(function (x, k) {
+      ['touchstart', 'mouseenter', 'focus'].forEach(function (ev) { x.addEventListener(ev, function () { para(); acende(k); }, { passive: true }); });
+    });
+    gaveta.addEventListener('transitionend', function (e) {
+      if (e.target !== gaveta || e.propertyName !== 'clip-path') return;
+      if (gaveta.classList.contains('aberta') && !ciclo && !calmo) ciclo = setInterval(function () { acende((vez + 1) % nomes.length); }, 1900);
+      if (!gaveta.classList.contains('aberta')) { para(); acende(0); }
+    });
+    // véu, Esc e links fecham tudo
+    function fechaTudo() { fecha(painel, botaoPainel, 'aberto'); fecha(gaveta, botaoGaveta, 'aberta'); corpo.classList.remove('menu-celular'); botaoGaveta.setAttribute('aria-label', 'Abrir menu'); }
+    veu.addEventListener('click', fechaTudo);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaTudo(); });
+    document.querySelectorAll('.painel a, .gaveta a').forEach(function (a) { a.addEventListener('click', fechaTudo); });
+  })();
+
+  // Cores de base: tocar numa bolinha troca a base da Bruder; sem toque, passa sozinho devagar
+  (function () {
+    var sec = document.getElementById('cores'), bolas = sec.querySelectorAll('.cores__bolas button'),
+        fotos = sec.querySelectorAll('.cores__fotos img'), nome = sec.querySelector('.cores__nome'), i = 0, tempo = null;
+    function mostra(n) {
+      i = n;
+      bolas.forEach(function (x, k) { x.setAttribute('aria-pressed', k === n); });
+      fotos.forEach(function (f) { f.classList.toggle('ativa', f.dataset.cor === bolas[n].dataset.cor); });
+      nome.textContent = bolas[n].dataset.nome;
+      sec.style.setProperty('--cor', 'color-mix(in srgb, ' + bolas[n].style.getPropertyValue('--b') + ' 55%, #fff)');
+    }
+    bolas.forEach(function (x, k) { x.addEventListener('click', function () { clearInterval(tempo); tempo = null; mostra(k); }); });
+    mostra(0);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      tempo = setInterval(function () { mostra((i + 1) % bolas.length); }, 3200);
+    }
+  })();
+</script>
+
+</body>
+</html>

@@ -389,11 +389,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   clip-path: circle(0 at var(--bx, 90%) var(--by, 0)); transition: clip-path .8s cubic-bezier(.6, 0, .2, 1); }
 .busca.aberta { clip-path: circle(150vmax at var(--bx, 90%) var(--by, 0)); }
 .busca-aberta .veu { opacity: 1; pointer-events: auto; }
-.busca__forma { position: relative; display: flex; align-items: center; gap: 14px; padding: 26px var(--margem) 20px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
-.busca__lupa { flex: none; color: rgba(255, 255, 255, .6); }
-/* o campo: grande, na letra dos títulos, sem caixa (só o fio de baixo da forma) */
+.busca__forma { position: relative; display: flex; align-items: center; gap: 12px; padding: 18px var(--margem) 14px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.busca__lupa { flex: none; width: 18px; height: 18px; color: rgba(255, 255, 255, .6); }
+/* o campo: discreto, na letra do texto, sem caixa (só o fio de baixo da forma) */
 .busca__campo { flex: 1; min-width: 0; height: 52px; border: 0; background: none; color: #fff; outline: none; -webkit-appearance: none; appearance: none;
-  font-family: var(--titulo); font-weight: 500; font-size: clamp(22px, 2.6vw, 34px); letter-spacing: .04em; text-transform: uppercase; }
+  font: 300 18px var(--corpo); letter-spacing: .01em; }
 .busca__campo::placeholder { color: rgba(255, 255, 255, .3); }
 .busca__campo::-webkit-search-cancel-button { display: none; }
 .busca__limpar { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; cursor: pointer; }
@@ -425,7 +425,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 820px) {
   .busca { bottom: 0; max-height: none; }
   .busca__forma { padding: 16px 20px 14px; gap: 10px; }
-  .busca__campo { font-size: 19px; letter-spacing: .03em; }
+  .busca__campo { height: 44px; font-size: 16px; }   /* 16 px: o iPhone não dá zoom no campo */
   .busca__corpo { padding: 18px 20px 28px; }
   .busca__pecas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }

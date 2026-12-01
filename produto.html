@@ -506,6 +506,24 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .fim__nomes .nome--polis { font-size: 38px; }
 
 }
+
+/* ---------- Teste das faixas (protótipo, 01/12): botão no canto troca entre as duas versões ----------
+   A (atual): foto de ponta a ponta, 890 px de altura até 1920 e formato 1920 × 890 acima disso.
+   B: a foto fica em 1920 × 1080 (16:9; em telas menores, a mesma proporção) e, nas telas mais largas, some aos poucos nas laterais. */
+@media (min-width: 821px) {
+  html.faixas-b .banner, html.faixas-b .cores { min-height: calc(min(100vw, 1920px) * .5625); }
+  html.faixas-b .banner--abre { min-height: min(calc(min(100vw, 1920px) * .5625), calc(100svh - 98px)); }
+  html.faixas-b .banner > picture { left: 50%; right: auto; width: min(100%, 1920px); transform: translateX(-50%); }
+}
+@media (min-width: 1921px) {
+  html.faixas-b .banner > picture { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+  html.faixas-b .banner { background: #000; }
+}
+.troca-faixas { position: fixed; left: 16px; bottom: 16px; z-index: 70; display: none; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20, 16, 14, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font: 400 13px/1 var(--corpo); color: #fff; box-shadow: 0 8px 30px rgba(0, 0, 0, .4); }
+.troca-faixas span { padding: 0 8px 0 10px; color: rgba(255, 255, 255, .55); }
+.troca-faixas button { height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: rgba(255, 255, 255, .7); font: inherit; cursor: pointer; transition: background .3s, color .3s; }
+.troca-faixas button[aria-pressed="true"] { background: rgba(255, 255, 255, .16); color: #fff; }
+@media (min-width: 821px) { .troca-faixas { display: flex; } }
 /* ---------- Página da luminária ---------- */
 /* --lado (da moldura): a margem da página; acima de 1920 px o conteúdo fica numa coluna de 1920 */
 .prod { color: #fff; }
@@ -1110,6 +1128,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 </footer>
 
 <script>
+  // Teste das faixas: A (ponta a ponta) ou B (1920 × 1080 com as laterais sumindo); a escolha fica guardada neste navegador
+  (function () {
+    var raiz = document.documentElement, guarda = function (v) { try { localStorage.setItem("dg-faixas", v); } catch (e) {} };
+    var v = "a"; try { v = localStorage.getItem("dg-faixas") || "a"; } catch (e) {}
+    var caixa = document.createElement("div"); caixa.className = "troca-faixas"; caixa.setAttribute("role", "group"); caixa.setAttribute("aria-label", "Versão das faixas");
+    caixa.innerHTML = "<span>Faixas</span><button type=\"button\" data-v=\"a\">Ponta a ponta</button><button type=\"button\" data-v=\"b\">1920 com fade</button>";
+    function aplica(x) { v = x; raiz.classList.toggle("faixas-b", x === "b"); caixa.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === x); }); }
+    caixa.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { aplica(b.dataset.v); guarda(v); } });
+    document.body.appendChild(caixa); aplica(v);
+  })();
+
 
   // Quem está navegando pelo teclado (só aí o foco muda de lugar sozinho ao abrir e fechar janelas)
   addEventListener('keydown', function (e) { if (e.key === 'Tab') window.dgTeclado = true; });

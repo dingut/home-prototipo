@@ -509,15 +509,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* ---------- Teste das faixas (protótipo, 01/12): botão no canto troca entre as duas versões ----------
    A (atual): foto de ponta a ponta, 890 px de altura até 1920 e formato 1920 × 890 acima disso.
-   B: a foto fica em 1920 × 1080 (16:9; em telas menores, a mesma proporção) e, nas telas mais largas, some aos poucos nas laterais. */
+   B: a foto fica inteira em 1920 × 1080 (16:9; em telas menores, a mesma proporção); nas telas mais largas, para fora dela, uma cópia desfocada da própria foto continua a cena e some até a borda. */
 @media (min-width: 821px) {
   html.faixas-b .banner, html.faixas-b .cores { min-height: calc(min(100vw, 1920px) * .5625); }
   html.faixas-b .banner--abre { min-height: min(calc(min(100vw, 1920px) * .5625), calc(100svh - 98px)); }
   html.faixas-b .banner > picture { left: 50%; right: auto; width: min(100%, 1920px); transform: translateX(-50%); }
 }
+.banner__eco { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 960px), #000 calc(50% + 960px), transparent); mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 960px), #000 calc(50% + 960px), transparent); }
+.banner__eco img { width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, center); filter: blur(46px) brightness(.72) saturate(1.15); transform: scale(1.12); }
 @media (min-width: 1921px) {
-  html.faixas-b .banner > picture { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
   html.faixas-b .banner { background: #000; }
+  html.faixas-b .banner__eco { display: block; }
+  /* a borda da foto nítida se dissolve no desfoque, sem linha de corte */
+  html.faixas-b .banner > picture { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 }
 .troca-faixas { position: fixed; left: 16px; bottom: 16px; z-index: 70; display: none; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20, 16, 14, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font: 400 13px/1 var(--corpo); color: #fff; box-shadow: 0 8px 30px rgba(0, 0, 0, .4); }
 .troca-faixas span { padding: 0 8px 0 10px; color: rgba(255, 255, 255, .55); }
@@ -876,8 +881,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var raiz = document.documentElement, guarda = function (v) { try { localStorage.setItem("dg-faixas", v); } catch (e) {} };
     var v = "a"; try { v = localStorage.getItem("dg-faixas") || "a"; } catch (e) {}
     var caixa = document.createElement("div"); caixa.className = "troca-faixas"; caixa.setAttribute("role", "group"); caixa.setAttribute("aria-label", "Versão das faixas");
-    caixa.innerHTML = "<span>Faixas</span><button type=\"button\" data-v=\"a\">Ponta a ponta</button><button type=\"button\" data-v=\"b\">1920 com fade</button>";
-    function aplica(x) { v = x; raiz.classList.toggle("faixas-b", x === "b"); caixa.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === x); }); }
+    caixa.innerHTML = "<span>Faixas</span><button type=\"button\" data-v=\"a\">Ponta a ponta</button><button type=\"button\" data-v=\"b\">1920 com desfoque</button>";
+    // o desfoque de fora: uma cópia da foto de cada faixa, criada só quando a versão B está ligada numa tela acima de 1920
+    var larga = matchMedia("(min-width: 1921px)");
+    function ecos() {
+      if (v !== "b" || !larga.matches) return;
+      document.querySelectorAll(".banner").forEach(function (b) {
+        var i = b.querySelector("picture img"), src = i && (i.currentSrc || i.getAttribute("src"));
+        if (!src || b.querySelector(".banner__eco")) return;
+        var e = document.createElement("div"), c = new Image(); e.className = "banner__eco"; e.setAttribute("aria-hidden", "true");
+        c.alt = ""; c.decoding = "async"; c.src = src; e.appendChild(c); b.insertBefore(e, b.firstChild);
+      });
+    }
+    larga.addEventListener("change", ecos); addEventListener("load", ecos);
+    function aplica(x) { v = x; raiz.classList.toggle("faixas-b", x === "b"); ecos(); caixa.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === x); }); }
     caixa.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { aplica(b.dataset.v); guarda(v); } });
     document.body.appendChild(caixa); aplica(v);
   })();

@@ -285,7 +285,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .sacola__fechar { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: #fff; cursor: pointer; }
 .sacola__rola { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 24px 24px; }
 /* régua do Leve 2: o fio enche no degradê da marca até 2 luminárias */
-.regua { padding: 14px 16px 12px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
+.regua { padding: 4px 0 6px; }   /* sem fundo (o cinza não ficava bem no preto) */
 .regua__frase { font-size: 14px; }
 .regua__frase b { font-weight: 400; color: #fff; }
 .regua__fio { position: relative; height: 3px; margin-top: 12px; border-radius: 3px; background: rgba(255, 255, 255, .12); overflow: hidden; }
@@ -371,6 +371,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .sacola__finalizar:hover { filter: brightness(1.1); box-shadow: 0 0 30px rgba(212, 42, 74, .45); }
 .sacola__continuar { display: block; width: 100%; margin-top: 6px; padding: 10px 0; border: 0; background: none; color: rgba(255, 255, 255, .6); font: 300 13px var(--corpo); cursor: pointer; }
 .resumo__abre { display: none; }
+.sacola--vazia .sacola__rola { display: flex; flex-direction: column; justify-content: center; padding-bottom: 12vh; }   /* a sacola vazia fica no meio da tela */
 .sacola--vazia .sacola__pe, .sacola--vazia .regua, .sacola--vazia .aba { display: none; }
 @media (prefers-reduced-motion: reduce) { .sacola, .regua__fio b, .item { transition: none !important; animation: none !important; } }
 @media (max-width: 820px) {
@@ -575,10 +576,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <p class="sacola__vazia-frase">Sua sacola está vazia.</p>
       <p class="sacola__vazia-apoio">Que tal acender uma luz baixa por aqui?</p>
       <a class="botao" href="https://dingut.com.br/produtos/">Ver as luminárias</a>
-    </div>
-    <div class="sugere">
-      <p class="sugere__titulo">Combina com a sua</p>
-      <ul class="sugere__lista"></ul>
     </div>
     <details class="aba" id="aba-frete">
       <summary>Calcular frete <span class="aba__sinal" aria-hidden="true"></span></summary>
@@ -819,12 +816,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           '<div class="item__direita"><div><p class="item__preco">' + reais(p.preco * i.q) + '</p><p class="item__pix">' + reais(p.preco * i.q * 0.9) + ' no pix</p></div>' +
           '<button type="button" class="item__tirar" data-tirar="' + x + '">Remover</button></div></li>';
       }).join('');
-      var fora = Object.keys(PECAS).filter(function (k) { return !itens.some(function (i) { return i.k === k; }); });
-      $('.sugere').hidden = !fora.length; $('.sugere__titulo').textContent = n ? 'Combina com a sua' : 'Escolha a sua';
-      $('.sugere__lista').innerHTML = fora.map(function (k) {
-        return '<li><a class="sugere__foto" href="https://dingut.com.br/produtos/' + k + '/"><img src="fotos/menu/' + k + '.webp" alt="' + PECAS[k].nome + '"></a>' +
-          '<span class="nome nome--' + k + '">' + PECAS[k].nome + '</span><button type="button" class="sugere__mais" data-por="' + k + '">+ ' + reais(PECAS[k].preco * 0.9) + ' no pix</button></li>';
-      }).join('');
       $('.c-sub').textContent = reais(sub);
       $('.c-linha-combo').hidden = !combo; $('.c-combo').textContent = '−' + reais(combo);
       $('.c-linha-cupom').hidden = !desc; $('.c-cupom').textContent = '−' + reais(desc);
@@ -839,7 +830,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       if (d.mais) { itens[+d.mais].q++; desenha(); }
       else if (d.menos) { var i = itens[+d.menos]; if (--i.q < 1) itens.splice(+d.menos, 1); desenha(); }
       else if (d.tirar) { itens.splice(+d.tirar, 1); desenha(); }
-      else if (d.por) { itens.push({ k: d.por, q: 1 }); desenha(); }
     });
     // frete (valores de exemplo do protótipo; na loja vêm do Nuvem Envio)
     $('.frete').addEventListener('submit', function (e) {

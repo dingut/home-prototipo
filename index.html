@@ -89,14 +89,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .painel { position: absolute; left: 0; right: 0; top: 100%; min-height: clamp(520px, 34vw, 700px); overflow: hidden; background: var(--noite); color: #fff;
   clip-path: circle(0 at var(--cx, 10%) var(--cy, 0)); transition: clip-path .85s cubic-bezier(.6, 0, .2, 1); }
 .painel.aberto { clip-path: circle(150vmax at var(--cx, 10%) var(--cy, 0)); }
-/* duas fotos da luminária acesa: de perto (o difusor, a textura) e inteira (na proporção da foto); a de perto se desfaz no escuro à esquerda */
-.painel__luz { position: absolute; top: 0; bottom: 0; left: 44%; right: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px; pointer-events: none; }
-.painel__perto, .painel__inteira { position: relative; overflow: hidden; }
-.painel__inteira { height: 100%; aspect-ratio: 4 / 5; }
-.painel__perto { -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); }
-/* de perto: a mesma foto ampliada no difusor */
-.painel__perto img { object-position: 50% 52% !important; scale: 2.1; transform-origin: 50% 52%; }
-.painel__luz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; opacity: 0; transform: scale(1.05); transition: opacity 1s ease, transform 2.4s cubic-bezier(.2, .7, .1, 1); }
+/* a foto da luminária acesa no momento ocupa a direita do painel, no meio-termo entre perto e inteira: a peça toda, grande; a borda esquerda se desfaz no escuro */
+.painel__luz { position: absolute; top: 0; bottom: 0; right: 0; width: min(56%, calc(clamp(520px, 34vw, 700px) * 1.3)); pointer-events: none;   /* largura presa à altura do painel: o mesmo recorte em qualquer tela */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
+.painel__luz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; opacity: 0; transform: scale(1.05); transition: opacity 1s ease, transform 2.4s cubic-bezier(.2, .7, .1, 1); }
 .painel__luz img.ativa { opacity: .95; transform: none; }
 .painel__dentro { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); width: 44%; min-height: inherit; align-content: center; padding: 40px 0 36px var(--margem); }   /* o texto fica à esquerda; a direita é da foto */
 .painel__rotulo { font-size: 13px; color: rgba(255, 255, 255, .55); }
@@ -370,22 +366,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <!-- Menu do computador: no jeito do menu do celular (luz baixa, os nomes acendem um por um, a foto da acesa aparece por trás) -->
   <div class="painel" id="painel" hidden>
     <div class="painel__luz" aria-hidden="true">
-      <div class="painel__perto">
-        <img data-k="bruder" src="fotos/menu/bruder.webp" alt="" class="ativa">
-        <img data-k="nuvem" src="fotos/menu/nuvem.webp" alt="">
-        <img data-k="puffy" src="fotos/menu/puffy.webp" alt="">
-        <img data-k="mellow" src="fotos/menu/mellow.webp" alt="">
-        <img data-k="polis" src="fotos/menu/polis.webp" alt="">
-        <img data-k="vento" src="fotos/menu/vento.webp" alt="">
-      </div>
-      <div class="painel__inteira">
-        <img data-k="bruder" src="fotos/menu/bruder.webp" alt="" class="ativa">
-        <img data-k="nuvem" src="fotos/menu/nuvem.webp" alt="">
-        <img data-k="puffy" src="fotos/menu/puffy.webp" alt="">
-        <img data-k="mellow" src="fotos/menu/mellow.webp" alt="">
-        <img data-k="polis" src="fotos/menu/polis.webp" alt="">
-        <img data-k="vento" src="fotos/menu/vento.webp" alt="">
-      </div>
+      <img data-k="bruder" src="fotos/menu/bruder.webp" alt="" class="ativa">
+      <img data-k="nuvem" src="fotos/menu/nuvem.webp" alt="">
+      <img data-k="puffy" src="fotos/menu/puffy.webp" alt="">
+      <img data-k="mellow" src="fotos/menu/mellow.webp" alt="">
+      <img data-k="polis" src="fotos/menu/polis.webp" alt="">
+      <img data-k="vento" src="fotos/menu/vento.webp" alt="">
     </div>
     <div class="painel__dentro">
       <p class="painel__rotulo" style="--i:0">Luminárias</p>

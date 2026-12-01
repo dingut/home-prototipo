@@ -175,9 +175,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .banner { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - 98px); overflow: hidden; color: var(--branco); }
 .banner > picture, .banner > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 821px) {
-  /* altura das faixas como na La Chambre: 890 px até 1920 de largura; acima disso cresce junto (mesmo formato de 1920 × 890), para a foto de ponta a ponta não cortar a luminária. A abertura ainda cabe na primeira tela */
-  .banner, .cores { min-height: max(890px, 46.4vw); }
-  .banner--abre { min-height: min(max(890px, 46.4vw), calc(100svh - 98px)); }
+  /* proporção das faixas da La Chambre: 16:10 (1425 × 890 numa tela 1440) em qualquer largura; a abertura ainda cabe na primeira tela.
+     O Sobre a peça da página da luminária segue no formato anterior (890 px, 1920 × 890 acima disso) */
+  .banner, .cores { min-height: 62.5vw; }
+  .banner.sobre { min-height: max(890px, 46.4vw); }
+  .banner--abre { min-height: min(62.5vw, calc(100svh - 98px)); }
   .banner > picture img { object-position: var(--foco, center); }
 }
 .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .64), rgba(0, 0, 0, .2) 40%, transparent 62%); }
@@ -201,7 +203,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nome--vento  { font-family: 'Yellowtail', cursive; font-size: clamp(58px, 6.4vw, 98px); line-height: 1.1; }
 
 /* ---------- Cores de base: a Bruder acesa troca de base ao tocar ---------- */
-.cores { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; min-height: max(890px, 46.4vw); overflow: hidden; color: var(--branco);
+.cores { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; min-height: 62.5vw; overflow: hidden; color: var(--branco);
   background: linear-gradient(90deg, #120d09 0%, #2a2018 55%, #3b3026 100%); }
 .cores__fotos { position: relative; align-self: stretch; }
 .cores__fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; opacity: 0; transition: opacity .9s ease;
@@ -507,29 +509,25 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 }
 
-/* ---------- Teste das faixas (protótipo, 01/12): botão no canto troca entre as duas versões ----------
-   A (atual): foto de ponta a ponta, 890 px de altura até 1920 e formato 1920 × 890 acima disso.
-   C: igual à B, sem o desfoque (laterais pretas).
-   B: a foto fica inteira em 1920 × 1080 (16:9; em telas menores, a mesma proporção); nas telas mais largas, para fora dela, uma cópia desfocada da própria foto continua a cena e some até a borda. */
+/* ---------- Posição do texto em cada faixa (computador): varia como na La Chambre e fica sempre longe da luminária ---------- */
 @media (min-width: 821px) {
-  html.faixas-b .banner, html.faixas-b .cores { min-height: calc(min(100vw, 1920px) * .5625); }
-  html.faixas-b .banner--abre { min-height: min(calc(min(100vw, 1920px) * .5625), calc(100svh - 98px)); }
-  html.faixas-b .banner > picture { left: 50%; right: auto; width: min(100%, 1920px); transform: translateX(-50%); overflow: hidden; }
+  .banner[class*="p-"] .banner__texto { --dentro: calc(var(--sobra) + clamp(var(--margem), 11vw, 230px)); max-width: none; }
+  .p-topo-esq, .p-topo-dir { align-items: flex-start; }
+  .p-topo-esq .banner__texto, .p-topo-dir .banner__texto { padding-top: clamp(56px, 8vw, 140px); padding-bottom: 0; }
+  .p-topo-esq .banner__texto, .p-meio-esq .banner__texto { padding-left: var(--dentro); }
+  .banner.p-topo-dir, .banner.p-meio-dir { justify-content: flex-end; text-align: right; }
+  .p-topo-dir .banner__texto, .p-meio-dir .banner__texto { padding-right: var(--dentro); }
+  .p-topo-dir .apoio, .p-meio-dir .apoio { margin-left: auto; }
+  .p-meio-esq, .p-meio-dir { align-items: center; }
+  .p-meio-esq .banner__texto, .p-meio-dir .banner__texto { padding-bottom: 0; }
+  .banner.p-centro-baixo { justify-content: center; text-align: center; }
+  .p-centro-baixo .apoio { margin-inline: auto; }
+  /* o escuro da foto acompanha o lugar do texto */
+  .p-topo-esq::after { background: radial-gradient(ellipse 75% 85% at 0% 0%, rgba(0, 0, 0, .62), rgba(0, 0, 0, .2) 55%, transparent 75%); }
+  .p-topo-dir::after { background: radial-gradient(ellipse 75% 85% at 100% 0%, rgba(0, 0, 0, .62), rgba(0, 0, 0, .2) 55%, transparent 75%); }
+  .p-meio-esq::after { background: linear-gradient(to right, rgba(0, 0, 0, .6), rgba(0, 0, 0, .18) 42%, transparent 60%); }
+  .p-meio-dir::after { background: linear-gradient(to left, rgba(0, 0, 0, .6), rgba(0, 0, 0, .18) 42%, transparent 60%); }
 }
-.banner__eco { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 960px), #000 calc(50% + 960px), transparent); mask-image: linear-gradient(90deg, transparent, #000 calc(50% - 960px), #000 calc(50% + 960px), transparent); }
-.banner__eco img { width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, center); filter: blur(46px) brightness(.72) saturate(1.15); transform: scale(1.12); }
-@media (min-width: 1921px) {
-  html.faixas-b .banner { background: #000; }
-  html.faixas-b:not(.faixas-c) .banner__eco { display: block; }
-  /* a borda da foto nítida se dissolve no desfoque, sem linha de corte */
-  html.faixas-b:not(.faixas-c) .banner > picture { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-}
-.troca-faixas { position: fixed; left: 16px; bottom: 16px; z-index: 70; display: none; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20, 16, 14, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font: 400 13px/1 var(--corpo); color: #fff; box-shadow: 0 8px 30px rgba(0, 0, 0, .4); }
-.troca-faixas span { padding: 0 8px 0 10px; color: rgba(255, 255, 255, .55); }
-.troca-faixas button { height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: rgba(255, 255, 255, .7); font: inherit; cursor: pointer; transition: background .3s, color .3s; }
-.troca-faixas button[aria-pressed="true"] { background: rgba(255, 255, 255, .16); color: #fff; }
-@media (min-width: 821px) { .troca-faixas { display: flex; } }
 /* ---------- Página da luminária ---------- */
 /* --lado (da moldura): a margem da página; acima de 1920 px o conteúdo fica numa coluna de 1920 */
 .prod { color: #fff; }
@@ -1134,29 +1132,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 </footer>
 
 <script>
-  // Teste das faixas: A (ponta a ponta) ou B (1920 × 1080 com as laterais sumindo); a escolha fica guardada neste navegador
-  (function () {
-    var raiz = document.documentElement, guarda = function (v) { try { localStorage.setItem("dg-faixas", v); } catch (e) {} };
-    var v = "a"; try { v = localStorage.getItem("dg-faixas") || "a"; } catch (e) {}
-    var caixa = document.createElement("div"); caixa.className = "troca-faixas"; caixa.setAttribute("role", "group"); caixa.setAttribute("aria-label", "Versão das faixas");
-    caixa.innerHTML = "<span>Faixas</span><button type=\"button\" data-v=\"a\">Ponta a ponta</button><button type=\"button\" data-v=\"b\">1920 com desfoque</button><button type=\"button\" data-v=\"c\">1920 sem desfoque</button>";
-    // o desfoque de fora: uma cópia da foto de cada faixa, criada só quando a versão B está ligada numa tela acima de 1920
-    var larga = matchMedia("(min-width: 1921px)");
-    function ecos() {
-      if (v !== "b" || !larga.matches) return;
-      document.querySelectorAll(".banner").forEach(function (b) {
-        var i = b.querySelector("picture img"), src = i && (i.currentSrc || i.getAttribute("src"));
-        if (!src || b.querySelector(".banner__eco")) return;
-        var e = document.createElement("div"), c = new Image(); e.className = "banner__eco"; e.setAttribute("aria-hidden", "true");
-        c.alt = ""; c.decoding = "async"; c.src = src; e.appendChild(c); b.insertBefore(e, b.firstChild);
-      });
-    }
-    larga.addEventListener("change", ecos); addEventListener("load", ecos);
-    function aplica(x) { v = x; raiz.classList.toggle("faixas-b", x === "b" || x === "c"); raiz.classList.toggle("faixas-c", x === "c"); ecos(); caixa.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === x); }); }
-    caixa.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { aplica(b.dataset.v); guarda(v); } });
-    document.body.appendChild(caixa); aplica(v);
-  })();
-
 
   // Quem está navegando pelo teclado (só aí o foco muda de lugar sozinho ao abrir e fechar janelas)
   addEventListener('keydown', function (e) { if (e.key === 'Tab') window.dgTeclado = true; });
@@ -1422,7 +1397,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         boca: 'A borda de cima vira para dentro. Um pouco de luz sobe e aquece o teto.', baseTxt: 'Cilíndrica e fosca, com dois frisos verticais na frente.',
         alvos: { boca: [52, 28], difusor: [71, 45], base: [59, 80], interruptor: [38.5, 80], fio: [74, 72] },
         chapeu: 'Irmão, em alemão', frase: 'Desenhada a partir dos balões de papel japoneses, com frisos de cima a baixo. O nome é "irmão" em alemão, como os dois que a desenharam.',
-        banner: ['DSC05044.jpg', 'DSC05034.jpg', '50% 30%'], cenas: ['DSC05092.jpg', 'DSC05074.jpg', 'DSC05782-0.jpg'] },
+        banner: ['DSC05586.jpg', 'DSC05567.jpg', '40% 40%'], cenas: ['DSC05092.jpg', 'DSC05074.jpg', 'DSC05782-0.jpg'] },
       nuvem: junta(MINI, { n: 'Nuvem', preco: 200, cria: 'azul-escuro', desenho: 'nuvem', tamanho: 'Mini', medida: '20 × 15,8 cm', dif: '15,8 cm',
         difT: 'Duas bolhas que espalham a luz', difTxt: 'Branco, em duas bolhas com linhas verticais. Ninguém na mesa fica olhando para a lâmpada.',
         alvos: { boca: [50, 29], difusor: [66, 58], base: [58, 77], interruptor: [43, 77.5], fio: [67, 72.5] },

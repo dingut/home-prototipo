@@ -1,0 +1,62 @@
+<svg viewBox="-125 -322 560 380" role="img" aria-labelledby="dg-t-desenho">
+<title id="dg-t-desenho">Desenho de frente da Mellow, com 19,9 cm de altura, difusor de 18,0 cm e base de 13,2 cm, ao lado de uma taça de vinho e de uma garrafa de 750 ml</title>
+<line class="dg-piso" x1="-120" y1="0" x2="430" y2="0"/>
+<g>
+<path class="dg-base-cor" d="M65.2 0L66 -1L66 -49L65.2 -50L-65.2 -50L-66 -49L-66 -1L-65.2 0Z"/>
+<path class="dg-aresta" d="M65 0L-65 0"/>
+<path class="dg-aresta" d="M-3.2 -25L-2.3 -27.2L-0.6 -28.1"/>
+<path class="dg-aresta" d="M-3.2 -25L-3.2 -25"/>
+<path class="dg-aresta" d="M-66 -1L-66 -49"/>
+<path class="dg-aresta" d="M-66 -1L66 -1"/>
+<path class="dg-aresta" d="M-66 -49L66 -49"/>
+<path class="dg-aresta" d="M-66 -49L-65 -50"/>
+<path class="dg-aresta" d="M65 -50L-65 -50"/>
+<path class="dg-aresta" d="M2.5 -26.9L-2.5 -26.9"/>
+<path class="dg-aresta" d="M-65 0L-66 -1"/>
+<path class="dg-aresta" d="M66 -1L66 -49"/>
+<path class="dg-aresta" d="M65 -50L66 -49"/>
+<path class="dg-aresta" d="M65 0L66 -1"/>
+<path class="dg-rasgo" d="M-46.5 -10.3L-46.5 -39.7" stroke-width="3.83"/>
+<path class="dg-rasgo" d="M46.5 -10.3L46.5 -39.7" stroke-width="3.83"/>
+<circle class="dg-porca" cx="0" cy="-25" r="4.6"/><circle class="dg-alavanca" cx="0" cy="-25" r="1.8"/>
+<path class="dg-difusor" d="M79.3 -50L82.9 -54L87.1 -61L88.9 -66L90 -73.5L89.6 -80.5L88.1 -86.5L85.6 -92L80.5 -99.5L80.9 -101.5L85 -107L87.1 -111L89 -116.5L89.7 -120L90 -127L89.7 -130L88.1 -136.5L85.9 -141.5L80.9 -148.5L80.5 -150.5L85.9 -158.5L88.1 -163.5L89.7 -170L90 -177L89 -183.5L87.3 -188.5L85.9 -191.5L83.3 -195.5L79.6 -199.4L-79.6 -199.4L-80.2 -199L-84 -194.5L-87.3 -188.5L-89 -183.5L-90 -177L-89.7 -170L-88.1 -163.5L-85.9 -158.5L-80.5 -150.5L-80.9 -148.5L-85 -143L-87.1 -139L-89 -133.5L-89.7 -130L-90 -123L-89.7 -120L-88.1 -113.5L-85.9 -108.5L-80.9 -101.5L-80.5 -99.5L-85.6 -92L-88.1 -86.5L-89.6 -80.5L-90 -73.5L-88.9 -66L-87.1 -61L-82.9 -54L-79.3 -50Z"/>
+<path class="dg-textura" d="M-80.5 -100L80.5 -100" opacity="0.6"/>
+<path class="dg-textura" d="M-80.5 -150L80.5 -150" opacity="0.6"/>
+</g>
+<g>
+<line class="dg-cota" x1="-90" x2="90" y1="-213.4" y2="-213.4" stroke-dasharray="3 2"/>
+<line class="dg-cota" x1="-90" x2="-90" y1="-217.4" y2="-209.4"/><line class="dg-cota" x1="90" x2="90" y1="-217.4" y2="-209.4"/>
+<text class="dg-cota-txt" x="0" y="-220.4">Ø 18,0 cm</text>
+<line class="dg-cota" x1="-66" x2="66" y1="14" y2="14" stroke-dasharray="3 2"/>
+<line class="dg-cota" x1="-66" x2="-66" y1="10" y2="18"/><line class="dg-cota" x1="66" x2="66" y1="10" y2="18"/>
+<text class="dg-cota-txt" x="0" y="30">Ø 13,2 cm</text>
+<line class="dg-alt" x1="117" x2="117" y1="0" y2="-199.4"/><line class="dg-alt" x1="112" x2="122" y1="0" y2="0"/><line class="dg-alt" x1="112" x2="122" y1="-199.4" y2="-199.4"/>
+<text class="dg-alt-txt" x="124" y="-96.2">19,9 cm</text>
+</g>
+<g transform="translate(227 0)">
+<g transform="scale(1 -1)">
+<clipPath id="dg-corte-bojo"><path d="M3.5 86 C 22 92 47 106 47.5 140 C 48 176 41 206 35 230 L -35 230 C -41 206 -48 176 -47.5 140 C -47 106 -22 92 -3.5 86 Z"/></clipPath>
+<rect class="dg-vinho" x="-50" y="86" width="100" height="52" clip-path="url(#dg-corte-bojo)"/>
+<path class="dg-vidro" d="M3.5 86 C 22 92 47 106 47.5 140 C 48 176 41 206 35 230 L -35 230 C -41 206 -48 176 -47.5 140 C -47 106 -22 92 -3.5 86 Z"/>
+<path class="dg-vidro" d="M-38 138.2 Q0 140.6 38 138.2" stroke-opacity=".6"/>
+<path class="dg-vidro" d="M-3.5 86 L-3.5 9 Q-4 4 -14 2.4 Q-34 1.6 -40 1 L-40 0 L40 0 L40 1 Q34 1.6 14 2.4 Q4 4 3.5 9 L3.5 86"/>
+</g>
+<text class="dg-legenda" x="0" y="18">taça de vinho</text>
+<text class="dg-legenda" x="0" y="29">23 cm</text>
+</g>
+<g transform="translate(335 0)">
+<g transform="scale(1 -1)">
+<path class="dg-garrafa" d="M-35 0 L35 0 Q37.5 0 37.5 3 L37.5 192 C37.5 214 15 220 14.5 242 L14.5 291 L15.5 292 L15.5 300 L-15.5 300 L-15.5 292 L-14.5 291 L-14.5 242 C-15 220 -37.5 214 -37.5 192 L-37.5 3 Q-37.5 0 -35 0 Z"/>
+<path d="M-15 246 L15 246 L15 291.5 L15.5 292 L15.5 300 L-15.5 300 L-15.5 292 L-15 291.5 Z" fill="#5a1a22" stroke="#2c0d11" stroke-width=".4"/>
+<line x1="-15" x2="15" y1="252" y2="252" stroke="#2c0d11" stroke-width=".5"/>
+<rect class="dg-rotulo" x="-37.5" y="55" width="75" height="82"/>
+<rect x="-31" y="62" width="62" height="68" fill="none" stroke="#9b8b6c" stroke-width=".5"/>
+<line x1="-17" x2="17" y1="108" y2="108" stroke="#6b5b42" stroke-width="1.6"/>
+<line x1="-11" x2="11" y1="100" y2="100" stroke="#6b5b42" stroke-width="0.7"/>
+<line x1="-14" x2="14" y1="80" y2="80" stroke="#6b5b42" stroke-width="0.7"/>
+<line x1="-9" x2="9" y1="74" y2="74" stroke="#6b5b42" stroke-width="0.7"/>
+</g>
+<text class="dg-legenda" x="0" y="18">garrafa de vinho 750 ml</text>
+<text class="dg-legenda" x="0" y="29">30 cm</text>
+</g>
+</svg>

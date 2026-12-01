@@ -763,8 +763,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <!-- 1. Banner: a Pólis acesa na mesa posta -->
   <section class="banner banner--abre" style="--foco: 61% 50%">
     <picture>
-      <!-- 01/12: a Pólis na mesa posta (foto editada pelo Gabriel); sem versão vertical, no celular a horizontal fica enquadrada na luminária -->
-      <img src="fotos/editadas/polis-mesa.jpg" alt="Pólis acesa na mesa posta, entre a taça e o prato, com o sofá ao fundo" style="object-position: 61% 50%">
+      <!-- 01/12: a Pólis na mesa posta (fotos editadas pelo Gabriel): horizontal no computador, vertical no celular -->
+      <source media="(max-width: 820px)" srcset="fotos/editadas/polis-mesa-cel.jpg">
+      <img src="fotos/editadas/polis-mesa.jpg" alt="Pólis acesa na mesa posta, entre as taças e os pratos, com o sofá ao fundo">
     </picture>
     <div class="banner__texto">
       <p class="chapeu">Para empresas</p>

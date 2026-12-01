@@ -544,38 +544,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .galeria__trilho figure:first-child, .galeria__trilho figure:last-child:nth-child(even) { grid-column: 1 / -1; aspect-ratio: auto; height: min(108cqw, calc(100svh - 150px)); }
 .galeria__trilho figure:first-child img { object-position: 50% 62%; }
 .galeria__trilho img { width: 100%; height: 100%; object-fit: cover; }
-.galeria__cor { position: absolute; left: 14px; top: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; border-radius: 999px; background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 13px; }
-.galeria__cor i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
 .galeria__conta { display: none; }
 /* 01/12: ao trocar a cor, as 4 fotos da cor apagam e acendem de novo na cor nova; as outras ficam paradas */
 .galeria__trilho figure[data-tipo="cor"] img { transition: opacity .5s ease; }
 .galeria__trilho figure.trocando img { opacity: .35; }
-/* Aviso 1, selo: a pílula "Base preta" fica só nas 4 fotos da cor */
-.selo { display: none; position: absolute; left: 12px; top: 12px; z-index: 1; align-items: center; gap: 8px; height: 30px; padding: 0 13px 0 10px; border-radius: 999px; background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 13px; color: #fff; }
-.selo i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); transition: background .5s; }
-.aviso-1 .selo { display: inline-flex; }
-.aviso-1 .galeria__cor { display: none; }
-/* Aviso 2, faixa: as 4 fotos da cor ganham uma faixa fina na cor da base, embaixo, como a base da luminária */
-.aviso-2 .galeria__trilho figure[data-tipo="cor"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--c); box-shadow: 0 -1px 0 rgba(255, 255, 255, .35), 0 0 18px 2px var(--c); transition: background .5s, box-shadow .5s; }
-.aviso-2 .galeria__cor { position: static; margin-top: 12px; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: rgba(255, 255, 255, .72); }
-.aviso-2 .galeria__cor i { width: 18px; height: 4px; border-radius: 2px; box-shadow: 0 0 8px var(--c); }
-/* Aviso 3, pontos: uma fila de pontos embaixo da galeria; os 4 da cor ficam na cor da base, os outros apagados */
-.galeria__pontos { display: none; }
-.aviso-3 .galeria__cor, .aviso-3 .galeria__conta { display: none !important; }
-.aviso-3 .galeria__pontos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 14px; }
-/* no computador, a fila de pontos fica no alto da primeira foto, numa pílula de vidro */
-@media (min-width: 821px) { .aviso-3 .galeria__pontos { position: absolute; left: 14px; top: 14px; z-index: 2; margin: 0; gap: 14px; height: 32px; padding: 0 14px; border-radius: 999px; background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); } }
-.pontos__fila { display: flex; align-items: center; gap: 7px; }
-.pontos__fila b { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .22); transition: background .5s, transform .3s; }
-.pontos__fila b.cor { background: var(--c); box-shadow: 0 0 0 1px rgba(255, 255, 255, .3), 0 0 8px var(--c); }
-.pontos__legenda { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255, 255, 255, .72); }
-.pontos__legenda i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255, 255, 255, .3), 0 0 8px var(--c); }
-.pontos__legenda span::after { content: " nos pontos coloridos"; color: rgba(255, 255, 255, .45); }
-/* só no protótipo: o seletor das sugestões */
-.troca-aviso { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 35; display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 14px; border-radius: 999px; background: rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 13px; color: rgba(255, 255, 255, .75); }
-.troca-aviso span { margin-right: 4px; }
-.troca-aviso button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: #fff; font: 400 14px var(--corpo); cursor: pointer; }
-.troca-aviso button[aria-pressed="true"] { background: rgba(255, 255, 255, .2); }
+/* o selo "Base <cor>" fica só nas 4 fotos que mudam com a cor (Aviso 1, escolhido pelo Gabriel em 01/12) */
+.galeria__selo { display: inline-flex; position: absolute; left: 12px; top: 12px; z-index: 1; align-items: center; gap: 8px; height: 30px; padding: 0 13px 0 10px; border-radius: 999px; background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 13px; color: #fff; }
+.galeria__selo i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); transition: background .5s; }
 @media (prefers-reduced-motion: no-preference) {
   .galeria__trilho figure:first-child img { animation: acende 2.4s cubic-bezier(.3, 0, .2, 1) .1s both; }
 }
@@ -788,13 +763,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .galeria__trilho figure, .galeria__trilho figure:first-child, .galeria__trilho figure:last-child:nth-child(even) { flex: 0 0 100%; aspect-ratio: 4 / 5; height: auto; border-radius: 0; scroll-snap-align: start; }
   .galeria { display: grid; grid-template-columns: 1fr auto; align-items: center; max-width: none; }
   .galeria__trilho { grid-column: 1 / -1; }
-  .galeria__cor { position: static; justify-self: start; margin: 12px 0 0 var(--margem); padding-left: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: rgba(255, 255, 255, .7); }
   .galeria__conta { display: block; margin: 12px var(--margem) 0 0; font-size: 13px; color: rgba(255, 255, 255, .5); }
-  .aviso-2 .galeria__cor { margin-left: var(--margem); }
-  .aviso-1 .galeria__conta { grid-column: 2; }
-  .aviso-3 .galeria__pontos { grid-column: 1 / -1; margin: 12px var(--margem) 0; }
-  .pontos__fila b.vez { transform: scale(1.5); }
-  .selo { left: 10px; top: 10px; }
+  .galeria__conta { grid-column: 2; }
+  .galeria__selo { left: 10px; top: 10px; }
   .compra { position: static; padding: 0 var(--margem); }
   .compra__nome { font-size: 58px; } .compra__nome.nome--nuvem { font-size: 42px; } .compra__nome.nome--polis { font-size: 46px; } .compra__nome.nome--vento { font-size: 64px; }
   .forma__cab { padding: 16px; gap: 12px; }
@@ -1005,9 +976,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <div class="prod__topo">
     <div class="galeria" id="galeria">
       <div class="galeria__trilho" aria-label="Fotos da luminária"></div>
-      <span class="galeria__cor"><i></i><span></span></span>
       <span class="galeria__conta" aria-hidden="true">1 / 1</span>
-      <span class="galeria__pontos" aria-hidden="true"></span>
     </div>
 
     <div class="compra" id="compra">
@@ -1146,8 +1115,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     </div>
   </div>
 </main>
-<!-- só no protótipo: as três sugestões de aviso das fotos que mudam de cor -->
-<div class="troca-aviso" role="group" aria-label="Sugestão de aviso (protótipo)"><span>Aviso</span><button type="button" data-aviso="1">1</button><button type="button" data-aviso="2">2</button><button type="button" data-aviso="3">3</button></div>
 
 <footer class="rodape">
   <div class="rodape__topo">
@@ -1500,9 +1467,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         P.cenas.forEach(function (f) { fotos.push(['cena', f.indexOf('/') < 0 ? 'fotos/cruas/' + f : f, P.n + ' acesa num ambiente']); });
         trilho.innerHTML = fotos.map(function (f, i) {
           return '<figure data-tipo="' + f[0] + '"' + (f[3] ? ' data-n="' + f[3] + '"' : '') + '><img' + (f[1] ? ' src="' + f[1] + '"' : '') + ' alt="' + f[2] + '"' + (i > 1 ? ' loading="lazy"' : '') + '>' +
-            (f[0] === 'cor' ? '<span class="selo"><i></i><span></span></span>' : '') + '</figure>';
+            (f[0] === 'cor' ? '<span class="galeria__selo"><i></i><span></span></span>' : '') + '</figure>';
         }).join('');
-        $('.galeria__pontos').innerHTML = '<span class="pontos__fila">' + fotos.map(function (f) { return '<b class="' + (f[0] === 'cor' ? 'cor' : '') + '"></b>'; }).join('') + '</span><span class="pontos__legenda"><i></i><span></span></span>';
         montada = true;
       }
       trilho.querySelectorAll('figure[data-tipo="cor"]').forEach(function (fig) {
@@ -1510,33 +1476,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         if (img.getAttribute('src') === src) return;
         if (img.getAttribute('src')) { fig.classList.add('trocando'); img.onload = function () { fig.classList.remove('trocando'); }; }
         img.src = src; img.alt = P.n + ', base ' + cor.fem + ', foto ' + fig.dataset.n;
-        fig.querySelector('.selo span').textContent = 'Base ' + cor.fem;
+        fig.querySelector('.galeria__selo span').textContent = 'Base ' + cor.fem;
       });
       gal.style.setProperty('--c', cor.hex);
-      $('.galeria__cor i').style.setProperty('--c', cor.hex);
-      $('.galeria__cor span').textContent = gal.classList.contains('aviso-2') ? 'Base ' + cor.fem + ' nas fotos com a faixa' : 'Base ' + cor.fem;
-      $('.pontos__legenda span').textContent = 'Base ' + cor.fem;
       partesFotos();
       conta();
     }
-    // só no protótipo: as três sugestões de aviso (botões 1, 2 e 3 no pé da tela)
-    function aviso(n) {
-      gal.classList.remove('aviso-1', 'aviso-2', 'aviso-3'); gal.classList.add('aviso-' + n);
-      document.querySelectorAll('.troca-aviso button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.aviso === n); });
-      try { localStorage.setItem('aviso-galeria', n); } catch (e) {}
-      if (montada) galeria();
-    }
-    (function () {
-      var salvo = null; try { salvo = localStorage.getItem('aviso-galeria'); } catch (e) {}
-      var pedido = (location.search.match(/aviso=(\d)/) || [])[1] || salvo || '1';
-      gal.classList.add('aviso-' + pedido);
-      document.querySelectorAll('.troca-aviso button').forEach(function (b) {
-        b.setAttribute('aria-pressed', b.dataset.aviso === pedido);
-        b.addEventListener('click', function () { aviso(b.dataset.aviso); });
-      });
-    })();
-    function conta() { var n = trilho.children.length, i = Math.min(Math.round(trilho.scrollLeft / (trilho.clientWidth || 1)), n - 1); $('.galeria__conta').textContent = (i + 1) + ' / ' + n;
-      gal.querySelectorAll('.pontos__fila b').forEach(function (b, j) { b.classList.toggle('vez', j === i); }); }
+    function conta() { var n = trilho.children.length, i = Math.min(Math.round(trilho.scrollLeft / (trilho.clientWidth || 1)), n - 1); $('.galeria__conta').textContent = (i + 1) + ' / ' + n; }
     trilho.addEventListener('scroll', function () { requestAnimationFrame(conta); }, { passive: true });
 
     // ---------- caixa de compra ----------

@@ -168,6 +168,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .botao::before { content: ""; position: absolute; inset: -6px -4px; }   /* área de toque maior que o botão desenhado */
 .botao:hover { background: #fff; color: var(--preto); opacity: 1; }
 
+/* o conteúdo para em 1920 px (o padrão das telas Full HD); só o cabeçalho e o rodapé seguem de ponta a ponta */
+main { max-width: 1920px; margin-inline: auto; }
+
 /* ---------- Banner: foto de ponta a ponta, texto por cima ---------- */
 .banner { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - 98px); overflow: hidden; color: var(--branco); }
 .banner > picture, .banner > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

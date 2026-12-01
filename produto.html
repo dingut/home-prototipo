@@ -168,6 +168,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .botao::before { content: ""; position: absolute; inset: -6px -4px; }   /* área de toque maior que o botão desenhado */
 .botao:hover { background: #fff; color: var(--preto); opacity: 1; }
 
+/* o conteúdo para em 1920 px (o padrão das telas Full HD); só o cabeçalho e o rodapé seguem de ponta a ponta */
+main { max-width: 1920px; margin-inline: auto; }
+
 /* ---------- Banner: foto de ponta a ponta, texto por cima ---------- */
 .banner { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - 98px); overflow: hidden; color: var(--branco); }
 .banner > picture, .banner > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -504,8 +507,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 }
 /* ---------- Página da luminária ---------- */
-/* --lado: a margem da página; em telas muito largas o conteúdo para em 2200 px (cabe num monitor 1440p com margem) e o resto vira margem */
-.prod { --lado: max(var(--margem), calc((100% - 2200px) / 2)); color: #fff; }
+/* --lado: a margem da página (o conteúdo todo para em 1920 px, regra da moldura) */
+.prod { --lado: var(--margem); color: #fff; }
 .prod__topo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 470px); gap: clamp(32px, 4vw, 72px); align-items: start; padding: 24px var(--lado) clamp(72px, 8vw, 120px); }
 /* as seções de baixo usam as mesmas duas colunas da primeira tela: tudo começa na mesma linha */
 .linha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 470px); gap: clamp(32px, 4vw, 72px); align-items: start; padding: 0 var(--lado) clamp(72px, 9vw, 140px); }
@@ -675,9 +678,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (prefers-reduced-motion: reduce) { .partes__luz, .partes__foto img, .parte, .parte__ic { transition: none; } }
 
 /* ---- Medidas: o desenho em escala (com a taça e a garrafa) e os números grandes ---- */
+/* o desenho cresce e fica no meio da coluna, para não sobrar um vão até os números */
 .medidas { align-items: center; }
-.escala { max-width: 760px; margin: 32px 0 0; }
-.escala svg { display: block; width: 100%; height: auto; overflow: visible; }
+.escala { margin: 32px 0 0; }
+.escala svg { display: block; width: 100%; max-width: 980px; height: auto; max-height: 60svh; margin: 0 auto; overflow: visible; }
 .escala .dg-piso { stroke: rgba(255, 255, 255, .25); stroke-width: .6; }
 .escala .dg-base-cor { fill: var(--c); transition: fill .45s ease; }
 .escala .dg-rasgo { fill: none; stroke: #000; stroke-opacity: .3; stroke-linecap: round; }
@@ -701,6 +705,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .numeros span { display: block; margin-top: 4px; font-size: 13px; color: rgba(255, 255, 255, .55); }
 
 /* ---- Bom saber ---- */
+/* Bom saber: uma foto da peça num ambiente embaixo do título preenche o lado esquerdo */
+.saber__foto { aspect-ratio: 21 / 9; max-height: 520px; margin: 28px 0 0; overflow: hidden; border-radius: 12px; background: #120d0a; }
+.saber__foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, center); }
 .saber .abas { margin-top: 0; border-top: 1px solid rgba(255, 255, 255, .1); }
 .saber .abas__dentro ul { padding-left: 18px; }
 .saber .abas__dentro a { border-bottom: 1px solid rgba(255, 255, 255, .35); color: #fff; }
@@ -740,6 +747,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .valor__por b { font-size: 36px; }
   .linha { grid-template-columns: 1fr; gap: 26px; padding-bottom: 64px; }
   .escala { margin-top: 24px; }
+  .saber__foto { display: none; }
   /* no celular: o círculo em cima e as quatro partes embaixo, de duas em duas (nada por cima da foto) */
   .partes { --R: min(88vw, 54svh); padding: 64px var(--margem); }
   .partes__foto { width: calc(var(--R) * .88); }
@@ -1034,7 +1042,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </section>
 
   <section class="saber linha" aria-labelledby="t-saber">
-    <h2 class="secao__titulo" id="t-saber">Bom saber</h2>
+    <div>
+      <h2 class="secao__titulo" id="t-saber">Bom saber</h2>
+      <figure class="saber__foto"><img alt="" loading="lazy"></figure>
+    </div>
     <div class="abas">
       <details data-grupo="saber">
         <summary>Pronta entrega e pré-venda<span></span></summary>
@@ -1636,6 +1647,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         });
       });
     })();
+
+    // Bom saber: a foto do ambiente que no computador não aparece no Sobre a peça
+    var sf = $(".saber__foto"); sf.style.setProperty("--foco", P.banner[2]); sf.querySelector("img").src = "fotos/real/" + P.banner[1]; sf.querySelector("img").alt = P.n + " acesa num ambiente";
 
     // ---------- Para comparar ----------
     $('.m-apoio').textContent = P.comparar;

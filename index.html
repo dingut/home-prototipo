@@ -85,14 +85,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .menu-aberto .veu { opacity: 1; pointer-events: auto; }
 
 /* ---------- Painel das luminárias (computador) ---------- */
-.painel { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid rgba(0, 0, 0, .08); clip-path: inset(0 0 100% 0); transition: clip-path .55s cubic-bezier(.2, .7, .1, 1); }
+.painel { position: absolute; left: 0; right: 0; top: 100%; background: var(--preto); color: #fff; clip-path: inset(0 0 100% 0); transition: clip-path .55s cubic-bezier(.2, .7, .1, 1); }
 .painel.aberto { clip-path: inset(0 0 0 0); }
 .painel__dentro { display: grid; grid-template-columns: 220px 1fr; gap: clamp(24px, 4vw, 64px); padding: 36px var(--margem) 44px; }
 .painel__links { list-style: none; display: grid; align-content: start; gap: 4px; }
-.painel__links a { display: inline-block; padding: 8px 0; font-size: 15px; color: var(--texto); }
+.painel__links a { display: inline-block; padding: 8px 0; font-size: 15px; color: rgba(255, 255, 255, .88); }
 .painel__links a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .painel__pecas { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
-.cartao { display: block; color: var(--texto); }
+.cartao { display: block; color: #fff; }
 .cartao-foto { display: block; overflow: hidden; aspect-ratio: 4 / 5; background: #1a1410; }
 /* a foto "acende" ao passar o mouse: começa um pouco apagada e ganha luz */
 .cartao-foto img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.82) saturate(.9); transform: scale(1.001); transition: filter .6s ease, transform .9s cubic-bezier(.2, .7, .1, 1); }
@@ -100,7 +100,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .cartao .nome { display: flex; align-items: flex-end; height: 44px; margin-top: 6px; font-size: 30px; }   /* altura fixa: as seis letras ficam na mesma linha de base */
 .cartao .nome--nuvem { font-size: 24px; }
 .cartao .nome--polis { font-size: 26px; }
-.cartao-preco { display: block; margin-top: 4px; font-size: 13px; color: var(--cinza, #6f6861); }
+.cartao-preco { display: block; margin-top: 4px; font-size: 13px; color: rgba(255, 255, 255, .55); }
 /* entrada em sequência: cada item aparece um pouco depois do anterior */
 .painel li, .gaveta [style*="--i"] { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .1, 1); transition-delay: 0s; }
 .painel.aberto li, .gaveta.aberta [style*="--i"] { opacity: 1; transform: none; transition-delay: calc(.12s + var(--i) * .05s); }
@@ -144,8 +144,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 
 /* ---------- Botões ---------- */
-.botao { display: inline-block; margin-top: 22px; padding: 13px 26px; border-radius: 999px; background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85); font: 400 15px/1 var(--corpo); letter-spacing: .02em; transition: opacity .2s; }
+.botao { position: relative; display: inline-block; margin-top: 18px; padding: 9px 18px; border-radius: 999px; background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85); font: 400 13px/1 var(--corpo); letter-spacing: .02em; transition: opacity .2s; }
 .botao { transition: background .3s, color .3s; }
+.botao::before { content: ""; position: absolute; inset: -6px -4px; }   /* área de toque maior que o botão desenhado */
 .botao:hover { background: #fff; color: var(--preto); opacity: 1; }
 
 /* ---------- Banner: foto de ponta a ponta, texto por cima ---------- */
@@ -207,7 +208,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .fim__nomes .nome--polis { font-size: clamp(36px, 4.4vw, 66px); }
 .fim__nomes a:hover, .fim__nomes a:focus-visible { opacity: 1; }
 /* botão no degradê da marca */
-.fim__botao { display: inline-block; margin-top: clamp(40px, 4.4vw, 60px); padding: 17px 34px; border-radius: 999px; background: var(--degrade); color: #fff; font: 500 15px/1 var(--corpo); letter-spacing: .03em; transition: filter .4s, box-shadow .4s; }
+.fim__botao { position: relative; display: inline-block; margin-top: clamp(36px, 4vw, 52px); padding: 11px 22px; border-radius: 999px; background: var(--degrade); color: #fff; font: 500 13px/1 var(--corpo); letter-spacing: .03em; transition: filter .4s, box-shadow .4s; }
 .fim__botao:hover { filter: brightness(1.12); box-shadow: 0 0 40px rgba(212, 42, 74, .45); }
 /* o horizonte: o degradê como a luz que fica no pé da página, uma linha fina e um brilho desfocado em cima dela */
 .fim__horizonte { position: absolute; left: -10%; right: -10%; bottom: 0; height: 46%; pointer-events: none;
@@ -220,6 +221,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
 }
 @keyframes acende-nome { from { opacity: .28; } to { opacity: 1; } }
+/* o brilho do horizonte desaparece em preto antes do rodapé (sem corte reto entre os dois) */
+.fim::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: linear-gradient(transparent, var(--preto)); pointer-events: none; }
 @keyframes nasce { from { opacity: 0; transform: translateY(80%); } to { opacity: .55; transform: translateY(55%); } }
 
 /* ---------- Rodapé: colunas curtas e o logo enorme preenchido pelo degradê, que acende ao chegar e corre devagar ---------- */
@@ -245,7 +248,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     .rodape__marca { animation: corre 18s linear infinite, acende-logo linear both; animation-timeline: auto, --rodape; animation-range: normal, entry 30% exit 0%; }
   }
 }
-@keyframes acende-logo { from { clip-path: inset(100% 0 0 0); opacity: .2; transform: translateY(8%); } to { clip-path: inset(0 0 0 0); opacity: 1; transform: none; } }
+@keyframes acende-logo { from { opacity: 0; filter: blur(14px); transform: translateY(6%); } to { opacity: 1; filter: blur(0); transform: none; } }
 @media (prefers-reduced-motion: reduce) { .rodape__marca { animation: none; } }
 
 
@@ -304,7 +307,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .banner.m-dividido::after { background: linear-gradient(rgba(0, 0, 0, .6), transparent 26%, transparent 72%, rgba(0, 0, 0, .7)); }
   .banner.m-dividido .banner__texto { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; max-width: none; padding: 26px 20px 30px; }
   .banner.m-dividido .preco { margin-top: auto; }
-  .banner.m-dividido .botao { margin-top: 12px; }
+  .banner.m-dividido .botao { margin-top: 10px; }
   .apoio { font-size: .95em; }
   #nuvem picture img { object-position: 22% center; }
   #polis picture img { object-position: 32% center; }

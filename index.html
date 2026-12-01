@@ -26,6 +26,9 @@
   --corpo-peso: 300;
   --corpo-tam: 16px;
   --margem: clamp(20px, 4vw, 64px);
+  /* acima de 1920 px, textos e botões ficam numa coluna de 1920 (padrão Full HD); as fotos dos banners, o cabeçalho e o rodapé seguem de ponta a ponta */
+  --sobra: max(0px, calc((100vw - 1920px) / 2));
+  --lado: calc(var(--margem) + var(--sobra));
   /* letra dos títulos: Outfit, escolhida pelo Gabriel (linha da Futura sem as pontas) */
   --titulo: 'Outfit', sans-serif;
   --titulo-escala: .6;
@@ -168,20 +171,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .botao::before { content: ""; position: absolute; inset: -6px -4px; }   /* área de toque maior que o botão desenhado */
 .botao:hover { background: #fff; color: var(--preto); opacity: 1; }
 
-/* o conteúdo para em 1920 px (o padrão das telas Full HD); só o cabeçalho e o rodapé seguem de ponta a ponta */
-main { max-width: 1920px; margin-inline: auto; }
-
 /* ---------- Banner: foto de ponta a ponta, texto por cima ---------- */
 .banner { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - 98px); overflow: hidden; color: var(--branco); }
 .banner > picture, .banner > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 821px) {
-  /* altura das faixas como na La Chambre: cerca de 890 px em qualquer largura de tela; a abertura ainda cabe na primeira tela */
-  .banner, .cores { min-height: 890px; }
-  .banner--abre { min-height: min(890px, calc(100svh - 98px)); }
+  /* altura das faixas como na La Chambre: 890 px até 1920 de largura; acima disso cresce junto (mesmo formato de 1920 × 890), para a foto de ponta a ponta não cortar a luminária. A abertura ainda cabe na primeira tela */
+  .banner, .cores { min-height: max(890px, 46.4vw); }
+  .banner--abre { min-height: min(max(890px, 46.4vw), calc(100svh - 98px)); }
   .banner > picture img { object-position: var(--foco, center); }
 }
 .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .64), rgba(0, 0, 0, .2) 40%, transparent 62%); }
-.banner__texto { position: relative; z-index: 1; padding: 0 var(--margem) clamp(36px, 6vw, 72px); max-width: 720px; }
+.banner__texto { position: relative; z-index: 1; padding: 0 var(--lado) clamp(36px, 6vw, 72px); max-width: calc(720px + 2 * var(--sobra)); }
 .banner--dir { justify-content: flex-end; text-align: right; }
 .banner--dir .apoio { margin-left: auto; }
 .titulo { text-wrap: balance; font-family: var(--titulo); font-weight: 500; font-size: calc(clamp(44px, 5.4vw, 84px) * var(--titulo-escala)); line-height: var(--titulo-linha); letter-spacing: var(--titulo-espaco); text-transform: uppercase; }
@@ -201,13 +201,13 @@ main { max-width: 1920px; margin-inline: auto; }
 .nome--vento  { font-family: 'Yellowtail', cursive; font-size: clamp(58px, 6.4vw, 98px); line-height: 1.1; }
 
 /* ---------- Cores de base: a Bruder acesa troca de base ao tocar ---------- */
-.cores { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; min-height: 890px; overflow: hidden; color: var(--branco);
+.cores { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; min-height: max(890px, 46.4vw); overflow: hidden; color: var(--branco);
   background: linear-gradient(90deg, #120d09 0%, #2a2018 55%, #3b3026 100%); }
 .cores__fotos { position: relative; align-self: stretch; }
 .cores__fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; opacity: 0; transition: opacity .9s ease;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 28%); mask-image: linear-gradient(to right, transparent, #000 28%); }
 .cores__fotos img.ativa { opacity: 1; }
-.cores__texto { position: relative; z-index: 1; padding: 64px var(--margem); }
+.cores__texto { position: relative; z-index: 1; padding: 64px var(--lado); }
 .cores__nome { margin-top: 22px; font-family: var(--titulo); font-size: calc(clamp(40px, 4.6vw, 72px) * var(--titulo-escala)); line-height: 1; text-transform: uppercase; letter-spacing: var(--titulo-espaco); color: var(--cor, #fff); transition: color .6s; min-height: 1em; }
 .cores__bolas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; list-style: none; }
 .cores__bolas button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--b); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); transition: transform .25s, box-shadow .25s; }
@@ -217,7 +217,7 @@ main { max-width: 1920px; margin-inline: auto; }
 .tudo-antigo { display: block; background: var(--degrade); color: var(--branco); text-align: center; padding: clamp(36px, 5vw, 60px) 16px; font-family: var(--titulo); font-size: calc(clamp(36px, 4.4vw, 64px) * var(--titulo-escala)); line-height: 1.05; text-transform: uppercase; letter-spacing: var(--titulo-espaco); }
 /* ---------- Faixa final: escolha sua luz ---------- */
 .fim { position: relative; overflow: hidden; background: var(--preto); color: #fff; text-align: center; padding: clamp(80px, 10vw, 140px) 0 clamp(110px, 13vw, 180px); }
-.fim__dentro { position: relative; z-index: 1; padding: 0 var(--margem); }
+.fim__dentro { position: relative; z-index: 1; padding: 0 var(--lado); }
 .fim .titulo { font-size: calc(clamp(44px, 5.4vw, 84px) * var(--titulo-escala)); }
 /* os seis nomes, cada um na sua letra, apagados; acendem um por um ao rolar (e ao passar o mouse) */
 .fim__nomes { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px clamp(22px, 3.4vw, 54px); max-width: 1100px; margin: clamp(36px, 4vw, 56px) auto 0; }

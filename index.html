@@ -404,13 +404,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .busca--digitando .busca__forma::after { transform: scaleX(1); }
 .busca__corpo { padding: 22px var(--margem) 34px; }
 .busca__rotulo { font-size: 13px; color: rgba(255, 255, 255, .5); }
-.busca__pecas { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
-.busca__peca { display: block; color: #fff; }
-.busca__peca-foto { display: block; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #1a1410; }
-.busca__peca-foto img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.82); transition: filter .5s, transform .8s cubic-bezier(.2, .7, .1, 1); }
-.busca__peca:hover .busca__peca-foto img, .busca__peca:focus-visible .busca__peca-foto img { filter: brightness(1.06); transform: scale(1.03); }
-.busca__peca .nome { display: block; margin-top: 8px; font-size: 26px; line-height: 1.1; }
-.busca__peca .nome--nuvem { font-size: 20px; } .busca__peca .nome--polis { font-size: 22px; }
+/* só os nomes, cada um na sua letra, com o preço embaixo (sem fotos, pedido do Gabriel em 01/12) */
+.busca__pecas { list-style: none; display: grid; grid-template-columns: repeat(6, max-content); gap: 14px clamp(28px, 3.4vw, 56px); margin-top: 12px; }
+.busca__peca { display: block; padding: 4px 0; color: rgba(255, 255, 255, .82); transition: color .3s; }
+.busca__peca:hover, .busca__peca:focus-visible { color: #fff; }
+.busca__peca .nome { display: flex; align-items: center; height: 42px; font-size: 30px; line-height: 1; }   /* mesma altura em todos: os preços alinham */
+.busca__peca .nome--nuvem { font-size: 23px; } .busca__peca .nome--polis { font-size: 25px; }
 .busca__peca-info { display: block; margin-top: 2px; font-size: 12px; color: rgba(255, 255, 255, .55); }
 .busca__pecas li { animation: entra-item .5s cubic-bezier(.2, .7, .1, 1) both; animation-delay: calc(var(--i, 0) * 40ms); }
 .busca__paginas { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -427,7 +426,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .busca__forma { padding: 16px 20px 14px; gap: 10px; }
   .busca__campo { height: 44px; font-size: 16px; }   /* 16 px: o iPhone não dá zoom no campo */
   .busca__corpo { padding: 18px 20px 28px; }
-  .busca__pecas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .busca__pecas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .busca, .busca__pecas li { transition: none !important; animation: none !important; } }
 
@@ -892,7 +891,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       if (q && palavras.every(function (w) { return sem(CORES).indexOf(w) >= 0; })) pecas = PECAS;
       var paginas = q ? PAGINAS.filter(function (p) { return bate(p[0] + ' ' + p[2]); }) : [];
       b.querySelector('.busca__pecas').innerHTML = pecas.map(function (p, i) {
-        return '<li style="--i:' + i + '"><a class="busca__peca" href="' + L + '/produtos/' + p.k + '/"><span class="busca__peca-foto"><img src="fotos/menu/' + p.k + '.webp" alt=""></span>' +
+        return '<li style="--i:' + i + '"><a class="busca__peca" href="' + L + '/produtos/' + p.k + '/">' +
           '<span class="nome nome--' + p.k + '">' + p.n + '</span><span class="busca__peca-info">' + p.p + '</span></a></li>';
       }).join('');
       b.querySelector('.busca__rotulo--pecas').hidden = !pecas.length;

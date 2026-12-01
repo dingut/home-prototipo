@@ -175,11 +175,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .banner { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - 98px); overflow: hidden; color: var(--branco); }
 .banner > picture, .banner > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 821px) {
-  /* altura das faixas da La Chambre: 890 px em qualquer largura (no monitor 2560 do Gabriel, o print deles dá ~890); a abertura ainda cabe na primeira tela.
-     Em telas largas a faixa fica panorâmica: o --foco de cada uma mira a luminária */
-  .banner, .cores { min-height: 890px; }
+  /* proporção das faixas da La Chambre: 16:10 (1425 × 890 numa tela 1440) em qualquer largura; a abertura ainda cabe na primeira tela.
+     O Sobre a peça da página da luminária segue no formato anterior (890 px, 1920 × 890 acima disso) */
+  .banner, .cores { min-height: 62.5vw; }
   .banner.sobre { min-height: max(890px, 46.4vw); }
-  .banner--abre { min-height: min(890px, calc(100svh - 98px)); }
+  .banner--abre { min-height: min(62.5vw, calc(100svh - 98px)); }
   .banner > picture img { object-position: var(--foco, center); }
 }
 .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .64), rgba(0, 0, 0, .2) 40%, transparent 62%); }
@@ -203,10 +203,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nome--vento  { font-family: 'Yellowtail', cursive; font-size: clamp(58px, 6.4vw, 98px); line-height: 1.1; }
 
 /* ---------- Cores de base: a Bruder acesa troca de base ao tocar ---------- */
-.cores { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; min-height: 890px; overflow: hidden; color: var(--branco);
+.cores { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; min-height: 62.5vw; overflow: hidden; color: var(--branco);
   background: linear-gradient(90deg, #120d09 0%, #2a2018 55%, #3b3026 100%); }
 .cores__fotos { position: relative; align-self: stretch; }
-.cores__fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: 0; transition: opacity .9s ease;
+.cores__fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; opacity: 0; transition: opacity .9s ease;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 28%); mask-image: linear-gradient(to right, transparent, #000 28%); }
 .cores__fotos img.ativa { opacity: 1; }
 .cores__texto { position: relative; z-index: 1; padding: 64px var(--lado); }
@@ -512,9 +512,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* ---------- Posição do texto em cada faixa (computador): varia como na La Chambre e fica sempre longe da luminária ---------- */
 @media (min-width: 821px) {
   .banner[class*="p-"] .banner__texto { --dentro: calc(var(--sobra) + clamp(var(--margem), 11vw, 230px)); max-width: none; }
-  .banner[class*="p-"] .titulo { max-width: 640px; }
-  .p-topo-dir .titulo, .p-meio-dir .titulo { margin-left: auto; }
-  .p-centro-baixo .titulo { margin-inline: auto; }
   .p-topo-esq, .p-topo-dir { align-items: flex-start; }
   .p-topo-esq .banner__texto, .p-topo-dir .banner__texto { padding-top: clamp(56px, 8vw, 140px); padding-bottom: 0; }
   .p-topo-esq .banner__texto, .p-meio-esq .banner__texto { padding-left: var(--dentro); }

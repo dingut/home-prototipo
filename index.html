@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
 <title>Dingut, home em banners (protótipo)</title>
 <meta name="robots" content="noindex">
 <!-- Protótipo (2026-11-30, pedido do Gabriel): home no estilo de lachambredami.com.
@@ -42,19 +43,30 @@ button { font: inherit; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /* ---------- Aviso e cabeçalho ---------- */
-.aviso { background: var(--preto); color: rgba(255, 255, 255, .8); text-align: center; font-size: 13px; letter-spacing: .01em; padding: 8px 16px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+/* faixa de desconto: o texto passa devagar da direita para a esquerda, sem parar */
+.aviso { overflow: hidden; background: var(--preto); color: rgba(255, 255, 255, .82); font-size: 13px; letter-spacing: .02em; padding: calc(8px + env(safe-area-inset-top, 0px)) 0 8px; }
+.aviso__trilho { display: flex; width: max-content; animation: passa 38s linear infinite; }
+.aviso__trilho span { padding: 0 28px; white-space: nowrap; }
+.aviso__trilho span::after { content: ""; display: inline-block; width: 4px; height: 4px; margin-left: 56px; border-radius: 50%; background: currentColor; opacity: .5; vertical-align: middle; }
+@keyframes passa { to { transform: translateX(-50%); } }
+/* a faixa da Dynamic Island fica sempre preta, também depois que a de desconto sai da tela */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--preto); }
 /* cabeçalho preto (pedido do Gabriel, v10): fixo no computador, solto no celular */
-.topo { position: sticky; top: 0; z-index: 30; background: var(--preto); color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .1); }
-.topo__linha { position: relative; z-index: 2; display: flex; align-items: center; height: 64px; padding: 0 var(--margem); }
-.topo__logo img { height: 24px; width: auto; filter: invert(1); }
-.topo__menu { display: flex; gap: 34px; margin: 0 auto; }
+.topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--preto); color: #fff; }
+.topo__linha { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; padding: 0 var(--margem); }
+.topo__logo { display: block; padding: 6px 0; }
+.topo__logo img { height: 34px; width: auto; filter: invert(1); }
+.topo__menu { display: flex; gap: 32px; justify-self: start; margin-left: -2px; grid-column: 1; grid-row: 1; }
+.topo__logo { grid-column: 2; grid-row: 1; }
+.topo__icones { grid-column: 3; grid-row: 1; }
+.topo__abrir { grid-column: 1; grid-row: 1; }
 .topo__item { position: relative; padding: 10px 0; border: 0; background: none; color: rgba(255, 255, 255, .88); font: 400 15px/1 var(--corpo); cursor: pointer; }
 .topo__item::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2, .7, .1, 1); }
 .topo__item:hover::after, .topo__item[aria-expanded="true"]::after { transform: scaleX(1); }
-.topo__icones { display: flex; align-items: center; }
+.topo__icones { display: flex; align-items: center; justify-self: end; margin-right: -10px; }
 .topo__icones a, .topo__icones button { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; color: #fff; cursor: pointer; }
 /* hambúrguer: dois traços que viram um X */
-.topo__abrir { display: none !important; position: relative; }
+.topo__abrir { display: none !important; position: relative; width: 44px; height: 44px; margin-left: -10px; background: none; border: 0; color: #fff; cursor: pointer; justify-self: start; place-items: center; }
 .topo__abrir span { position: absolute; left: 12px; width: 20px; height: 1.4px; background: currentColor; transition: transform .45s cubic-bezier(.2, .7, .1, 1); }
 .topo__abrir span:first-child { transform: translateY(-4px); }
 .topo__abrir span:last-child { transform: translateY(4px); }
@@ -128,8 +140,9 @@ button { font: inherit; }
 }
 
 /* ---------- Botões ---------- */
-.botao { display: inline-block; margin-top: 24px; padding: 13px 26px; border-radius: 999px; background: var(--branco); color: var(--preto); font: 400 15px/1 var(--corpo); letter-spacing: .02em; transition: opacity .2s; }
-.botao:hover { opacity: .85; }
+.botao { display: inline-block; margin-top: 22px; padding: 13px 26px; border-radius: 999px; background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85); font: 400 15px/1 var(--corpo); letter-spacing: .02em; transition: opacity .2s; }
+.botao { transition: background .3s, color .3s; }
+.botao:hover { background: #fff; color: var(--preto); opacity: 1; }
 
 /* ---------- Banner: foto de ponta a ponta, texto por cima ---------- */
 .banner { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - 98px); overflow: hidden; color: var(--branco); }
@@ -151,6 +164,8 @@ button { font: inherit; }
 .titulo { text-wrap: balance; font-family: var(--titulo); font-weight: 500; font-size: calc(clamp(44px, 5.4vw, 84px) * var(--titulo-escala)); line-height: var(--titulo-linha); letter-spacing: var(--titulo-espaco); text-transform: uppercase; }
 /* títulos sempre no peso regular (400), nem negrito nem fino: pedido do Gabriel */
 .apoio { margin-top: 12px; max-width: 40ch; font-size: 1em; }
+/* linha curta acima do título, como na referência */
+.chapeu { margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: .01em; opacity: .9; }
 .preco { margin-top: 8px; font-size: 15px; }
 
 /* o nome de cada peça: uma letra com personalidade, em tamanho contido */
@@ -170,7 +185,7 @@ button { font: inherit; }
   -webkit-mask-image: linear-gradient(to right, transparent, #000 28%); mask-image: linear-gradient(to right, transparent, #000 28%); }
 .cores__fotos img.ativa { opacity: 1; }
 .cores__texto { position: relative; z-index: 1; padding: 64px var(--margem); }
-.cores__nome { margin-top: 28px; font-family: var(--titulo); font-size: calc(clamp(40px, 4.6vw, 72px) * var(--titulo-escala)); line-height: 1; text-transform: uppercase; letter-spacing: var(--titulo-espaco); color: var(--cor, #fff); transition: color .6s; min-height: 1em; }
+.cores__nome { margin-top: 22px; font-family: var(--titulo); font-size: calc(clamp(40px, 4.6vw, 72px) * var(--titulo-escala)); line-height: 1; text-transform: uppercase; letter-spacing: var(--titulo-espaco); color: var(--cor, #fff); transition: color .6s; min-height: 1em; }
 .cores__bolas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; list-style: none; }
 .cores__bolas button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--b); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); transition: transform .25s, box-shadow .25s; }
 .cores__bolas button[aria-pressed="true"] { transform: scale(1.12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 0 0 3px #120d09, 0 0 0 4px rgba(255, 255, 255, .85); }
@@ -186,6 +201,21 @@ button { font: inherit; }
 .rodape nav a { padding: 8px 0; }
 
 
+/* ---------- Ao rolar: o texto sobe de leve ao entrar e a foto assenta (zoom de 1,06 para 1) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* a linha do tempo é a faixa inteira: o texto termina de subir quando a faixa ainda está entrando, e nunca fica apagado com ela na tela */
+    .banner:not(.banner--abre), .cores { view-timeline: --faixa block; }
+    .banner:not(.banner--abre) .banner__texto > *, .cores__texto > * { animation: sobe linear both; animation-timeline: --faixa; animation-range: entry 15% entry 70%; }
+    .banner:not(.banner--abre) .banner__texto > :nth-child(2), .cores__texto > :nth-child(2) { animation-range: entry 22% entry 76%; }
+    .banner:not(.banner--abre) .banner__texto > :nth-child(n+3), .cores__texto > :nth-child(n+3) { animation-range: entry 30% entry 84%; }
+    .banner:not(.banner--abre) > picture img { animation: assenta linear both; animation-timeline: --faixa; animation-range: entry 0% cover 50%; }
+  }
+}
+@keyframes sobe { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes assenta { from { transform: scale(1.06); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .aviso__trilho { animation: none; } }
+
 /* ---------- A luz acende uma vez, ao abrir ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .banner--abre picture img { animation: acende 2.6s cubic-bezier(.3, 0, .2, 1) .15s both; }
@@ -196,16 +226,15 @@ button { font: inherit; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 820px) {
-  .topo { position: relative; }   /* no celular o cabeçalho rola junto com a página */
-  .topo__linha { height: 56px; }
-  .topo__logo img { height: 21px; }
+  .topo__linha { height: 60px; }
+  .topo__logo img { height: 28px; }
   .topo__menu { display: none; }
-  .topo__icones { margin-left: auto; margin-right: -10px; }
+
   .topo__abrir { display: grid !important; }
   .painel { display: none; }
   .aviso { font-size: 12px; }
 
-  .banner { min-height: 100svh; }
+  .banner { min-height: calc(100svh - 56px); }
   .banner--abre { min-height: calc(100svh - 92px); }   /* a abertura divide a primeira tela com o aviso e o cabeçalho */
   .banner::after { background: linear-gradient(to top, rgba(0, 0, 0, .72), rgba(0, 0, 0, .25) 34%, transparent 52%); }
   .banner--dir { justify-content: flex-start; text-align: left; }
@@ -240,9 +269,10 @@ button { font: inherit; }
 </head>
 <body>
 
-<p class="aviso">Leve 2 luminárias: 5% de desconto e frete grátis</p>
+<div class="aviso" role="note" aria-label="Leve 2 luminárias: 5% de desconto e frete grátis"><div class="aviso__trilho" aria-hidden="true"><span>Leve 2 luminárias: 5% de desconto e frete grátis</span><span>Leve 2 luminárias: 5% de desconto e frete grátis</span><span>Leve 2 luminárias: 5% de desconto e frete grátis</span><span>Leve 2 luminárias: 5% de desconto e frete grátis</span><span>Leve 2 luminárias: 5% de desconto e frete grátis</span><span>Leve 2 luminárias: 5% de desconto e frete grátis</span><span>Leve 2 luminárias: 5% de desconto e frete grátis</span><span>Leve 2 luminárias: 5% de desconto e frete grátis</span></div></div>
 <header class="topo" id="topo">
   <div class="topo__linha">
+    <button class="topo__abrir" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
     <a class="topo__logo" href="#" aria-label="Dingut, início"><img src="logo.svg" alt="Dingut" width="1174" height="456"></a>
     <nav class="topo__menu" aria-label="Principal">
       <button class="topo__item topo__item--abre" aria-expanded="false" aria-controls="painel">Luminárias</button>
@@ -253,7 +283,6 @@ button { font: inherit; }
     <div class="topo__icones">
       <a href="#" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
       <a href="#" aria-label="Sacola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
-      <button class="topo__abrir" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
     </div>
   </div>
   <span class="topo__fio" aria-hidden="true"></span>
@@ -327,8 +356,8 @@ button { font: inherit; }
       <img src="fotos/real/DSC05487-0.jpg" alt="Uma mulher acende a Bruder de base vermelha em cima do toca-discos, embaixo da escada">
     </picture>
     <div class="banner__texto">
+      <p class="chapeu">Luminárias de mesa</p>
       <h1 class="titulo">Luz baixa,<br>conversa longa</h1>
-      <p class="apoio">Luminárias de mesa desenhadas parte a parte. Na foto, a Bruder de base vermelha.</p>
       <a class="botao" href="#bruder">Ver as luminárias</a>
     </div>
   </section>
@@ -340,8 +369,8 @@ button { font: inherit; }
       <img src="fotos/real/DSC05386-0.jpg" alt="Nuvem acesa numa mesa à noite, um gato olhando para a luz">
     </picture>
     <div class="banner__texto">
+      <p class="chapeu">Tamanho Mini</p>
       <h2 class="nome nome--nuvem">Nuvem</h2>
-      <p class="apoio">Duas curvas e dezenas de linhas finas. Tamanho Mini, cabe na mesa de cabeceira.</p>
       <p class="preco">R$ 180 no pix</p>
       <a class="botao" href="#">Escolher a cor</a>
     </div>
@@ -354,8 +383,8 @@ button { font: inherit; }
       <img src="fotos/real/DSC05462.jpg" alt="Puffy acesa no balcão da cozinha enquanto uma mulher cozinha ao fundo">
     </picture>
     <div class="banner__texto">
+      <p class="chapeu">Três bolhas de luz</p>
       <h2 class="nome nome--puffy">Puffy</h2>
-      <p class="apoio">Três bolhas empilhadas, com linhas soltas que a luz desenha por dentro.</p>
       <p class="preco">R$ 288 no pix</p>
       <a class="botao" href="#">Escolher a cor</a>
     </div>
@@ -368,8 +397,8 @@ button { font: inherit; }
       <img src="fotos/real/DSC05044.jpg" alt="Uma menina segura a Bruder de base azul-escura acesa, no jardim, ao entardecer">
     </picture>
     <div class="banner__texto">
+      <p class="chapeu">Irmão, em alemão</p>
       <h2 class="nome nome--bruder">Bruder</h2>
-      <p class="apoio">Irmão, em alemão. O difusor em anéis finos espalha a luz por igual.</p>
       <p class="preco">R$ 288 no pix</p>
       <a class="botao" href="#">Escolher a cor</a>
     </div>
@@ -382,8 +411,8 @@ button { font: inherit; }
       <img src="fotos/real/DSC05522.jpg" alt="Mellow de base verde acesa na varanda, de dia, com o jardim ao fundo">
     </picture>
     <div class="banner__texto">
+      <p class="chapeu">Lisa e macia</p>
       <h2 class="nome nome--mellow">Mellow</h2>
-      <p class="apoio">Três bolhas lisas e macias. Acesa também de dia.</p>
       <p class="preco">R$ 288 no pix</p>
       <a class="botao" href="#">Escolher a cor</a>
     </div>
@@ -392,8 +421,8 @@ button { font: inherit; }
   <!-- Cores de base: a Bruder acesa troca de base -->
   <section class="cores" id="cores">
     <div class="cores__texto">
+      <p class="chapeu">Toque numa cor</p>
       <h2 class="titulo">Seis cores de base</h2>
-      <p class="apoio">O difusor é sempre o mesmo. Toque numa cor para ver a Bruder com ela.</p>
       <p class="cores__nome" aria-live="polite">Vermelho</p>
       <ul class="cores__bolas">
         <li><button style="--b:#9a2a24" data-cor="vermelho" data-nome="Vermelho" aria-pressed="true" aria-label="Vermelho"></button></li>
@@ -421,8 +450,8 @@ button { font: inherit; }
       <img src="fotos/real/DSC05639.jpg" alt="Pólis de base preta acesa num móvel de madeira ao lado da poltrona, à noite">
     </picture>
     <div class="banner__texto">
+      <p class="chapeu">Tamanho Mini</p>
       <h2 class="nome nome--polis">Pólis</h2>
-      <p class="apoio">Um cilindro em caneluras, como uma coluna. Tamanho Mini.</p>
       <p class="preco">R$ 180 no pix</p>
       <a class="botao" href="#">Escolher a cor</a>
     </div>
@@ -437,8 +466,8 @@ button { font: inherit; }
       <img src="fotos/real/DSC05785.jpg" alt="Bruder de base amarela acesa na bancada de trabalho, entre ferramentas, sob luz rosa">
     </picture>
     <div class="banner__texto">
+      <p class="chapeu">Feitas em Presidente Prudente</p>
       <h2 class="titulo">Desenhadas parte a parte</h2>
-      <p class="apoio">Base, difusor, interruptor e fio pensados um a um, em Presidente Prudente, por dois irmãos.</p>
       <a class="botao" href="#">Conhecer a Dingut</a>
     </div>
   </section>

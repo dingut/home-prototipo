@@ -71,12 +71,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .topo__icones { display: flex; align-items: center; justify-self: end; margin-right: -10px; }
 .topo__icones a, .topo__icones button { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; color: #fff; cursor: pointer; }
 /* hambúrguer: dois traços que viram um X */
-.topo__abrir { display: none !important; position: relative; width: 44px; height: 44px; margin-left: -10px; background: none; border: 0; color: #fff; cursor: pointer; justify-self: start; place-items: center; }
-.topo__abrir span { position: absolute; left: 12px; width: 20px; height: 1.4px; background: currentColor; transition: transform .45s cubic-bezier(.2, .7, .1, 1); }
-.topo__abrir span:first-child { transform: translateY(-4px); }
-.topo__abrir span:last-child { transform: translateY(4px); }
-.topo__abrir[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
-.topo__abrir[aria-expanded="true"] span:last-child { transform: rotate(-45deg); }
+/* botão Menu: dois traços que viram um X, e a palavra Menu ao lado no computador */
+.topo__abrir { display: inline-flex; align-items: center; gap: 12px; height: 44px; margin-left: -10px; padding: 0 10px; background: none; border: 0; color: #fff; cursor: pointer; justify-self: start; font: 400 15px/1 var(--corpo); }
+.topo__abrir-icone { position: relative; width: 22px; height: 12px; }
+.topo__abrir-icone span { position: absolute; left: 0; width: 20px; height: 1.4px; background: currentColor; transition: transform .45s cubic-bezier(.2, .7, .1, 1); }
+.topo__abrir-icone span:first-child { transform: translateY(1px); }
+.topo__abrir-icone span:last-child { transform: translateY(10px); }
+.topo__abrir[aria-expanded="true"] .topo__abrir-icone span:first-child { transform: translateY(5.5px) rotate(45deg); }
+.topo__abrir[aria-expanded="true"] .topo__abrir-icone span:last-child { transform: translateY(5.5px) rotate(-45deg); }
 /* o fio de luz: o degradê da marca acende da esquerda para a direita quando um menu abre */
 .topo__fio { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; z-index: 3; background: var(--degrade); transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2, .7, .1, 1); pointer-events: none; }
 .menu-aberto .topo__fio { transform: scaleX(1); }
@@ -114,6 +116,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .painel__pequenos { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 26px; }
 .painel__pequenos a { display: inline-block; padding: 8px 0; font-size: 14px; color: rgba(255, 255, 255, .7); transition: color .3s; }
 .painel__pequenos a:hover { color: #fff; }
+.painel__conta { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 14px; }
+.painel__conta a { display: inline-block; padding: 6px 0; font-size: 13px; color: rgba(255, 255, 255, .5); transition: color .3s; }
+.painel__conta a:hover { color: #fff; }
 /* entrada em sequência: cada item aparece um pouco depois do anterior */
 .painel [style*="--i"], .gaveta [style*="--i"] { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .1, 1); transition-delay: 0s; }
 .painel.aberto [style*="--i"], .gaveta.aberta [style*="--i"] { opacity: 1; transform: none; transition-delay: calc(.12s + var(--i) * .05s); }
@@ -145,7 +150,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   font-family: var(--titulo); font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 .gaveta__pequenos { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin-top: 26px; }
 .gaveta__pequenos a { display: block; padding: 11px 0; font-size: 15px; color: rgba(255, 255, 255, .78); }
-.gaveta__pe { display: flex; gap: 24px; margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 14px; }
+.gaveta__pe { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 14px; }
 .gaveta__pe a { padding: 10px 0; color: rgba(255, 255, 255, .6); }
 .gaveta [style*="--i"] { transition-delay: 0s; }
 .gaveta.aberta [style*="--i"] { transition-delay: calc(.28s + var(--i) * .06s); }
@@ -292,7 +297,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .topo__logo img { height: 28px; }
   .topo__menu { display: none; }
 
-  .topo__abrir { display: grid !important; }
+  .topo__abrir-texto { display: none; }
   .painel { display: none; }
   .faixa-a { font-size: 10px; letter-spacing: .12em; }
 
@@ -348,14 +353,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <div class="faixa-a" role="note"><div class="giro" data-giro><span class="ativa">Leve 2 luminárias: 5% de desconto e frete grátis</span><span>10% de desconto no pix</span><span>Retirada grátis em Presidente Prudente</span></div></div>
 <header class="topo" id="topo">
   <div class="topo__linha">
-    <button class="topo__abrir" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
+    <button class="topo__abrir" aria-label="Abrir menu" aria-expanded="false"><span class="topo__abrir-icone" aria-hidden="true"><span></span><span></span></span><span class="topo__abrir-texto">Menu</span></button>
     <a class="topo__logo" href="#" aria-label="Dingut, início"><img src="logo.svg" alt="Dingut" width="1174" height="456"></a>
-    <nav class="topo__menu" aria-label="Principal">
-      <button class="topo__item topo__item--abre" aria-expanded="false" aria-controls="painel">Luminárias</button>
-      <a class="topo__item" href="#cores">Cores</a>
-      <a class="topo__item" href="#parte">A Dingut</a>
-      <a class="topo__item" href="#">Para empresas</a>
-    </nav>
     <div class="topo__icones">
       <a href="#" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
       <a href="#" aria-label="Sacola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
@@ -376,27 +375,33 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <div class="painel__dentro">
       <p class="painel__rotulo" style="--i:0">Luminárias</p>
       <ul class="painel__nomes">
-        <li style="--i:1"><a class="painel__nome ativa" data-k="bruder" href="#"><span class="nome nome--bruder">Bruder</span><span class="painel__preco">R$ 288 no pix</span></a></li>
-        <li style="--i:2"><a class="painel__nome" data-k="nuvem" href="#"><span class="nome nome--nuvem">Nuvem</span><span class="painel__preco">R$ 180 no pix</span></a></li>
-        <li style="--i:3"><a class="painel__nome" data-k="puffy" href="#"><span class="nome nome--puffy">Puffy</span><span class="painel__preco">R$ 288 no pix</span></a></li>
-        <li style="--i:4"><a class="painel__nome" data-k="mellow" href="#"><span class="nome nome--mellow">Mellow</span><span class="painel__preco">R$ 288 no pix</span></a></li>
-        <li style="--i:5"><a class="painel__nome" data-k="polis" href="#"><span class="nome nome--polis">Pólis</span><span class="painel__preco">R$ 180 no pix</span></a></li>
-        <li style="--i:6"><a class="painel__nome" data-k="vento" href="#"><span class="nome nome--vento">Vento</span><span class="painel__preco">R$ 180 no pix</span></a></li>
+        <li style="--i:1"><a class="painel__nome ativa" data-k="bruder" href="https://dingut.com.br/produtos/bruder/"><span class="nome nome--bruder">Bruder</span><span class="painel__preco">R$ 288 no pix</span></a></li>
+        <li style="--i:2"><a class="painel__nome" data-k="nuvem" href="https://dingut.com.br/produtos/nuvem/"><span class="nome nome--nuvem">Nuvem</span><span class="painel__preco">R$ 180 no pix</span></a></li>
+        <li style="--i:3"><a class="painel__nome" data-k="puffy" href="https://dingut.com.br/produtos/puffy/"><span class="nome nome--puffy">Puffy</span><span class="painel__preco">R$ 288 no pix</span></a></li>
+        <li style="--i:4"><a class="painel__nome" data-k="mellow" href="https://dingut.com.br/produtos/mellow/"><span class="nome nome--mellow">Mellow</span><span class="painel__preco">R$ 288 no pix</span></a></li>
+        <li style="--i:5"><a class="painel__nome" data-k="polis" href="https://dingut.com.br/produtos/polis/"><span class="nome nome--polis">Pólis</span><span class="painel__preco">R$ 180 no pix</span></a></li>
+        <li style="--i:6"><a class="painel__nome" data-k="vento" href="https://dingut.com.br/produtos/vento/"><span class="nome nome--vento">Vento</span><span class="painel__preco">R$ 180 no pix</span></a></li>
       </ul>
       <div class="painel__pe" style="--i:8">
         <ul class="painel__secoes">
-          <li><a href="#">Todas</a></li>
-          <li><a href="#cores">Cores</a></li>
-          <li><a href="#parte">A Dingut</a></li>
-          <li><a href="#">Para empresas</a></li>
+          <li><a href="https://dingut.com.br/produtos/">Todas as luminárias</a></li>
+          <li><a href="https://dingut.com.br/sobre-a-dingut/">Sobre a Dingut</a></li>
+          <li><a href="https://dingut.com.br/para-empresas/">Para empresas</a></li>
+          <li><a href="https://dingut.com.br/catalogo/">Catálogo para revendedores</a></li>
         </ul>
         <ul class="painel__pequenos">
-          <li><a href="#">Envio e prazos</a></li>
-          <li><a href="#">Garantia</a></li>
-          <li><a href="#">Dúvidas</a></li>
-          <li><a href="#">Contato</a></li>
+          <li><a href="https://dingut.com.br/perguntas-frequentes/">Perguntas frequentes</a></li>
+          <li><a href="https://dingut.com.br/envio-e-prazos/">Envio e prazos</a></li>
+          <li><a href="https://dingut.com.br/garantia-trocas-e-devolucoes/">Garantia e trocas</a></li>
+          <li><a href="https://dingut.com.br/contato/">Contato</a></li>
         </ul>
       </div>
+      <ul class="painel__conta" style="--i:9">
+        <li><a href="https://dingut.com.br/account/login/">Minha conta</a></li>
+        <li><a href="https://instagram.com/dingut.br" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://wa.me/5518991571135" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://dingut.com.br/politica-de-privacidade/">Política de privacidade</a></li>
+      </ul>
     </div>
   </div>
 </header>
@@ -414,28 +419,30 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <nav class="gaveta__dentro" aria-label="Menu">
     <p class="gaveta__rotulo" style="--i:0">Luminárias</p>
     <ul class="gaveta__nomes">
-      <li style="--i:1"><a class="gaveta__nome ativa" data-k="bruder" href="#"><span class="nome nome--bruder">Bruder</span><span class="gaveta__preco">R$ 288 no pix</span></a></li>
-      <li style="--i:2"><a class="gaveta__nome" data-k="nuvem" href="#"><span class="nome nome--nuvem">Nuvem</span><span class="gaveta__preco">R$ 180 no pix</span></a></li>
-      <li style="--i:3"><a class="gaveta__nome" data-k="puffy" href="#"><span class="nome nome--puffy">Puffy</span><span class="gaveta__preco">R$ 288 no pix</span></a></li>
-      <li style="--i:4"><a class="gaveta__nome" data-k="mellow" href="#"><span class="nome nome--mellow">Mellow</span><span class="gaveta__preco">R$ 288 no pix</span></a></li>
-      <li style="--i:5"><a class="gaveta__nome" data-k="polis" href="#"><span class="nome nome--polis">Pólis</span><span class="gaveta__preco">R$ 180 no pix</span></a></li>
-      <li style="--i:6"><a class="gaveta__nome" data-k="vento" href="#"><span class="nome nome--vento">Vento</span><span class="gaveta__preco">R$ 180 no pix</span></a></li>
+      <li style="--i:1"><a class="gaveta__nome ativa" data-k="bruder" href="https://dingut.com.br/produtos/bruder/"><span class="nome nome--bruder">Bruder</span><span class="gaveta__preco">R$ 288 no pix</span></a></li>
+      <li style="--i:2"><a class="gaveta__nome" data-k="nuvem" href="https://dingut.com.br/produtos/nuvem/"><span class="nome nome--nuvem">Nuvem</span><span class="gaveta__preco">R$ 180 no pix</span></a></li>
+      <li style="--i:3"><a class="gaveta__nome" data-k="puffy" href="https://dingut.com.br/produtos/puffy/"><span class="nome nome--puffy">Puffy</span><span class="gaveta__preco">R$ 288 no pix</span></a></li>
+      <li style="--i:4"><a class="gaveta__nome" data-k="mellow" href="https://dingut.com.br/produtos/mellow/"><span class="nome nome--mellow">Mellow</span><span class="gaveta__preco">R$ 288 no pix</span></a></li>
+      <li style="--i:5"><a class="gaveta__nome" data-k="polis" href="https://dingut.com.br/produtos/polis/"><span class="nome nome--polis">Pólis</span><span class="gaveta__preco">R$ 180 no pix</span></a></li>
+      <li style="--i:6"><a class="gaveta__nome" data-k="vento" href="https://dingut.com.br/produtos/vento/"><span class="nome nome--vento">Vento</span><span class="gaveta__preco">R$ 180 no pix</span></a></li>
     </ul>
     <ul class="gaveta__secoes" style="--i:8">
-      <li><a href="#">Todas</a></li>
-      <li><a href="#cores">Cores</a></li>
-      <li><a href="#parte">A Dingut</a></li>
-      <li><a href="#">Para empresas</a></li>
+      <li><a href="https://dingut.com.br/produtos/">Todas as luminárias</a></li>
+      <li><a href="https://dingut.com.br/sobre-a-dingut/">Sobre a Dingut</a></li>
+      <li><a href="https://dingut.com.br/para-empresas/">Para empresas</a></li>
+      <li><a href="https://dingut.com.br/catalogo/">Catálogo para revendedores</a></li>
     </ul>
     <ul class="gaveta__pequenos" style="--i:9">
-      <li><a href="#">Envio e prazos</a></li>
-      <li><a href="#">Garantia</a></li>
-      <li><a href="#">Dúvidas</a></li>
-      <li><a href="#">Contato</a></li>
+      <li><a href="https://dingut.com.br/perguntas-frequentes/">Perguntas frequentes</a></li>
+      <li><a href="https://dingut.com.br/envio-e-prazos/">Envio e prazos</a></li>
+      <li><a href="https://dingut.com.br/garantia-trocas-e-devolucoes/">Garantia e trocas</a></li>
+      <li><a href="https://dingut.com.br/contato/">Contato</a></li>
+      <li><a href="https://dingut.com.br/politica-de-privacidade/">Política de privacidade</a></li>
     </ul>
     <div class="gaveta__pe" style="--i:10">
-      <a href="#">Entrar</a>
-      <a href="#">Instagram</a>
+      <a href="https://dingut.com.br/account/login/">Minha conta</a>
+      <a href="https://instagram.com/dingut.br" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/5518991571135" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </nav>
 </div>
@@ -621,7 +628,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   // Menus (protótipo): painel das luminárias no computador, gaveta de tela cheia no celular
   (function () {
     var corpo = document.body, topo = document.getElementById('topo'), painel = document.getElementById('painel'),
-        gaveta = document.getElementById('gaveta'), botaoPainel = topo.querySelector('.topo__item--abre'),
+        gaveta = document.getElementById('gaveta'), botaoPainel = topo.querySelector('.topo__abrir'), largo = matchMedia('(min-width: 821px)'),
         botaoGaveta = topo.querySelector('.topo__abrir'), veu = document.querySelector('.veu'), espera = null;
     function abre(el, botao, classe) {
       clearTimeout(el._fecha); el.hidden = false;
@@ -639,8 +646,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       painel.style.setProperty('--cx', (r.left + r.width / 2) + 'px'); painel.style.setProperty('--cy', (r.top + r.height / 2 - fim) + 'px');
       abre(painel, botaoPainel, 'aberto');
     }
-    botaoPainel.addEventListener('click', function () { painel.hidden || !painel.classList.contains('aberto') ? abrePainel() : fecha(painel, botaoPainel, 'aberto'); });
-    botaoPainel.addEventListener('mouseenter', function () { espera = setTimeout(abrePainel, 140); });
     // nomes do painel: acendem um por um; o mouse num nome acende ele na hora e para a sequência
     (function () {
       var nomesP = painel.querySelectorAll('.painel__nome'), luzesP = painel.querySelectorAll('.painel__luz img'), vezP = 0, cicloP = null;
@@ -653,11 +658,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         if (!painel.classList.contains('aberto')) { clearInterval(cicloP); cicloP = null; acendeP(0); }
       });
     })();
-    botaoPainel.addEventListener('mouseleave', function () { clearTimeout(espera); });
-    topo.querySelectorAll('.topo__menu a').forEach(function (a) { a.addEventListener('mouseenter', function () { fecha(painel, botaoPainel, 'aberto'); }); });
-    topo.addEventListener('mouseleave', function () { clearTimeout(espera); fecha(painel, botaoPainel, 'aberto'); });
     // celular: hambúrguer abre e fecha a gaveta
     botaoGaveta.addEventListener('click', function () {
+      if (largo.matches) { painel.hidden || !painel.classList.contains('aberto') ? (abrePainel(), botaoGaveta.setAttribute('aria-label', 'Fechar menu')) : (fecha(painel, botaoPainel, 'aberto'), botaoGaveta.setAttribute('aria-label', 'Abrir menu')); return; }
       gaveta.style.setProperty('--topo-fim', Math.max(0, topo.getBoundingClientRect().bottom) + 'px');
       if (gaveta.classList.contains('aberta')) { fecha(gaveta, botaoGaveta, 'aberta'); corpo.classList.remove('menu-celular'); botaoGaveta.setAttribute('aria-label', 'Abrir menu'); }
       else {

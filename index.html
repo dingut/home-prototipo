@@ -51,10 +51,10 @@ body:not([data-faixa="a"]) .topo { margin-top: 0; border-top: env(safe-area-inse
 .giro span.ativa { opacity: 1; transform: none; }
 .giro span.saindo { opacity: 0; transform: translateY(-100%); }
 /* A: fina, cinza bem escuro (não se mistura com o cabeçalho preto), letras pequenas e espaçadas */
-.faixa-a { display: none; justify-content: center; background: #1a1714; color: rgba(255, 255, 255, .72); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px; }
+.faixa-a { display: none; justify-content: center; background: var(--preto); color: rgba(255, 255, 255, .72); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px; }
 .faixa-a .giro { text-align: center; }
 /* B: preta, entre a abertura e a primeira luminária; o texto passa bem devagar e some nas bordas */
-.faixa-b { display: none; position: relative; overflow: hidden; background: var(--preto); color: rgba(255, 255, 255, .62); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 15px 0;
+.faixa-b { display: none; position: relative; overflow: hidden; background: var(--preto); color: rgba(255, 255, 255, .62); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 7px 0; line-height: 1.4;
 }
 /* as bordas escurecem por cima do texto (sem máscara: a máscara deixava ver o fundo branco da página) */
 .faixa-b::before, .faixa-b::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 1; width: 14%; pointer-events: none; }
@@ -291,7 +291,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .topo__abrir { display: grid !important; }
   .painel { display: none; }
   .faixa-a { font-size: 10px; letter-spacing: .12em; }
-  .faixa-b { font-size: 11px; padding: 13px 0; }
+  .faixa-b { font-size: 11px; padding: 6px 0; }
   .pilula-c { font-size: 12px; }
 
   .banner { min-height: calc(100svh - 56px); }

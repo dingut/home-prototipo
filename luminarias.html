@@ -528,13 +528,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .p-meio-esq::after { background: linear-gradient(to right, rgba(0, 0, 0, .6), rgba(0, 0, 0, .18) 42%, transparent 60%); }
   .p-meio-dir::after { background: linear-gradient(to left, rgba(0, 0, 0, .6), rgba(0, 0, 0, .18) 42%, transparent 60%); }
 }
-
-/* ---------- Teste do visual analógico (protótipo, 01/12): botão no canto troca as fotos de ambiente entre a crua e as versões A, B e C ---------- */
-.troca-fotos { position: fixed; left: 12px; bottom: 12px; z-index: 70; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(20, 16, 14, .74); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font: 400 13px/1 var(--corpo); color: #fff; box-shadow: 0 8px 30px rgba(0, 0, 0, .4); }
-.troca-fotos span { padding: 0 6px 0 10px; color: rgba(255, 255, 255, .55); }
-.troca-fotos button { height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: rgba(255, 255, 255, .7); font: inherit; cursor: pointer; transition: background .3s, color .3s; }
-.troca-fotos button[aria-pressed="true"] { background: rgba(255, 255, 255, .16); color: #fff; }
-@media (max-width: 820px) { .troca-fotos { bottom: calc(12px + env(safe-area-inset-bottom)); font-size: 12px; } .troca-fotos button { padding: 0 10px; } }
 /* ---------- Todas as luminárias ---------- */
 .todas { color: #fff; }
 /* título discreto, na letra do texto (pedido do Gabriel: o grande em caixa alta gritava) */
@@ -882,21 +875,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 </footer>
 
 <script>
-  // Teste do visual analógico: troca toda foto de ambiente (fotos/cruas/) pela versão escolhida; a escolha fica guardada neste navegador
-  (function () {
-    var v = 'crua'; try { v = localStorage.getItem('dg-fotos') || 'crua'; } catch (e) {}
-    var pasta = function () { return v === 'crua' ? 'fotos/cruas/' : 'fotos/cruas-' + v + '/'; };
-    function troca(el) { ['src', 'srcset'].forEach(function (a) { var s = el.getAttribute(a); if (!s || s.indexOf('fotos/cruas') < 0) return; var n = s.replace(/fotos\/cruas(-[abc])?\//g, pasta()); if (n !== s) el.setAttribute(a, n); }); }
-    function tudo() { document.querySelectorAll('img, source').forEach(troca); }
-    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'attributes') troca(m.target); else m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.matches('img, source')) troca(n); n.querySelectorAll && n.querySelectorAll('img, source').forEach(troca); }); }); })
-      .observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['src', 'srcset'] });
-    var caixa = document.createElement('div'); caixa.className = 'troca-fotos'; caixa.setAttribute('role', 'group'); caixa.setAttribute('aria-label', 'Versão das fotos');
-    caixa.innerHTML = '<span>Fotos</span>' + [['crua', 'Crua'], ['a', 'A Denso'], ['b', 'B Brilho'], ['c', 'C Grão']].map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('');
-    function aplica(x) { v = x; caixa.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === x); }); tudo(); }
-    caixa.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; aplica(b.dataset.v); try { localStorage.setItem('dg-fotos', v); } catch (e) {} });
-    document.body.appendChild(caixa); aplica(v);
-  })();
-
 
   // Quem está navegando pelo teclado (só aí o foco muda de lugar sozinho ao abrir e fechar janelas)
   addEventListener('keydown', function (e) { if (e.key === 'Tab') window.dgTeclado = true; });

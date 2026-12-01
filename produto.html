@@ -1457,7 +1457,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       var c = st.cor, fotos = [];
       if (pronta(k, c)) fotos.push(['fotos/todas/' + k + '/capa.webp', P.n + ' acesa, base ' + COR[c].fem + ', fundo colorido']);
       [3, 1, 5, 6].forEach(function (n) { fotos.push(['fotos/todas/' + k + '/' + c + '-' + n + '.webp', P.n + ', base ' + COR[c].fem + ', foto ' + n]); });
-      P.cenas.forEach(function (f) { fotos.push(['fotos/grao/' + f, P.n + ' acesa num ambiente']); });
+      P.cenas.forEach(function (f) { fotos.push(['fotos/cruas/' + f, P.n + ' acesa num ambiente']); });
       trilho.innerHTML = fotos.map(function (f, i) { return '<figure><img src="' + f[0] + '" alt="' + f[1] + '"' + (i > 1 ? ' loading="lazy"' : '') + '></figure>'; }).join('');
       trilho.scrollLeft = 0;
       partesFotos();
@@ -1588,8 +1588,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     // ---------- Sobre a peça ----------
     var sob = $('#sobre');
     sob.style.setProperty('--foco', P.banner[2]);
-    sob.querySelector('source').srcset = 'fotos/grao/' + P.banner[1];
-    var simg = sob.querySelector('img'); simg.src = 'fotos/grao/' + P.banner[0]; simg.alt = P.n + ' acesa num ambiente'; simg.loading = 'lazy';
+    sob.querySelector('source').srcset = 'fotos/cruas/' + P.banner[1];
+    var simg = sob.querySelector('img'); simg.src = 'fotos/cruas/' + P.banner[0]; simg.alt = P.n + ' acesa num ambiente'; simg.loading = 'lazy';
     sob.querySelector('.chapeu').textContent = P.chapeu; sob.querySelector('.sobre__frase').textContent = P.frase;
 
     // ---------- Parte a parte: a foto redonda troca de perto a cada parte; passa sozinha devagar até alguém tocar ----------
@@ -1672,7 +1672,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
     // Bom saber: a foto do ambiente que no computador não aparece no Sobre a peça
     var sf = $(".saber__foto"); var sb = P.saber || [P.banner[1], P.banner[2]];   // a Bruder tem uma foto própria, para não repetir a do Sobre a peça
-    sf.style.setProperty("--foco", sb[1]); sf.querySelector("img").src = "fotos/grao/" + sb[0]; sf.querySelector("img").alt = P.n + " acesa num ambiente";
+    sf.style.setProperty("--foco", sb[1]); sf.querySelector("img").src = "fotos/cruas/" + sb[0]; sf.querySelector("img").alt = P.n + " acesa num ambiente";
 
     // ---------- Para comparar ----------
     $('.m-apoio').textContent = P.comparar;

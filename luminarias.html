@@ -7,7 +7,7 @@
 <title>Todas as luminárias, Dingut (protótipo)</title>
 <!-- Protótipo (2026-11-30, pedido do Gabriel): home no estilo de lachambredami.com.
      v4: Bruder na mão da menina (DSC05044/05034); Pólis nítida no celular (DSC05642); Vento maior no celular (DSC05603)
-     e as duas da Vento passadas para noite com a luz acesa (noite.js); cores de base num banner que troca a base ao tocar;
+     e as duas da Vento passadas para noite com a luz acesa (noite.js); cores de base num banner que trocava a base ao tocar (saiu em 01/12);
      títulos em Outfit (escolha do Gabriel, depois de testar Krona, Lexend, Sora, Jost e outras); texto corrido em Inter 300 (escolha do Gabriel); menu novo no PC (painel das luminárias) e no celular (tela cheia); Vento fora até as fotos novas;
      nomes das luminárias com letras mais marcantes, em tamanho contido. v1 a v3 em index-v1/v2/v3.html. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,7 @@
   --titulo-espaco: .06em;
 }
 /* largas e no peso regular, parecidas com a Krona no traço: o jeito das marcas francesas de moda e perfume */
-.titulo, .cores__nome, .tudo { font-weight: 500; }   /* no médio, o peso parecido com o da Krona */
+.titulo, .tudo { font-weight: 500; }   /* no médio, o peso parecido com o da Krona */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 /* o Safari 26 pinta a faixa da Dynamic Island e a barra do pé com a cor do body (ignora theme-color e ::before): body preto */
@@ -176,7 +176,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (min-width: 821px) {
   /* proporção das faixas da La Chambre: 16:10 (1425 × 890 numa tela 1440) em qualquer largura; a abertura ainda cabe na primeira tela.
      O Sobre a peça da página da luminária segue no formato anterior (890 px, 1920 × 890 acima disso) */
-  .banner, .cores { min-height: 62.5vw; }
+  .banner { min-height: 62.5vw; }
   .banner.sobre { min-height: max(890px, 46.4vw); }
   .banner--abre { min-height: min(62.5vw, calc(100svh - 98px)); }
   .banner > picture img { object-position: var(--foco, center); }
@@ -200,19 +200,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nome--mellow { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-variation-settings: 'SOFT' 100, 'opsz' 144; font-size: clamp(52px, 5.8vw, 90px); letter-spacing: -.02em; }
 .nome--polis  { font-family: 'Cinzel', serif; font-weight: 600; font-size: clamp(46px, 5.2vw, 80px); letter-spacing: .06em; }
 .nome--vento  { font-family: 'Yellowtail', cursive; font-size: clamp(58px, 6.4vw, 98px); line-height: 1.1; }
-
-/* ---------- Cores de base: a Bruder acesa troca de base ao tocar ---------- */
-.cores { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; min-height: 62.5vw; overflow: hidden; color: var(--branco);
-  background: linear-gradient(90deg, #120d09 0%, #2a2018 55%, #3b3026 100%); }
-.cores__fotos { position: relative; align-self: stretch; }
-.cores__fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; opacity: 0; transition: opacity .9s ease;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 28%); mask-image: linear-gradient(to right, transparent, #000 28%); }
-.cores__fotos img.ativa { opacity: 1; }
-.cores__texto { position: relative; z-index: 1; padding: 64px var(--lado); }
-.cores__nome { margin-top: 22px; font-family: var(--titulo); font-size: calc(clamp(40px, 4.6vw, 72px) * var(--titulo-escala)); line-height: 1; text-transform: uppercase; letter-spacing: var(--titulo-espaco); color: var(--cor, #fff); transition: color .6s; min-height: 1em; }
-.cores__bolas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; list-style: none; }
-.cores__bolas button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--b); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); transition: transform .25s, box-shadow .25s; }
-.cores__bolas button[aria-pressed="true"] { transform: scale(1.12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 0 0 3px #120d09, 0 0 0 4px rgba(255, 255, 255, .85); }
 
 /* ---------- Ver tudo ---------- */
 .tudo-antigo { display: block; background: var(--degrade); color: var(--branco); text-align: center; padding: clamp(36px, 5vw, 60px) 16px; font-family: var(--titulo); font-size: calc(clamp(36px, 4.4vw, 64px) * var(--titulo-escala)); line-height: 1.05; text-transform: uppercase; letter-spacing: var(--titulo-espaco); }
@@ -434,10 +421,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     /* a linha do tempo é a faixa inteira: o texto termina de subir quando a faixa ainda está entrando, e nunca fica apagado com ela na tela */
-    .banner:not(.banner--abre), .cores { view-timeline: --faixa block; }
-    .banner:not(.banner--abre) .banner__texto > *, .cores__texto > * { animation: sobe linear both; animation-timeline: --faixa; animation-range: entry 15% entry 70%; }
-    .banner:not(.banner--abre) .banner__texto > :nth-child(2), .cores__texto > :nth-child(2) { animation-range: entry 22% entry 76%; }
-    .banner:not(.banner--abre) .banner__texto > :nth-child(n+3), .cores__texto > :nth-child(n+3) { animation-range: entry 30% entry 84%; }
+    .banner:not(.banner--abre) { view-timeline: --faixa block; }
+    .banner:not(.banner--abre) .banner__texto > * { animation: sobe linear both; animation-timeline: --faixa; animation-range: entry 15% entry 70%; }
+    .banner:not(.banner--abre) .banner__texto > :nth-child(2) { animation-range: entry 22% entry 76%; }
+    .banner:not(.banner--abre) .banner__texto > :nth-child(n+3) { animation-range: entry 30% entry 84%; }
     .banner:not(.banner--abre) > picture img { animation: assenta linear both; animation-timeline: --faixa; animation-range: entry 0% cover 50%; }
   }
 }
@@ -492,14 +479,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .apoio { font-size: .95em; }
   #polis picture img { object-position: 32% center; }
 
-  .cores { display: flex; flex-direction: column; min-height: 0; background: #1c1510; }
-  /* altura fixa (não depende de aspect-ratio dentro da grade, que o Safari achatava) e cabe numa tela com o texto */
-  .cores__fotos { order: -1; flex: none; width: 100%; height: 50svh; align-self: auto; }
-  .cores__fotos img { -webkit-mask-image: linear-gradient(to top, transparent, #000 22%); mask-image: linear-gradient(to top, transparent, #000 22%); }
-  .cores__texto { padding: 0 20px 36px; margin-top: -28px; }
-  .cores__nome { margin-top: 14px; }
-  .cores__bolas { margin-top: 12px; }
-  .cores__fotos img { object-position: center 46%; }
   .rodape__topo { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
   .rodape__frase { grid-column: 1 / -1; }
   .rodape__pe { flex-direction: column; }

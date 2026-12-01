@@ -1408,7 +1408,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         difT: 'Três bolhas que espalham a luz', difTxt: 'Branco, em três bolhas com frisos verticais. Ninguém na mesa fica olhando para a lâmpada.',
         alvos: { boca: [50, 33], difusor: [68, 53], base: [60, 80], interruptor: [34.5, 79], fio: [80, 73] },
         chapeu: 'Três bolhas de luz', frase: 'Irmã da Mellow, com as mesmas três bolhas marcadas por frisos verticais. Parece inflada, como uma jaqueta puffer.',
-        banner: ['DSC05462.jpg', 'DSC05456.jpg', '60% 58%'], cenas: ['DSC05452.jpg', 'DSC05460.jpg'] }),
+        banner: ['DSC05462.jpg', 'DSC05456.jpg', '60% 58%'], saber: ['DSC06122.jpg', '68% 45%'], cenas: ['DSC05452.jpg', 'fotos/editadas/puffy-sinuca-cel.jpg'] }),
       mellow: junta(BOLHAS, { n: 'Mellow', preco: 320, cria: 'verde', desenho: 'bolhas', tamanho: 'Padrão', medida: '19,9 × 18 cm',
         difT: 'Três bolhas que espalham a luz', difTxt: 'Branco e liso, em três bolhas. Ninguém na mesa fica olhando para a lâmpada.',
         alvos: { boca: [50, 27], difusor: [69, 49], base: [60, 74], interruptor: [34.5, 75], fio: [74, 71] },
@@ -1418,7 +1418,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         difT: 'Caneluras que espalham a luz', difTxt: 'Branco, com caneluras de cima a baixo. Ninguém na mesa fica olhando para a lâmpada.',
         alvos: { boca: [50, 28], difusor: [65, 47], base: [57, 77], interruptor: [43, 77], fio: [72, 71.5] },
         chapeu: 'Cidade, em grego', frase: 'A mais clássica das peças, com caneluras de cima a baixo como uma coluna greco-romana.',
-        banner: ['DSC05639.jpg', 'DSC05642.jpg', '57% 60%'], cenas: ['DSC05644.jpg', 'DSC05647.jpg', 'DSC05503.jpg'] }),
+        banner: ['DSC05639.jpg', 'DSC05642.jpg', '57% 60%'], cenas: ['DSC06303.jpg', 'DSC05647.jpg', 'DSC06202.jpg'] }),
       vento: junta(MINI, { n: 'Vento', preco: 200, cria: 'bege', desenho: 'tecido', tamanho: 'Mini', medida: '20 × 14,4 cm', dif: '14,4 cm (quadrado)',
         difT: 'Dobras que espalham a luz', difTxt: 'Branco e quadrado, com dobras como as de um tecido. Ninguém na mesa fica olhando para a lâmpada.',
         alvos: { boca: [50, 29], difusor: [67, 48], base: [56, 78], interruptor: [42.5, 77.5], fio: [72, 71.5] },
@@ -1458,7 +1458,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       var c = st.cor, fotos = [];
       if (pronta(k, c)) fotos.push(['fotos/todas/' + k + '/capa.webp', P.n + ' acesa, base ' + COR[c].fem + ', fundo colorido']);
       [3, 1, 5, 6].forEach(function (n) { fotos.push(['fotos/todas/' + k + '/' + c + '-' + n + '.webp', P.n + ', base ' + COR[c].fem + ', foto ' + n]); });
-      P.cenas.forEach(function (f) { fotos.push(['fotos/cruas/' + f, P.n + ' acesa num ambiente']); });
+      P.cenas.forEach(function (f) { fotos.push([f.indexOf('/') < 0 ? 'fotos/cruas/' + f : f, P.n + ' acesa num ambiente']); });
       trilho.innerHTML = fotos.map(function (f, i) { return '<figure><img src="' + f[0] + '" alt="' + f[1] + '"' + (i > 1 ? ' loading="lazy"' : '') + '></figure>'; }).join('');
       trilho.scrollLeft = 0;
       partesFotos();
@@ -1673,7 +1673,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
     // Bom saber: a foto do ambiente que no computador não aparece no Sobre a peça
     var sf = $(".saber__foto"); var sb = P.saber || [P.banner[1], P.banner[2]];   // a Bruder tem uma foto própria, para não repetir a do Sobre a peça
-    sf.style.setProperty("--foco", sb[1]); sf.querySelector("img").src = "fotos/cruas/" + sb[0]; sf.querySelector("img").alt = P.n + " acesa num ambiente";
+    sf.style.setProperty("--foco", sb[1]); sf.querySelector("img").src = sb[0].indexOf("/") < 0 ? "fotos/cruas/" + sb[0] : sb[0]; sf.querySelector("img").alt = P.n + " acesa num ambiente";
 
     // ---------- Para comparar ----------
     $('.m-apoio').textContent = P.comparar;

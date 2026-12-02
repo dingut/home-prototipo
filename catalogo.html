@@ -1071,7 +1071,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var COR = {}; CORES.forEach(function (c) { COR[c[0]] = { nome: c[1], fem: c[2], hex: c[3] }; });
     var PADRAO = { linha: 'Linha Padrão', lampada: '12 W', peso: '565 g' }, MINI = { linha: 'Linha Mini', lampada: '9 W', peso: '380 g' };
     var junta = function (a, b) { var o = {}; [a, b].forEach(function (x) { for (var i in x) o[i] = x[i]; }); return o; };
-    // reais: fotos que a página da luminária já usa (banner, Bom saber, cenas), sem repetir; a Bruder só com base vermelha
+    // reais: "arquivo|enquadramento" (o enquadramento é opcional, em object-position); fotos que a página da luminária já usa (banner, Bom saber, cenas), sem repetir; a Bruder só com base vermelha
     var PECAS = {
       bruder: junta(PADRAO, { n: 'Bruder', cria: 'vermelho', chapeu: 'Irmão, em alemão', alt: '23,7 cm', larg: '19 cm', base: '11,4 cm',
         frase: 'Desenhada a partir dos balões de papel japoneses, com frisos de cima a baixo. O nome é "irmão" em alemão, como os dois que a desenharam.',
@@ -1081,7 +1081,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         reais: ['DSC05386.jpg', 'DSC05665.jpg', 'DSC05375.jpg', 'DSC05555.jpg'] }),
       puffy: junta(PADRAO, { n: 'Puffy', cria: 'amarelo', chapeu: 'Três bolhas de luz', alt: '19,9 cm', larg: '18 cm', base: '13,2 cm',
         frase: 'Irmã da Mellow, com as mesmas três bolhas marcadas por frisos verticais. Parece inflada, como uma jaqueta puffer.',
-        reais: ['DSC05462.jpg', 'fotos/editadas/puffy-sinuca-cel.jpg', 'DSC06113.jpg', 'DSC05452.jpg'] }),
+        reais: ['DSC05462.jpg', 'fotos/editadas/puffy-sinuca-cel.jpg', 'DSC06091.jpg|50% 0%', 'DSC05452.jpg'] }),
       mellow: junta(PADRAO, { n: 'Mellow', cria: 'verde', chapeu: 'Lisa e macia', alt: '19,9 cm', larg: '18 cm', base: '13,2 cm',
         frase: 'Redonda como um marshmallow, é a mais cheia das luminárias. A luz sai macia sobre o aparador.',
         reais: ['DSC05522.jpg', 'DSC05548.jpg', 'DSC05509.jpg'] }),
@@ -1106,7 +1106,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     document.getElementById('ct-pecas').innerHTML = ORDEM.map(function (k) {
       var P = PECAS[k];
       var fotos = VISTAS.map(function (v) { return '<figure data-tipo="cor" data-n="' + v + '" style="--c:' + COR[P.cria].hex + '"><img src="' + estudio(k, P.cria, v) + '" alt="' + P.n + ', base ' + COR[P.cria].fem + '" loading="lazy"><span class="ct-selo"><i></i><span>Base ' + COR[P.cria].fem + '</span></span></figure>'; })
-        .concat(P.reais.map(function (f) { return '<figure data-tipo="real"><img src="' + real(f) + '" alt="' + P.n + ' acesa num ambiente" loading="lazy"></figure>'; }));
+        .concat(P.reais.map(function (r) { var f = r.split('|'); return '<figure data-tipo="real"><img src="' + real(f[0]) + '"' + (f[1] ? ' style="object-position:' + f[1] + '"' : '') + ' alt="' + P.n + ' acesa num ambiente" loading="lazy"></figure>'; }));
       return '<section class="ct-peca" id="' + k + '" data-k="' + k + '" aria-labelledby="ct-n-' + k + '">' +
         '<div class="ct-galeria"><div class="ct-galeria__trilho" aria-label="Fotos da ' + P.n + '">' + fotos.join('') + '</div><span class="ct-galeria__conta" aria-hidden="true">1 / ' + fotos.length + '</span></div>' +
         '<div class="ct-ficha">' +

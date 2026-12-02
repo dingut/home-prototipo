@@ -536,7 +536,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .cn-senha button:hover { color: #fff; }
 .cn-form .fim__botao { justify-self: stretch; margin-top: 4px; min-height: 48px; border: 0; text-align: center; cursor: pointer; }
 .cn-troca { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 14px; color: rgba(255, 255, 255, .55); }
-.cn-troca button, .cn-rodape button { padding: 6px 0; border: 0; background: none; color: #fff; font: 400 14px var(--corpo); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 3px; cursor: pointer; }
+.cn-troca button, .cn-rodape button, .cn-rodape a { padding: 6px 0; border: 0; background: none; color: #fff; font: 400 14px var(--corpo); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 3px; cursor: pointer; }
 .cn-rodape { margin-top: 4px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 14px; color: rgba(255, 255, 255, .55); }
 .cn-aviso { padding: 14px 16px; border-radius: 12px; background: rgba(255, 197, 72, .12); font-size: 15px; line-height: 1.5; }
 .cn-form button:focus-visible, .cn-form a:focus-visible { outline: 1px solid rgba(255, 255, 255, .6); outline-offset: 3px; border-radius: 6px; }
@@ -784,16 +784,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <div class="cn-troca"><button type="button" data-ir="email">Entrar com código</button><button type="button" class="js-cn-esqueci">Esqueceu a senha?</button></div>
       </div>
 
-      <!-- 4. Criar conta -->
-      <div class="cn-passo" data-passo="criar" hidden>
-        <h2>Criar conta</h2>
-        <label class="cn-campo">Seu nome<input name="nome" autocomplete="name"></label>
-        <label class="cn-campo">E-mail<input type="email" name="email3" autocomplete="email" inputmode="email" placeholder="voce@email.com"></label>
-        <label class="cn-campo cn-senha">Senha<input type="password" name="senha2" autocomplete="new-password" placeholder="Pelo menos 6 caracteres"><button type="button" class="js-cn-ver" aria-label="Mostrar a senha">Mostrar</button></label>
-        <button class="fim__botao js-cn-criar" type="button">Criar conta</button>
-      </div>
-
-      <p class="cn-rodape js-cn-rodape"><span class="js-cn-rodape-texto">Ainda não tem conta?</span> <button type="button" class="js-cn-rodape-botao" data-ir="criar">Criar conta</button></p>
+      <p class="cn-rodape">Ainda não tem conta? <a href="cadastro.html">Criar conta</a></p>
     </form>
   </section>
   <span class="fim__horizonte" aria-hidden="true"></span>
@@ -1074,11 +1065,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     document.querySelectorAll('.painel a, .gaveta a').forEach(function (a) { a.addEventListener('click', fechaTudo); });
   })();
 
-  // Entrar: código por e-mail (padrão), senha ou criar conta. No protótipo nada é enviado: só mostra a resposta
+  // Entrar: código por e-mail (padrão) ou senha; criar conta tem página própria (cadastro.html). No protótipo nada é enviado: só mostra a resposta
   (function () {
     var f = document.querySelector('.js-cn-form'); if (!f) return;
-    var passos = f.querySelectorAll('.cn-passo'), casas = f.querySelectorAll('.cn-codigo input'),
-        rodTexto = f.querySelector('.js-cn-rodape-texto'), rodBotao = f.querySelector('.js-cn-rodape-botao');
+    var passos = f.querySelectorAll('.cn-passo'), casas = f.querySelectorAll('.cn-codigo input');
+
     var emailOk = function (v) { return /\S+@\S+\.\S+/.test(v); };
     function aviso(passo, texto, erro) {
       var velho = f.querySelector('.cn-aviso'); if (velho) velho.remove();
@@ -1091,10 +1082,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     function vai(nome) {
       passos.forEach(function (p) { p.hidden = p.dataset.passo !== nome; });
       aviso(null);
-      var criar = nome === 'criar';
-      rodTexto.textContent = criar ? 'Já tem conta?' : 'Ainda não tem conta?';
-      rodBotao.textContent = criar ? 'Entrar' : 'Criar conta';
-      rodBotao.dataset.ir = criar ? 'email' : 'criar';
       var primeiro = f.querySelector('.cn-passo[data-passo="' + nome + '"] input'); if (primeiro) primeiro.focus({ preventScroll: true });
     }
     var passo = function (n) { return f.querySelector('.cn-passo[data-passo="' + n + '"]'); };
@@ -1124,10 +1111,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       if (e.target.closest('.js-cn-esqueci')) {
         var ok2 = emailOk(f.email2.value);
         aviso(passo('senha'), ok2 ? 'Mandamos um link para criar uma senha nova.' : 'Digite o seu e-mail para receber o link de uma senha nova.', !ok2);
-      }
-      if (e.target.closest('.js-cn-criar')) {
-        var ok3 = f.nome.value.trim() && emailOk(f.email3.value) && f.senha2.value.length >= 6;
-        aviso(passo('criar'), ok3 ? 'Conta criada. Mandamos um e-mail para você confirmar.' : 'Preencha o nome, o e-mail e uma senha com pelo menos 6 caracteres.', !ok3);
       }
     });
 

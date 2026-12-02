@@ -1108,10 +1108,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         if (ok) entra();
         aviso(passo('senha'), ok ? 'Pronto, você entrou. Abrindo a sua conta…' : 'Preencha o e-mail e a senha.', !ok);
       }
-      if (e.target.closest('.js-cn-esqueci')) {
-        var ok2 = emailOk(f.email2.value);
-        aviso(passo('senha'), ok2 ? 'Mandamos um link para criar uma senha nova.' : 'Digite o seu e-mail para receber o link de uma senha nova.', !ok2);
-      }
+      // esqueceu a senha: página própria (senha.html), com o e-mail já digitado
+      if (e.target.closest('.js-cn-esqueci')) { var em2 = f.email2.value.trim(); location.href = 'senha.html' + (emailOk(em2) ? '?email=' + encodeURIComponent(em2) : ''); return; }
     });
 
     // as casas do código: uma por número, acendem ao preencher; colar os 4 de uma vez também funciona

@@ -557,8 +557,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .ed-frase { font-size: 16px; }
   .ed-grade { grid-template-columns: minmax(0, 1fr); }
   .ed-form { position: static; }
+  /* linhas cheias no celular: Apelido|CEP, Rua, Número|Complemento, Bairro, Cidade|Estado, Quem recebe, Celular */
   .ed-campo--2, .ed-campo--3 { grid-column: span 3; }
   .ed-campo--4 { grid-column: span 6; }
+  .ed-campo--c2 { grid-column: span 2; }
+  .ed-campo--c4 { grid-column: span 4; }
+  .ed-campo--c6 { grid-column: span 6; }
 }
 </style>
 </head>
@@ -755,13 +759,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <label class="ed-campo ed-campo--3">Apelido<input name="apelido" placeholder="Casa, trabalho…"></label>
         <label class="ed-campo ed-campo--3">CEP<input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000"></label>
         <label class="ed-campo ed-campo--4">Rua<input name="rua" autocomplete="address-line1"></label>
-        <label class="ed-campo ed-campo--2">Número<input name="numero" inputmode="numeric"></label>
-        <label class="ed-campo ed-campo--3">Complemento<input name="comp" placeholder="Apto, bloco…"></label>
-        <label class="ed-campo ed-campo--3">Bairro<input name="bairro"></label>
-        <label class="ed-campo ed-campo--4">Cidade<input name="cidade" autocomplete="address-level2"></label>
-        <label class="ed-campo ed-campo--2">Estado<select name="uf"><option>SP</option><option>PR</option><option>MG</option><option>RJ</option><option>MS</option><option>SC</option><option>RS</option><option>GO</option><option>DF</option><option>BA</option></select></label>
-        <label class="ed-campo ed-campo--3">Quem recebe<input name="quem" autocomplete="name"></label>
-        <label class="ed-campo ed-campo--3">Celular<input name="cel" type="tel" autocomplete="tel" placeholder="(00) 00000-0000"></label>
+        <label class="ed-campo ed-campo--2 ed-campo--c2">Número<input name="numero" inputmode="numeric"></label>
+        <label class="ed-campo ed-campo--3 ed-campo--c4">Complemento<input name="comp" placeholder="Apto, bloco…"></label>
+        <label class="ed-campo ed-campo--3 ed-campo--c6">Bairro<input name="bairro"></label>
+        <label class="ed-campo ed-campo--4 ed-campo--c4">Cidade<input name="cidade" autocomplete="address-level2"></label>
+        <label class="ed-campo ed-campo--2 ed-campo--c2">Estado<select name="uf"><option>SP</option><option>PR</option><option>MG</option><option>RJ</option><option>MS</option><option>SC</option><option>RS</option><option>GO</option><option>DF</option><option>BA</option></select></label>
+        <label class="ed-campo ed-campo--3 ed-campo--c6">Quem recebe<input name="quem" autocomplete="name"></label>
+        <label class="ed-campo ed-campo--3 ed-campo--c6">Celular<input name="cel" type="tel" autocomplete="tel" placeholder="(00) 00000-0000"></label>
       </div>
       <label class="ed-marca"><input type="checkbox" name="principal">Usar como endereço principal</label>
       <div class="ed-form__botoes">

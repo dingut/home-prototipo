@@ -1078,6 +1078,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       var a = document.createElement('p'); a.className = 'cn-aviso'; a.setAttribute('role', erro ? 'alert' : 'status'); a.textContent = texto;
       var botao = passo.querySelector('.fim__botao'); passo.insertBefore(a, botao);
     }
+    // no protótipo, entrar leva à página da conta (minha-conta.html)
+    function entra() { setTimeout(function () { location.href = 'minha-conta.html'; }, 900); }
     function vai(nome) {
       passos.forEach(function (p) { p.hidden = p.dataset.passo !== nome; });
       aviso(null);
@@ -1103,11 +1105,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       if (e.target.closest('.js-cn-reenviar')) aviso(passo('codigo'), 'Mandamos um código novo. Confira também a caixa de spam.');
       if (e.target.closest('.js-cn-entrar-codigo')) {
         var cod = Array.prototype.map.call(casas, function (c) { return c.value; }).join('');
-        aviso(passo('codigo'), /^\d{4}$/.test(cod) ? 'Pronto, você entrou. Na loja, aqui abre a sua conta com os pedidos.' : 'Digite os 4 números do código.', !/^\d{4}$/.test(cod));
+        if (/^\d{4}$/.test(cod)) entra();
+        aviso(passo('codigo'), /^\d{4}$/.test(cod) ? 'Pronto, você entrou. Abrindo a sua conta…' : 'Digite os 4 números do código.', !/^\d{4}$/.test(cod));
       }
       if (e.target.closest('.js-cn-entrar-senha')) {
         var ok = emailOk(f.email2.value) && f.senha.value;
-        aviso(passo('senha'), ok ? 'Pronto, você entrou. Na loja, aqui abre a sua conta com os pedidos.' : 'Preencha o e-mail e a senha.', !ok);
+        if (ok) entra();
+        aviso(passo('senha'), ok ? 'Pronto, você entrou. Abrindo a sua conta…' : 'Preencha o e-mail e a senha.', !ok);
       }
       if (e.target.closest('.js-cn-esqueci')) {
         var ok2 = emailOk(f.email2.value);

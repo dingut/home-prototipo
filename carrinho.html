@@ -697,7 +697,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <div class="veu" aria-hidden="true"></div>
 <!-- Busca: abre como o menu (círculo nascendo da lupa), na luz baixa; mostra as luminárias e as páginas que combinam com o que se digita -->
 <div class="busca" id="busca" role="dialog" aria-label="Buscar" hidden>
-  <form class="busca__forma" action="https://dingut.com.br/search/" method="get" role="search">
+  <form class="busca__forma" action="busca.html" method="get" role="search">
     <svg class="busca__lupa" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
     <input class="busca__campo" id="busca-campo" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="O que você procura?" aria-label="O que você procura?">
     <button class="busca__limpar" type="button" aria-label="Limpar" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -712,7 +712,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <p class="busca__nada-frase">Nada por aqui com <span></span>.</p>
       <p class="busca__nada-apoio">Tente o nome de uma luminária, uma cor (vermelha, verde…) ou "mini".</p>
     </div>
-    <a class="busca__tudo" href="https://dingut.com.br/search/" hidden>Ver todos os resultados na loja</a>
+    <a class="busca__tudo" href="busca.html" hidden>Ver todos os resultados</a>
   </div>
 </div>
 
@@ -864,7 +864,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   addEventListener('keydown', function (e) { if (e.key === 'Tab') window.dgTeclado = true; });
   addEventListener('pointerdown', function () { window.dgTeclado = false; });
 
-  // Busca (protótipo): filtra as luminárias e as páginas enquanto se digita; Enter leva à busca da loja
+  // Busca (protótipo): filtra as luminárias e as páginas enquanto se digita; Enter leva aos resultados (busca.html)
   (function () {
     var L = 'https://dingut.com.br';
     var PECAS = [
@@ -907,7 +907,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       b.querySelector('.busca__paginas').innerHTML = paginas.map(function (p) { return '<li><a href="' + L + p[1] + '">' + marca(p[0], q) + '</a></li>'; }).join('');
       var nada = q && !pecas.length && !paginas.length;
       b.querySelector('.busca__nada').hidden = !nada; b.querySelector('.busca__nada span').textContent = '"' + campo.value.trim() + '"';
-      var tudo = b.querySelector('.busca__tudo'); tudo.hidden = !q; tudo.href = L + '/search/?q=' + encodeURIComponent(campo.value.trim());
+      var tudo = b.querySelector('.busca__tudo'); tudo.hidden = !q; tudo.href = 'busca.html?q=' + encodeURIComponent(campo.value.trim());
       b.querySelector('.busca__limpar').hidden = !q; b.classList.toggle('busca--digitando', !!q);
     }
     campo.addEventListener('input', filtra);

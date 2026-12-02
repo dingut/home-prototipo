@@ -219,6 +219,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* o horizonte: o degradê como a luz que fica no pé da página, uma linha fina e um brilho desfocado em cima dela */
 .fim__horizonte { position: absolute; left: -10%; right: -10%; bottom: 0; height: 46%; pointer-events: none;
   background: linear-gradient(to top, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), var(--degrade); opacity: .55; filter: blur(60px); transform: translateY(55%); }
+/* o mesmo horizonte no pé das páginas da conta (Minha conta, pedido, endereços, dados), que eram escuras demais (Gabriel, 02/12):
+   fica atrás do conteúdo; overflow: clip para não cortar o cartão preso ao rolar */
+.luz-pe { position: relative; isolation: isolate; overflow: clip; }
+.luz-pe > .fim__horizonte { z-index: -1; height: clamp(300px, 36vw, 560px); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .fim { view-timeline: --fim block; }

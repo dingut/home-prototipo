@@ -739,7 +739,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <p class="total__valor"><strong class="c-total-pix"></strong><span class="total__selo">−10% no pix</span></p>
       <p class="total__parcelas">ou <span class="c-total"></span> em 4x de <b class="c-parcela"></b> sem juros</p>
     </div>
-    <a class="sacola__finalizar" href="https://dingut.com.br/comprar/">Finalizar compra</a>
+    <a class="sacola__finalizar" href="carrinho.html">Finalizar compra</a>
     <button class="sacola__continuar" type="button">Continuar vendo</button>
   </div>
 </aside>
@@ -880,6 +880,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var CORF = { 'azul-escuro': ['azul-escura', '#26365a'], vermelho: ['vermelha', '#9a2a24'], bege: ['bege', '#c8b596'], preto: ['preta', '#2b2927'], amarelo: ['amarela', '#c9962e'], verde: ['verde', '#3f5a43'] };   // no feminino (base vermelha)
     var CUPONS = { BEMVINDO: 0.05 };
     var itens = [{ k: 'bruder', cor: 'vermelho', q: 1 }], cupom = null, frete = null, cepOk = false;
+    // a sacola é lembrada entre as páginas (o carrinho.html lê e muda a mesma lista)
+    function le() { try { var g = JSON.parse(localStorage.getItem('dg-sacola')); if (g && Array.isArray(g.itens)) { itens = g.itens; cupom = g.cupom || null; } } catch (e) {} }
+    function guarda() { try { localStorage.setItem('dg-sacola', JSON.stringify({ itens: itens, cupom: cupom })); } catch (e) {} }
+    le();
     var s = document.getElementById('sacola'), corpo = document.body, botao = document.querySelector('.topo__sacola'), veu = document.querySelector('.veu');
     var reais = function (v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
     var $ = function (q) { return s.querySelector(q); };
@@ -912,6 +916,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       $('.c-total-pix').textContent = reais(totalPix); $('.c-total').textContent = reais(total); $('.c-parcela').textContent = reais(total / 4);
       // com 2 luminárias o frete fica grátis também nas opções
       s.querySelectorAll('.frete__opcoes [data-v]').forEach(function (e) { var v = +e.dataset.v; e.textContent = n >= 2 || !v ? 'Grátis' : reais(v); });
+      guarda();
     }
     s.addEventListener('click', function (e) {
       var d = e.target.dataset;
@@ -961,7 +966,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     window.dgSacola = { poe: function (lista) {
       lista.forEach(function (n) { var i = itens.find(function (x) { return x.k === n.k && (x.cor || CRIA[x.k]) === n.cor; }); if (i) i.q++; else itens.push({ k: n.k, cor: n.cor, q: 1 }); });
       desenha(); abre();
-    } };
+    }, recarrega: function () { le(); desenha(); } };
     if (matchMedia('(max-width: 820px)').matches) $('.resumo').open = false;
     desenha();
   })();

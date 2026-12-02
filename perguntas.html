@@ -530,11 +530,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* as perguntas */
 .pf-grupo { scroll-margin-top: 110px; }
 .pf-grupo + .pf-grupo { margin-top: clamp(56px, 6vw, 96px); }
-.pf-grupo__titulo { padding-bottom: 18px; font-family: var(--titulo); font-weight: 500; font-size: calc(clamp(30px, 2.8vw, 44px) * var(--titulo-escala)); line-height: 1.1; letter-spacing: var(--titulo-espaco); text-transform: uppercase; border-bottom: 1px solid rgba(255, 255, 255, .16); }
-.pf-q { border-bottom: 1px solid rgba(255, 255, 255, .1); }
-.pf-q summary { position: relative; display: block; padding: 22px 48px 22px 0; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.4; color: rgba(255, 255, 255, .86); cursor: pointer; list-style: none; transition: color .3s; }
+.pf-grupo__titulo { padding-bottom: 18px; font-family: var(--titulo); font-weight: 500; font-size: calc(clamp(30px, 2.8vw, 44px) * var(--titulo-escala)); line-height: 1.1; letter-spacing: var(--titulo-espaco); text-transform: uppercase; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.pf-q { border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.pf-q summary { position: relative; display: block; padding: 22px 48px 22px 0; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.4; color: rgba(255, 255, 255, .5); cursor: pointer; list-style: none; transition: color .3s; }
 .pf-q summary::-webkit-details-marker { display: none; }
-.pf-q summary:hover, .pf-q[open] summary { color: #fff; }
+/* apagadas até abrir: só a pergunta aberta acende */
+.pf-q summary:hover { color: rgba(255, 255, 255, .78); }
+.pf-q[open] summary { color: #fff; }
 .pf-q summary:focus-visible { outline: 1px solid rgba(255, 255, 255, .6); outline-offset: 4px; border-radius: 4px; }
 /* o + vira − ao abrir */
 .pf-q summary::before, .pf-q summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 1.5px; background: currentColor; transition: transform .35s ease; }

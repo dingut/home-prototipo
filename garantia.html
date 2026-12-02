@@ -587,13 +587,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* 6. Fale com a gente */
 .gr-fim { position: relative; overflow: hidden; padding: clamp(64px, 8vw, 120px) var(--lado) clamp(110px, 12vw, 170px); border-top: 1px solid rgba(255, 255, 255, .08); }
-.gr-fim > * { position: relative; z-index: 1; }
+.gr-fim > :not(.fim__horizonte) { position: relative; z-index: 1; }   /* o horizonte fica solto no pé (antes esta regra o prendia e ele sumia) */
 .gr-fim > p { margin-top: 14px; font-size: 17px; color: rgba(255, 255, 255, .66); }
 .gr-fim__botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: clamp(28px, 3vw, 40px); }
 .gr-fim__botoes .fim__botao, .gr-fim__botoes .botao { margin-top: 0; }
 .gr-fim__botoes .botao { padding: 11px 22px; }
 .gr-fim .gr-lei { margin-top: clamp(36px, 4vw, 56px); max-width: 40em; font-size: 13px; color: rgba(255, 255, 255, .4); }
-.gr-fim .fim__horizonte { opacity: .4; height: 40%; transform: translateY(64%); }
 
 @media (max-width: 820px) {
   .gr-abre { padding-top: 36px; padding-bottom: 28px; }
@@ -665,7 +664,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <li><a href="conta.html">Minha conta</a></li>
         <li><a href="https://instagram.com/dingut.br" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://wa.me/5518991571135" target="_blank" rel="noopener">WhatsApp</a></li>
-        <li><a href="https://dingut.com.br/politica-de-privacidade/">Política de privacidade</a></li>
+        <li><a href="privacidade.html">Política de privacidade</a></li>
       </ul>
     </div>
   </div>
@@ -701,7 +700,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <li><a href="envio.html">Envio e prazos</a></li>
       <li><a href="garantia.html" aria-current="page">Garantia e trocas</a></li>
       <li><a href="contato.html">Contato</a></li>
-      <li><a href="https://dingut.com.br/politica-de-privacidade/">Política de privacidade</a></li>
+      <li><a href="privacidade.html">Política de privacidade</a></li>
     </ul>
     <div class="gaveta__pe" style="--i:10">
       <a href="conta.html">Minha conta</a>

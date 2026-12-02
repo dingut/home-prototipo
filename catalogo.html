@@ -512,16 +512,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .p-meio-esq::after { background: linear-gradient(to right, rgba(0, 0, 0, .6), rgba(0, 0, 0, .18) 42%, transparent 60%); }
   .p-meio-dir::after { background: linear-gradient(to left, rgba(0, 0, 0, .6), rgba(0, 0, 0, .18) 42%, transparent 60%); }
 }
-/* ---------- Catálogo para revendedores (fundo branco) ---------- */
+/* ---------- Catálogo para revendedores ---------- */
 .ct { background: #fff; color: var(--texto); }
-.ct-abre { padding: clamp(56px, 7vw, 112px) var(--lado) clamp(36px, 4vw, 56px); }
-.ct-titulo { max-width: 15em; text-wrap: balance; font-family: var(--titulo); font-weight: 500; font-size: calc(clamp(52px, 6.4vw, 104px) * var(--titulo-escala)); line-height: var(--titulo-linha); letter-spacing: var(--titulo-espaco); text-transform: uppercase; }
-.ct-frase { max-width: 34em; margin-top: 18px; font-size: 17px; line-height: 1.55; color: rgba(27, 23, 20, .64); }
 
-/* índice: as 6 capas, o nome de cada uma na sua letra embaixo */
-.ct-indice { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); padding: 0 var(--lado) clamp(56px, 7vw, 104px); }
-.ct-indice a { display: block; color: var(--texto); }
-.ct-indice__foto { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px; background: #f0f0f0; }
+/* topo escuro com a luz: título e índice das 6 capas, o horizonte da home no pé */
+.ct-topo { background: var(--preto); color: #fff; padding-bottom: clamp(64px, 8vw, 120px); }
+.ct-abre { padding: clamp(56px, 7vw, 112px) var(--lado) clamp(36px, 4vw, 56px); }
+.ct-topo .chapeu { color: rgba(255, 255, 255, .7); }
+.ct-titulo { max-width: 15em; text-wrap: balance; font-family: var(--titulo); font-weight: 500; font-size: calc(clamp(52px, 6.4vw, 104px) * var(--titulo-escala)); line-height: var(--titulo-linha); letter-spacing: var(--titulo-espaco); text-transform: uppercase; }
+.ct-frase { max-width: 34em; margin-top: 18px; font-size: 17px; line-height: 1.55; color: rgba(255, 255, 255, .66); }
+.ct-indice { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); padding: 0 var(--lado); }
+.ct-indice a { display: block; color: #fff; }
+.ct-indice__foto { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px; background: #120d0a; }
 .ct-indice__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
 .ct-indice a:hover img { transform: scale(1.04); }
 .ct-indice .nome { display: block; margin-top: 12px; text-align: center; font-size: clamp(24px, 2.2vw, 34px); }
@@ -529,20 +531,22 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ct-indice .nome--polis { font-size: clamp(20px, 1.8vw, 28px); }
 .ct-indice .nome--vento { font-size: clamp(28px, 2.5vw, 38px); }
 
-/* uma seção por luminária */
-.ct-peca { padding: clamp(56px, 7vw, 112px) 0 0; border-top: 1px solid rgba(27, 23, 20, .1); scroll-margin-top: 64px; }
-.ct-peca__topo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); padding: 0 var(--lado); align-items: start; }
+/* uma seção por luminária, no branco */
+.ct-peca { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); align-items: start; padding: clamp(56px, 7vw, 112px) var(--lado); scroll-margin-top: 64px; }
+.ct-peca + .ct-peca { border-top: 1px solid rgba(27, 23, 20, .1); }
 
-/* fotos de estúdio: a grande e as 3 pequenas (tocar numa pequena leva para a grande) */
-.ct-estudio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.ct-estudio__grande { grid-column: 1 / -1; aspect-ratio: 4 / 5; max-height: 86vh; width: 100%; }
-.ct-estudio figure, .ct-estudio button { position: relative; overflow: hidden; border-radius: 14px; background: #f0f0f0; }
-.ct-estudio button { display: block; aspect-ratio: 1; padding: 0; border: 0; cursor: pointer; }
-.ct-estudio button[aria-pressed="true"]::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--texto); }
-.ct-estudio img { width: 100%; height: 100%; object-fit: cover; }
-/* a troca de cor: a foto nova acende */
-.ct-estudio img.acende { animation: ct-acende .9s ease-out; }
+/* galeria igual à da página da luminária: a primeira sozinha, as outras de duas em duas, nenhuma mais alta que a tela */
+.ct-galeria { position: relative; }
+.ct-galeria__trilho { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; container-type: inline-size; }
+.ct-galeria__trilho figure { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 12px; background: #f0f0f0; }
+.ct-galeria__trilho figure:first-child, .ct-galeria__trilho figure:last-child:nth-child(even) { grid-column: 1 / -1; aspect-ratio: auto; height: min(108cqw, calc(100svh - 150px)); }
+.ct-galeria__trilho img { width: 100%; height: 100%; object-fit: cover; }
+.ct-galeria__conta { display: none; }
+/* a troca de cor: a foto de estúdio nova acende */
+.ct-galeria__trilho img.acende { animation: ct-acende .9s ease-out; }
 @keyframes ct-acende { from { filter: brightness(.45) saturate(.6); } to { filter: none; } }
+.ct-selo { display: inline-flex; position: absolute; left: 12px; top: 12px; z-index: 1; align-items: center; gap: 8px; height: 30px; padding: 0 13px 0 10px; border-radius: 999px; background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 13px; color: #fff; }
+.ct-selo i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); transition: background .5s; }
 
 /* ficha ao lado, presa ao rolar no computador */
 .ct-ficha { position: sticky; top: 96px; }
@@ -563,19 +567,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ct-bola[aria-checked="true"]::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; box-shadow: 0 0 0 1px var(--texto); }
 .ct-bola:hover::before { inset: 6px; }
 .ct-bola:focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
-.ct-bola[data-criadores]::before { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
 .ct-bola__ponto { position: absolute; right: 2px; top: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--degrade); }
 
 .ct-medidas { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 18px clamp(24px, 3vw, 44px); margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(27, 23, 20, .1); }
 .ct-medidas dt { font-size: 13px; color: rgba(27, 23, 20, .6); }
 .ct-medidas dd { font-family: var(--titulo); font-weight: 500; font-size: 22px; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
-
-/* fotos reais: faixa que corre de lado, sempre começando na margem da página */
-.ct-reais { margin-top: clamp(28px, 3.4vw, 48px); padding-bottom: clamp(56px, 7vw, 112px); }
-.ct-reais__dica { padding: 0 var(--lado); font-size: 15px; color: rgba(27, 23, 20, .6); }
-.ct-reais ul { list-style: none; display: flex; gap: 10px; margin-top: 14px; padding: 0 var(--lado) 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--lado); scrollbar-width: thin; }
-.ct-reais li { flex: 0 0 clamp(240px, calc((100vw - 2 * var(--lado) - 30px) / 3.4), 520px); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px; background: #f0f0f0; scroll-snap-align: start; }
-.ct-reais img { width: 100%; height: 100%; object-fit: cover; }
 
 /* fim: no preto da marca, com o horizonte da home */
 .ct-fim { background: var(--preto); color: #fff; text-align: center; padding: clamp(80px, 10vw, 140px) var(--lado) clamp(120px, 14vw, 200px); }
@@ -584,13 +580,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 @media (max-width: 900px) {
   .ct-indice { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; }
-  .ct-peca__topo { grid-template-columns: minmax(0, 1fr); }
-  .ct-ficha { position: static; order: -1; }
-  .ct-estudio__grande { max-height: none; }
-  .ct-reais li { flex-basis: 72vw; }
+  .ct-peca { grid-template-columns: minmax(0, 1fr); padding-left: 0; padding-right: 0; }
+  .ct-ficha { position: static; padding: 0 var(--lado); }
+  /* galeria de deslizar, de ponta a ponta, com o contador */
+  .ct-galeria { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .ct-galeria__trilho { grid-column: 1 / -1; display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .ct-galeria__trilho::-webkit-scrollbar { display: none; }
+  .ct-galeria__trilho figure, .ct-galeria__trilho figure:first-child, .ct-galeria__trilho figure:last-child:nth-child(even) { flex: 0 0 100%; aspect-ratio: 4 / 5; height: auto; border-radius: 0; scroll-snap-align: start; }
+  .ct-galeria__conta { display: block; grid-column: 2; margin: 12px var(--margem) 0 0; font-size: 13px; color: rgba(27, 23, 20, .55); }
+  .ct-selo { left: 10px; top: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ct-estudio img.acende { animation: none; }
+  .ct-galeria__trilho img.acende { animation: none; }
   .ct-indice__foto img { transition: none; }
 }
 </style>
@@ -775,12 +776,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 
 <main class="ct">
-  <section class="ct-abre">
-    <p class="chapeu">Catálogo para revendedores</p>
-    <h1 class="ct-titulo">Todas as luminárias, em todas as cores</h1>
-    <p class="ct-frase">Para mostrar ao seu cliente cada luminária em cada cor de base. Escolha uma peça e toque numa cor para ver a luminária nela. As fotos de baixo são reais, das peças em casa.</p>
-  </section>
-  <ul class="ct-indice" id="ct-indice"></ul>
+  <div class="ct-topo luz-pe">
+    <section class="ct-abre">
+      <p class="chapeu">Catálogo para revendedores</p>
+      <h1 class="ct-titulo">Todas as luminárias, em todas as cores</h1>
+      <p class="ct-frase">Para mostrar ao seu cliente cada luminária em cada cor de base. Escolha uma peça e toque numa cor para ver a luminária nela.</p>
+    </section>
+    <ul class="ct-indice" id="ct-indice"></ul>
+    <span class="fim__horizonte" aria-hidden="true"></span>
+  </div>
   <div id="ct-pecas"></div>
   <section class="ct-fim luz-pe">
     <h2 class="titulo">Para encomendar, fale com a Dingut</h2>
@@ -1063,27 +1067,27 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   /* ---------- Catálogo para revendedores ---------- */
   (function () {
     // cores e peças: os mesmos dados da página da luminária (produto-parte.html, PECAS) e do catálogo da loja
-    var CORES = [['azul-escuro', 'Azul escuro', '#26365a'], ['vermelho', 'Vermelho', '#9a2a24'], ['bege', 'Bege', '#c8b596'], ['preto', 'Preto', '#2b2927'], ['amarelo', 'Amarelo', '#c9962e'], ['verde', 'Verde', '#3f5a43']];
-    var NOME = {}; CORES.forEach(function (c) { NOME[c[0]] = c[1]; });
+    var CORES = [['azul-escuro', 'Azul escuro', 'azul-escura', '#26365a'], ['vermelho', 'Vermelho', 'vermelha', '#9a2a24'], ['bege', 'Bege', 'bege', '#c8b596'], ['preto', 'Preto', 'preta', '#2b2927'], ['amarelo', 'Amarelo', 'amarela', '#c9962e'], ['verde', 'Verde', 'verde', '#3f5a43']];
+    var COR = {}; CORES.forEach(function (c) { COR[c[0]] = { nome: c[1], fem: c[2], hex: c[3] }; });
     var PADRAO = { linha: 'Linha Padrão', lampada: '12 W', peso: '565 g' }, MINI = { linha: 'Linha Mini', lampada: '9 W', peso: '380 g' };
     var junta = function (a, b) { var o = {}; [a, b].forEach(function (x) { for (var i in x) o[i] = x[i]; }); return o; };
-    // reais: as fotos que a página da luminária já usa (banner, Bom saber, cenas), sem repetir; a Bruder só com base vermelha
+    // reais: fotos que a página da luminária já usa (banner, Bom saber, cenas), sem repetir; a Bruder só com base vermelha
     var PECAS = {
       bruder: junta(PADRAO, { n: 'Bruder', cria: 'vermelho', chapeu: 'Irmão, em alemão', alt: '23,7 cm', larg: '19 cm', base: '11,4 cm',
         frase: 'Desenhada a partir dos balões de papel japoneses, com frisos de cima a baixo. O nome é "irmão" em alemão, como os dois que a desenharam.',
-        reais: ['DSC05586.jpg', 'DSC05470.jpg', 'DSC05539.jpg', 'DSC05580.jpg', 'DSC05482.jpg', 'DSC05567.jpg'] }),
+        reais: ['DSC05586.jpg', 'DSC05470.jpg', 'DSC05539.jpg', 'DSC05482.jpg'] }),
       nuvem: junta(MINI, { n: 'Nuvem', cria: 'azul-escuro', chapeu: 'O céu da linha Mini', alt: '20 cm', larg: '15,8 cm', base: '8,4 cm',
         frase: 'As curvas de uma nuvem pequena, com frisos que dão a mesma textura da Bruder.',
-        reais: ['DSC05386.jpg', 'DSC05665.jpg', 'DSC05375.jpg', 'DSC05555.jpg', 'DSC05378.jpg', 'DSC05396.jpg'] }),
+        reais: ['DSC05386.jpg', 'DSC05665.jpg', 'DSC05375.jpg', 'DSC05555.jpg'] }),
       puffy: junta(PADRAO, { n: 'Puffy', cria: 'amarelo', chapeu: 'Três bolhas de luz', alt: '19,9 cm', larg: '18 cm', base: '13,2 cm',
         frase: 'Irmã da Mellow, com as mesmas três bolhas marcadas por frisos verticais. Parece inflada, como uma jaqueta puffer.',
-        reais: ['DSC05462.jpg', 'fotos/editadas/puffy-sinuca-cel.jpg', 'DSC06122.jpg', 'DSC05452.jpg', 'DSC05456.jpg'] }),
+        reais: ['DSC05462.jpg', 'fotos/editadas/puffy-sinuca-cel.jpg', 'DSC06122.jpg', 'DSC05452.jpg'] }),
       mellow: junta(PADRAO, { n: 'Mellow', cria: 'verde', chapeu: 'Lisa e macia', alt: '19,9 cm', larg: '18 cm', base: '13,2 cm',
         frase: 'Redonda como um marshmallow, é a mais cheia das luminárias. A luz sai macia sobre o aparador.',
         reais: ['DSC05522.jpg', 'DSC05526.jpg', 'DSC05509.jpg'] }),
       polis: junta(MINI, { n: 'Pólis', cria: 'preto', chapeu: 'Cidade, em grego', alt: '20 cm', larg: '13 cm', base: '8,4 cm',
         frase: 'A mais clássica das peças, com caneluras de cima a baixo como uma coluna greco-romana.',
-        reais: ['DSC05639.jpg', 'fotos/editadas/polis-mesa.jpg', 'DSC06202.jpg', 'DSC05647.jpg', 'DSC05642.jpg'] }),
+        reais: ['DSC05639.jpg', 'fotos/editadas/polis-mesa.jpg', 'DSC06202.jpg', 'DSC05647.jpg'] }),
       vento: junta(MINI, { n: 'Vento', cria: 'bege', chapeu: 'Dobras de tecido', alt: '20 cm', larg: '14,4 cm (quadrado)', base: '8,4 cm',
         frase: 'A mais delicada das luminárias, com dobras como as de um tecido levado pelo vento.',
         reais: ['DSC05621.jpg', 'DSC05612.jpg', 'DSC05617.jpg', 'DSC05603.jpg'] })
@@ -1092,66 +1096,52 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var VISTAS = ['1', '5', '3', '6'];   // as 4 fotos de estúdio de cada cor, na ordem da loja
     var estudio = function (k, cor, n) { return 'fotos/todas/' + k + '/' + cor + '-' + n + '.webp'; };
     var real = function (f) { return f.indexOf('/') < 0 ? 'fotos/cruas/' + f : f; };
-    var nomeClasse = function (k) { return 'nome nome--' + (k === 'polis' ? 'polis' : k); };
 
     document.getElementById('ct-indice').innerHTML = ORDEM.map(function (k) {
       var P = PECAS[k];
-      return '<li><a href="#' + k + '"><span class="ct-indice__foto"><img src="fotos/todas/' + k + '/capa.webp" alt="' + P.n + ' acesa, base ' + NOME[P.cria].toLowerCase() + '"></span>' +
-        '<span class="' + nomeClasse(k) + '">' + P.n + '</span></a></li>';
+      return '<li><a href="#' + k + '"><span class="ct-indice__foto"><img src="fotos/todas/' + k + '/capa.webp" alt="' + P.n + ' acesa, base ' + COR[P.cria].fem + '"></span>' +
+        '<span class="nome nome--' + k + '">' + P.n + '</span></a></li>';
     }).join('');
 
     document.getElementById('ct-pecas').innerHTML = ORDEM.map(function (k) {
       var P = PECAS[k];
+      var fotos = VISTAS.map(function (v) { return '<figure data-tipo="cor" data-n="' + v + '" style="--c:' + COR[P.cria].hex + '"><img src="' + estudio(k, P.cria, v) + '" alt="' + P.n + ', base ' + COR[P.cria].fem + '" loading="lazy"><span class="ct-selo"><i></i><span>Base ' + COR[P.cria].fem + '</span></span></figure>'; })
+        .concat(P.reais.map(function (f) { return '<figure data-tipo="real"><img src="' + real(f) + '" alt="' + P.n + ' acesa num ambiente" loading="lazy"></figure>'; }));
       return '<section class="ct-peca" id="' + k + '" data-k="' + k + '" aria-labelledby="ct-n-' + k + '">' +
-        '<div class="ct-peca__topo">' +
-          '<div class="ct-estudio">' +
-            '<figure class="ct-estudio__grande"><img data-vista="0" src="' + estudio(k, P.cria, VISTAS[0]) + '" alt="' + P.n + ', base ' + NOME[P.cria].toLowerCase() + '" loading="lazy"></figure>' +
-            VISTAS.slice(1).map(function (v, i) { return '<button type="button" aria-pressed="false" aria-label="Ver a foto ' + (i + 2) + ' em tamanho grande"><img data-vista="' + (i + 1) + '" src="' + estudio(k, P.cria, v) + '" alt="" loading="lazy"></button>'; }).join('') +
-          '</div>' +
-          '<div class="ct-ficha">' +
-            '<p class="chapeu">' + P.chapeu + '</p>' +
-            '<h2 class="' + nomeClasse(k) + '" id="ct-n-' + k + '">' + P.n + '</h2>' +
-            '<p class="ct-linha">' + P.linha + '</p>' +
-            '<div class="ct-cores">' +
-              '<p class="ct-cores__rotulo"><span>Cor da base: <b data-cor-nome>' + NOME[P.cria] + '</b></span><span class="ct-criadores">Cor dos criadores</span></p>' +
-              '<div class="ct-bolas" role="radiogroup" aria-label="Cor da base da ' + P.n + '">' +
-                CORES.map(function (c) { return '<button type="button" class="ct-bola" role="radio" data-cor="' + c[0] + '" aria-checked="' + (c[0] === P.cria) + '" aria-label="' + c[1] + (c[0] === P.cria ? ', cor dos criadores' : '') + '" style="--c:' + c[2] + '">' + (c[0] === P.cria ? '<span class="ct-bola__ponto" aria-hidden="true"></span>' : '') + '</button>'; }).join('') +
-              '</div>' +
+        '<div class="ct-galeria"><div class="ct-galeria__trilho" aria-label="Fotos da ' + P.n + '">' + fotos.join('') + '</div><span class="ct-galeria__conta" aria-hidden="true">1 / ' + fotos.length + '</span></div>' +
+        '<div class="ct-ficha">' +
+          '<p class="chapeu">' + P.chapeu + '</p>' +
+          '<h2 class="nome nome--' + k + '" id="ct-n-' + k + '">' + P.n + '</h2>' +
+          '<p class="ct-linha">' + P.linha + '</p>' +
+          '<div class="ct-cores">' +
+            '<p class="ct-cores__rotulo"><span>Cor da base: <b data-cor-nome>' + COR[P.cria].nome + '</b></span><span class="ct-criadores">Cor dos criadores</span></p>' +
+            '<div class="ct-bolas" role="radiogroup" aria-label="Cor da base da ' + P.n + '">' +
+              CORES.map(function (c) { return '<button type="button" class="ct-bola" role="radio" data-cor="' + c[0] + '" aria-checked="' + (c[0] === P.cria) + '" aria-label="' + c[1] + (c[0] === P.cria ? ', cor dos criadores' : '') + '" style="--c:' + c[3] + '">' + (c[0] === P.cria ? '<span class="ct-bola__ponto" aria-hidden="true"></span>' : '') + '</button>'; }).join('') +
             '</div>' +
-            '<dl class="ct-medidas"><div><dt>Altura</dt><dd>' + P.alt + '</dd></div><div><dt>Largura</dt><dd>' + P.larg + '</dd></div><div><dt>Base</dt><dd>' + P.base + '</dd></div>' +
-              '<div><dt>Lâmpada</dt><dd>' + P.lampada + '</dd></div><div><dt>Peso</dt><dd>' + P.peso + '</dd></div></dl>' +
-            '<p class="ct-ficha__frase">' + P.frase + '</p>' +
           '</div>' +
-        '</div>' +
-        '<div class="ct-reais">' +
-          '<p class="ct-reais__dica">A ' + P.n + ' em casa</p>' +
-          '<ul>' + P.reais.map(function (f) { return '<li><img src="' + real(f) + '" alt="' + P.n + ' acesa num ambiente" loading="lazy"></li>'; }).join('') + '</ul>' +
+          '<dl class="ct-medidas"><div><dt>Altura</dt><dd>' + P.alt + '</dd></div><div><dt>Largura</dt><dd>' + P.larg + '</dd></div><div><dt>Base</dt><dd>' + P.base + '</dd></div>' +
+            '<div><dt>Lâmpada</dt><dd>' + P.lampada + '</dd></div><div><dt>Peso</dt><dd>' + P.peso + '</dd></div></dl>' +
+          '<p class="ct-ficha__frase">' + P.frase + '</p>' +
         '</div>' +
       '</section>';
     }).join('');
 
-    // cada seção guarda a cor e qual vista está na foto grande
     document.querySelectorAll('.ct-peca').forEach(function (s) {
-      var k = s.dataset.k, P = PECAS[k], st = { cor: P.cria, grande: 0 };
-      var grande = s.querySelector('.ct-estudio__grande img'), botoes = s.querySelectorAll('.ct-estudio button');
-      var acende = function (img) { img.classList.remove('acende'); void img.offsetWidth; img.classList.add('acende'); };
-      var pinta = function (comLuz) {
-        // a grande mostra a vista escolhida; as pequenas, as outras três, na ordem
-        var resto = [0, 1, 2, 3].filter(function (i) { return i !== st.grande; });
-        grande.src = estudio(k, st.cor, VISTAS[st.grande]);
-        grande.alt = P.n + ', base ' + NOME[st.cor].toLowerCase();
-        botoes.forEach(function (b, i) { var img = b.querySelector('img'); img.src = estudio(k, st.cor, VISTAS[resto[i]]); b.dataset.vista = resto[i]; if (comLuz) acende(img); });
-        if (comLuz) acende(grande);
-      };
-      botoes.forEach(function (b) { b.addEventListener('click', function () { st.grande = +b.dataset.vista; pinta(false); acende(grande); }); });
+      var k = s.dataset.k, P = PECAS[k], cor = P.cria, trilho = s.querySelector('.ct-galeria__trilho'), conta = s.querySelector('.ct-galeria__conta');
+      // trocar a cor: só as 4 fotos de estúdio mudam (acendendo); as reais ficam
       s.querySelectorAll('.ct-bola').forEach(function (b) {
         b.addEventListener('click', function () {
-          if (b.dataset.cor === st.cor) return;
-          st.cor = b.dataset.cor;
+          if (b.dataset.cor === cor) return;
+          cor = b.dataset.cor;
           s.querySelectorAll('.ct-bola').forEach(function (x) { x.setAttribute('aria-checked', x === b); });
-          s.querySelector('[data-cor-nome]').textContent = NOME[st.cor];
-          s.querySelector('.ct-criadores').hidden = st.cor !== P.cria;
-          pinta(true);
+          s.querySelector('[data-cor-nome]').textContent = COR[cor].nome;
+          s.querySelector('.ct-criadores').hidden = cor !== P.cria;
+          trilho.querySelectorAll('figure[data-tipo="cor"]').forEach(function (fig) {
+            var img = fig.querySelector('img');
+            img.src = estudio(k, cor, fig.dataset.n); img.alt = P.n + ', base ' + COR[cor].fem;
+            fig.style.setProperty('--c', COR[cor].hex); fig.querySelector('.ct-selo span').textContent = 'Base ' + COR[cor].fem;
+            img.classList.remove('acende'); void img.offsetWidth; img.classList.add('acende');
+          });
         });
       });
       // setas no grupo de cores, como num grupo de rádio
@@ -1160,7 +1150,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         if (i < 0 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
         e.preventDefault(); var n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.focus(); n.click();
       });
-      pinta(false);
+      // contador da galeria no celular
+      trilho.addEventListener('scroll', function () {
+        requestAnimationFrame(function () { var n = trilho.children.length; conta.textContent = Math.min(Math.round(trilho.scrollLeft / (trilho.clientWidth || 1)), n - 1) + 1 + ' / ' + n; });
+      }, { passive: true });
     });
   })();
 </script>

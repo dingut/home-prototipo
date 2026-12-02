@@ -554,6 +554,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .em-form.chamado { animation: em-chamado 1.6s ease-out; }
 @keyframes em-chamado { 0% { box-shadow: 0 0 0 1px rgba(255, 197, 72, .9), 0 0 60px rgba(255, 157, 60, .35); } 100% { box-shadow: 0 0 0 1px rgba(255, 197, 72, 0), 0 0 60px rgba(255, 157, 60, 0); } }
 @media (prefers-reduced-motion: reduce) { .em-form.chamado { animation: none; } }
+/* o catálogo para revendedores: cartão de vidro com as 6 capas, abaixo do texto do pedido */
+.em-catalogo { display: grid; gap: 16px; max-width: 460px; margin-top: clamp(28px, 3vw, 44px); padding: 18px; border-radius: 20px; background: rgba(255, 255, 255, .06); color: #fff; transition: background .4s; }
+.em-catalogo:hover { background: rgba(255, 255, 255, .1); }
+.em-catalogo:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.em-catalogo__capas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.em-catalogo__capas img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
+.em-catalogo__texto { font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, .7); }
+.em-catalogo__texto b { display: block; margin-bottom: 2px; font-family: var(--titulo); font-weight: 500; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+.em-catalogo__ir { justify-self: start; display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--degrade); font-size: 13px; font-weight: 500; letter-spacing: .03em; }
 .em-pedido .fim__horizonte { opacity: .45; height: 38%; transform: translateY(64%); }
 @media (max-width: 820px) {
   .em-pedido__dentro { grid-template-columns: 1fr; }
@@ -758,7 +767,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <!-- 2. Para quem e como funciona -->
   <section class="em-como" id="como" aria-label="Como funciona">
     <ul class="em-espacos" aria-label="Para quem">
-      <li>Escritórios</li><li>Clínicas e consultórios</li><li>Agências e estúdios</li><li>Decorados</li><li>Arquitetura e interiores</li>
+      <li>Escritórios</li><li>Clínicas e consultórios</li><li>Agências e estúdios</li><li>Decorados</li><li>Arquitetura e interiores</li><li>Lojas e revendedores</li>
     </ul>
     <ol class="em-passos">
       <li class="em-passo"><h3>Você conta o projeto</h3><p>O tipo de espaço, quantas peças, os modelos, as cores da base e para quando precisa.</p></li>
@@ -774,6 +783,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <div>
         <h2 class="titulo" id="em-t-pedido">Conte o seu projeto</h2>
         <p class="apoio">Com o tipo de espaço e a quantidade, já dá para montar a primeira proposta. O resto a gente combina na conversa.</p>
+        <!-- 02/12: o catálogo para revendedores (catalogo.html), com as 6 capas em miniatura -->
+        <a class="em-catalogo" href="catalogo.html">
+          <span class="em-catalogo__capas" aria-hidden="true"><img src="fotos/todas/bruder/capa.webp" alt="" loading="lazy"><img src="fotos/todas/nuvem/capa.webp" alt="" loading="lazy"><img src="fotos/todas/puffy/capa.webp" alt="" loading="lazy"><img src="fotos/todas/mellow/capa.webp" alt="" loading="lazy"><img src="fotos/todas/polis/capa.webp" alt="" loading="lazy"><img src="fotos/todas/vento/capa.webp" alt="" loading="lazy"></span>
+          <span class="em-catalogo__texto"><b>Catálogo para revendedores</b>Todas as luminárias em todas as cores de base, para mostrar ao seu cliente.</span>
+          <span class="em-catalogo__ir">Ver o catálogo</span>
+        </a>
       </div>
       <form class="em-form js-em-form" novalidate>
         <label class="em-campo">Seu nome<input name="name" autocomplete="name" required></label>

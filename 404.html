@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>document.write('<base href="' + ((location.pathname.match(/^.*?\/(home-prototipo|home-chambre)\//) || ['/'])[0]) + '">');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Página não encontrada, Dingut (protótipo)</title>
+<!-- Protótipo (2026-11-30, pedido do Gabriel): home no estilo de lachambredami.com.
+     v4: Bruder na mão da menina (DSC05044/05034); Pólis nítida no celular (DSC05642); Vento maior no celular (DSC05603)
+     e as duas da Vento passadas para noite com a luz acesa (noite.js); cores de base num banner que trocava a base ao tocar (saiu em 01/12);
+     títulos em Outfit (escolha do Gabriel, depois de testar Krona, Lexend, Sora, Jost e outras); texto corrido em Inter 300 (escolha do Gabriel); menu novo no PC (painel das luminárias) e no celular (tela cheia); Vento fora até as fotos novas;
+     nomes das luminárias com letras mais marcantes, em tamanho contido. v1 a v3 em index-v1/v2/v3.html. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Inter:wght@300;400&family=UnifrakturMaguntia&family=Monoton&family=Bagel+Fat+One&family=Fraunces:ital,opsz,wght,SOFT@1,144,600,100&family=Cinzel:wght@600&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root {
+  --branco: #fff;
+  --noite: #0d0805;              /* Noite funda, o escuro da marca */
+  --preto: #000;
+  --texto: #1b1714;
+  --cinza-escuro: #c9c1b7;
+  --degrade: linear-gradient(90deg, #521638, #b8366f 30%, #d42a4a 60%, #e3470c);  /* vinho, rubi, laranja da marca */
+  --corpo: 'Inter', system-ui, sans-serif;   /* texto corrido: Inter fina, escolha do Gabriel (leitura impecável) */
+  --corpo-peso: 300;
+  --corpo-tam: 16px;
+  --margem: clamp(20px, 4vw, 64px);
+  /* acima de 1920 px, textos e botões ficam numa coluna de 1920 (padrão Full HD); as fotos dos banners, o cabeçalho e o rodapé seguem de ponta a ponta */
+  --sobra: max(0px, calc((100vw - 1920px) / 2));
+  --lado: calc(var(--margem) + var(--sobra));
+  /* letra dos títulos: Outfit, escolhida pelo Gabriel (linha da Futura sem as pontas) */
+  --titulo: 'Outfit', sans-serif;
+  --titulo-escala: .6;
+  --titulo-linha: 1.1;
+  --titulo-espaco: .06em;
+}
+/* largas e no peso regular, parecidas com a Krona no traço: o jeito das marcas francesas de moda e perfume */
+.titulo, .tudo { font-weight: 500; }   /* no médio, o peso parecido com o da Krona */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* o Safari 26 pinta a faixa da Dynamic Island e a barra do pé com a cor do body (ignora theme-color e ::before): body preto */
+html { background: var(--preto); }
+body { background: var(--preto); color: var(--texto); font-family: var(--corpo); font-weight: var(--corpo-peso); font-size: var(--corpo-tam); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+a, button, summary, label { -webkit-tap-highlight-color: transparent; }   /* sem o realce cinza do toque no iPhone */
+
+/* ---------- Aviso e cabeçalho ---------- */
+/* ---------- Faixa de promoções ---------- */
+/* texto que troca uma frase por vez: a nova sobe enquanto a anterior sai por cima */
+.giro { position: relative; display: grid; overflow: hidden; }
+.giro span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(100%); transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .1, 1); }
+.giro span.ativa { opacity: 1; transform: none; }
+.giro span.saindo { opacity: 0; transform: translateY(-100%); }
+/* fina e preta, letras pequenas e espaçadas, centralizada */
+.faixa-a { display: flex; justify-content: center; background: var(--preto); color: rgba(255, 255, 255, .72); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px; }
+.faixa-a .giro { text-align: center; }
+/* a faixa da Dynamic Island fica sempre preta */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--preto); }
+/* cabeçalho preto (pedido do Gabriel, v10): fixo no computador, solto no celular */
+.topo { position: sticky; top: env(safe-area-inset-top, 0px); padding-top: 0; z-index: 30; background: var(--preto); color: #fff; }
+.topo__linha { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; padding: 0 var(--margem); }
+.topo__logo { display: block; padding: 6px 0; }
+.topo__logo img { height: 34px; width: auto; filter: invert(1); }
+.topo__menu { display: flex; gap: 32px; justify-self: start; margin-left: -2px; grid-column: 1; grid-row: 1; }
+.topo__logo { grid-column: 2; grid-row: 1; }
+.topo__icones { grid-column: 3; grid-row: 1; }
+.topo__abrir { grid-column: 1; grid-row: 1; }
+.topo__item { position: relative; padding: 10px 0; border: 0; background: none; color: rgba(255, 255, 255, .88); font: 400 15px/1 var(--corpo); cursor: pointer; }
+.topo__item::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2, .7, .1, 1); }
+.topo__item:hover::after, .topo__item[aria-expanded="true"]::after { transform: scaleX(1); }
+.topo__icones { display: flex; align-items: center; justify-self: end; margin-right: -10px; }
+.topo__icones a, .topo__icones button { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; color: #fff; cursor: pointer; }
+/* hambúrguer: dois traços que viram um X */
+/* botão Menu: dois traços que viram um X, e a palavra Menu ao lado no computador */
+.topo__abrir { display: inline-flex; align-items: center; gap: 12px; height: 44px; margin-left: -10px; padding: 0 10px; background: none; border: 0; color: #fff; cursor: pointer; justify-self: start; font: 400 15px/1 var(--corpo); }
+.topo__abrir-icone { position: relative; width: 22px; height: 12px; }
+.topo__abrir-icone span { position: absolute; left: 0; width: 20px; height: 1.4px; background: currentColor; transition: transform .45s cubic-bezier(.2, .7, .1, 1); }
+.topo__abrir-icone span:first-child { transform: translateY(1px); }
+.topo__abrir-icone span:last-child { transform: translateY(10px); }
+.topo__abrir[aria-expanded="true"] .topo__abrir-icone span:first-child { transform: translateY(5.5px) rotate(45deg); }
+.topo__abrir[aria-expanded="true"] .topo__abrir-icone span:last-child { transform: translateY(5.5px) rotate(-45deg); }
+/* o fio de luz: o degradê da marca acende da esquerda para a direita quando um menu abre */
+.topo__fio { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; z-index: 3; background: var(--degrade); transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2, .7, .1, 1); pointer-events: none; }
+.menu-aberto .topo__fio { transform: scaleX(1); }
+
+/* véu escuro sobre a página quando um menu está aberto */
+.veu { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .35); opacity: 0; pointer-events: none; transition: opacity .4s; }
+.menu-aberto .veu { opacity: 1; pointer-events: auto; }
+
+/* ---------- Painel das luminárias (computador) ---------- */
+.painel { position: absolute; left: 0; right: 0; top: 100%; overflow: hidden; background: var(--noite); color: #fff;
+  clip-path: circle(0 at var(--cx, 10%) var(--cy, 0)); transition: clip-path .85s cubic-bezier(.6, 0, .2, 1); }
+.painel.aberto { clip-path: circle(150vmax at var(--cx, 10%) var(--cy, 0)); }
+/* a foto da luminária acesa no momento, à direita, se desfazendo no escuro */
+.painel__luz { position: absolute; top: 0; right: 0; bottom: 0; width: 62%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.painel__luz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; opacity: 0; transform: scale(1.05); transition: opacity 1s ease, transform 2.4s cubic-bezier(.2, .7, .1, 1); }
+.painel__luz img.ativa { opacity: .62; transform: none; }
+.painel__dentro { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: 40px var(--margem) 36px; }
+.painel__rotulo { font-size: 13px; color: rgba(255, 255, 255, .55); }
+/* os nomes em duas colunas de três, cada um na sua letra; o aceso fica branco com o preço ao lado */
+.painel__nomes { list-style: none; display: grid; grid-template-columns: repeat(2, max-content); grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: 4px clamp(48px, 6vw, 110px); margin-top: 14px; }
+.painel__nome { display: flex; align-items: baseline; gap: 18px; min-height: 72px; color: rgba(255, 255, 255, .3); transition: color .6s ease; }
+.painel__nome.ativa { color: #fff; }
+.painel__nome .nome { font-size: 56px; line-height: 1.15; }
+.painel__nome .nome--nuvem { font-size: 44px; }
+.painel__nome .nome--polis { font-size: 46px; }
+.painel__preco { font-size: 13px; color: rgba(255, 255, 255, .85); opacity: 0; transform: translateX(-6px); transition: opacity .5s, transform .6s cubic-bezier(.2, .7, .1, 1); white-space: nowrap; }
+.painel__nome.ativa .painel__preco { opacity: 1; transform: none; }
+.painel__pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .1); }
+/* seções em pílulas de vidro, sem borda (como no celular) */
+.painel__secoes { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.painel__secoes a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: rgba(255, 255, 255, .1); backdrop-filter: blur(10px); color: #fff;
+  font-family: var(--titulo); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; transition: background .3s; }
+.painel__secoes a:hover { background: rgba(255, 255, 255, .2); }
+.painel__pequenos { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.painel__pequenos a { display: inline-block; padding: 8px 0; font-size: 14px; color: rgba(255, 255, 255, .7); transition: color .3s; }
+.painel__pequenos a:hover { color: #fff; }
+.painel__conta { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 14px; }
+.painel__conta a { display: inline-block; padding: 6px 0; font-size: 13px; color: rgba(255, 255, 255, .5); transition: color .3s; }
+.painel__conta a:hover { color: #fff; }
+/* entrada em sequência: cada item aparece um pouco depois do anterior */
+.painel [style*="--i"], .gaveta [style*="--i"] { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .1, 1); transition-delay: 0s; }
+.painel.aberto [style*="--i"], .gaveta.aberta [style*="--i"] { opacity: 1; transform: none; transition-delay: calc(.12s + var(--i) * .05s); }
+
+/* ---------- Gaveta (celular): luz baixa ---------- */
+/* abre como luz se espalhando a partir do botão (círculo que cresce); fundo escuro, os nomes acendem um por um */
+.gaveta { position: fixed; left: 0; right: 0; top: var(--topo-fim, 92px); bottom: 0; z-index: 25; background: var(--noite); color: #fff; overflow-y: auto; overscroll-behavior: contain;
+  clip-path: circle(0 at var(--cx, 90%) var(--cy, 0)); transition: clip-path .85s cubic-bezier(.6, 0, .2, 1); }
+.gaveta.aberta { clip-path: circle(160% at var(--cx, 90%) var(--cy, 0)); }
+/* a foto da luminária acesa no momento, por trás dos nomes */
+.gaveta__luz { position: absolute; left: 0; right: 0; top: 0; height: 640px; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 30%, transparent 92%); mask-image: linear-gradient(#000 30%, transparent 92%); }
+.gaveta__luz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; opacity: 0; transform: scale(1.06); transition: opacity 1s ease, transform 2.4s cubic-bezier(.2, .7, .1, 1); }
+.gaveta__luz img.ativa { opacity: .5; transform: none; }
+.gaveta__luz::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 8, 5, .85), rgba(13, 8, 5, .2) 75%); }
+.gaveta__dentro { position: relative; display: flex; flex-direction: column; min-height: 100%; padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); }
+.gaveta__rotulo { font-size: 13px; color: rgba(255, 255, 255, .6); }
+.gaveta__nomes { list-style: none; margin-top: 10px; }
+.gaveta__nome { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 58px; color: rgba(255, 255, 255, .32); transition: color .6s ease; }
+.gaveta__nome.ativa { color: #fff; }
+.gaveta__nome .nome { font-size: 46px; line-height: 1.12; }
+.gaveta__nome .nome--nuvem { font-size: 36px; }
+.gaveta__nome .nome--polis { font-size: 38px; }
+.gaveta__preco { font-size: 13px; color: rgba(255, 255, 255, .85); opacity: 0; transform: translateX(-6px); transition: opacity .5s, transform .6s cubic-bezier(.2, .7, .1, 1); white-space: nowrap; }
+.gaveta__nome.ativa .gaveta__preco { opacity: 1; transform: none; }
+/* seções em pílulas de vidro (sem borda, como as do site) */
+.gaveta__secoes { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.gaveta__secoes a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: rgba(255, 255, 255, .1); backdrop-filter: blur(10px); color: #fff;
+  font-family: var(--titulo); font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.gaveta__pequenos { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin-top: 26px; }
+.gaveta__pequenos a { display: block; padding: 11px 0; font-size: 15px; color: rgba(255, 255, 255, .78); }
+.gaveta__pe { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 14px; }
+.gaveta__pe a { padding: 10px 0; color: rgba(255, 255, 255, .6); }
+.gaveta [style*="--i"] { transition-delay: 0s; }
+.gaveta.aberta [style*="--i"] { transition-delay: calc(.28s + var(--i) * .06s); }
+/* com a gaveta aberta, o cabeçalho também vai para o escuro: uma peça só */
+.menu-aberto { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .painel, .gaveta, .topo__fio, .veu, .painel [style*="--i"], .painel__luz img, .painel__nome, .painel__preco, .gaveta [style*="--i"], .gaveta__luz img, .gaveta__nome, .gaveta__preco, .topo__abrir span { transition: none !important; }
+}
+
+/* ---------- Botões ---------- */
+.botao { position: relative; display: inline-block; margin-top: 18px; padding: 9px 18px; border-radius: 999px; background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85); font: 400 13px/1 var(--corpo); letter-spacing: .02em; transition: opacity .2s; }
+.botao { transition: background .3s, color .3s; }
+.botao::before { content: ""; position: absolute; inset: -6px -4px; }   /* área de toque maior que o botão desenhado */
+.botao:hover { background: #fff; color: var(--preto); opacity: 1; }
+
+/* ---------- Banner: foto de ponta a ponta, texto por cima ---------- */
+.banner { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - 98px); overflow: hidden; color: var(--branco); }
+.banner > picture, .banner > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 821px) {
+  /* proporção das faixas da La Chambre: 16:10 (1425 × 890 numa tela 1440) em qualquer largura; a abertura ainda cabe na primeira tela.
+     O Sobre a peça da página da luminária segue no formato anterior (890 px, 1920 × 890 acima disso) */
+  .banner { min-height: 62.5vw; }
+  .banner.sobre { min-height: max(890px, 46.4vw); }
+  .banner--abre { min-height: min(62.5vw, calc(100svh - 98px)); }
+  .banner > picture img { object-position: var(--foco, center); }
+}
+.banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .64), rgba(0, 0, 0, .2) 40%, transparent 62%); }
+.banner__texto { position: relative; z-index: 1; padding: 0 var(--lado) clamp(36px, 6vw, 72px); max-width: calc(720px + 2 * var(--sobra)); }
+.banner--dir { justify-content: flex-end; text-align: right; }
+.banner--dir .apoio { margin-left: auto; }
+.titulo { text-wrap: balance; font-family: var(--titulo); font-weight: 500; font-size: calc(clamp(44px, 5.4vw, 84px) * var(--titulo-escala)); line-height: var(--titulo-linha); letter-spacing: var(--titulo-espaco); text-transform: uppercase; }
+/* títulos sempre no peso regular (400), nem negrito nem fino: pedido do Gabriel */
+.apoio { margin-top: 12px; max-width: 40ch; font-size: 1em; }
+/* linha curta acima do título, como na referência */
+.chapeu { margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: .01em; opacity: .9; }
+.preco { margin-top: 8px; font-size: 15px; }
+
+/* o nome de cada peça: uma letra com personalidade, em tamanho contido */
+.nome { font-weight: 400; line-height: 1; }
+.nome--bruder { font-family: 'UnifrakturMaguntia', serif; font-size: clamp(54px, 6vw, 92px); }
+.nome--nuvem  { font-family: 'Monoton', sans-serif; font-size: clamp(42px, 4.8vw, 74px); letter-spacing: .02em; }
+.nome--puffy  { font-family: 'Bagel Fat One', sans-serif; font-size: clamp(50px, 5.6vw, 86px); }
+.nome--mellow { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-variation-settings: 'SOFT' 100, 'opsz' 144; font-size: clamp(52px, 5.8vw, 90px); letter-spacing: -.02em; }
+.nome--polis  { font-family: 'Cinzel', serif; font-weight: 600; font-size: clamp(46px, 5.2vw, 80px); letter-spacing: .06em; }
+.nome--vento  { font-family: 'Yellowtail', cursive; font-size: clamp(58px, 6.4vw, 98px); line-height: 1.1; }
+
+/* ---------- Ver tudo ---------- */
+.tudo-antigo { display: block; background: var(--degrade); color: var(--branco); text-align: center; padding: clamp(36px, 5vw, 60px) 16px; font-family: var(--titulo); font-size: calc(clamp(36px, 4.4vw, 64px) * var(--titulo-escala)); line-height: 1.05; text-transform: uppercase; letter-spacing: var(--titulo-espaco); }
+/* ---------- Faixa final: escolha sua luz ---------- */
+.fim { position: relative; overflow: hidden; background: var(--preto); color: #fff; text-align: center; padding: clamp(80px, 10vw, 140px) 0 clamp(110px, 13vw, 180px); }
+.fim__dentro { position: relative; z-index: 1; padding: 0 var(--lado); }
+.fim .titulo { font-size: calc(clamp(44px, 5.4vw, 84px) * var(--titulo-escala)); }
+/* os seis nomes, cada um na sua letra, apagados; acendem um por um ao rolar (e ao passar o mouse) */
+.fim__nomes { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px clamp(22px, 3.4vw, 54px); max-width: 1100px; margin: clamp(36px, 4vw, 56px) auto 0; }
+.fim__nomes a { display: inline-block; padding: 4px 0; color: #fff; opacity: .28; font-size: clamp(42px, 5.2vw, 80px); transition: opacity .5s; }
+.fim__nomes .nome--nuvem { font-size: clamp(34px, 4vw, 62px); }
+.fim__nomes .nome--polis { font-size: clamp(36px, 4.4vw, 66px); }
+.fim__nomes a:hover, .fim__nomes a:focus-visible { opacity: 1; }
+/* botão no degradê da marca */
+.fim__botao { position: relative; display: inline-block; margin-top: clamp(36px, 4vw, 52px); padding: 11px 22px; border-radius: 999px; background: var(--degrade); color: #fff; font: 500 13px/1 var(--corpo); letter-spacing: .03em; transition: filter .4s, box-shadow .4s; }
+.fim__botao:hover { filter: brightness(1.12); box-shadow: 0 0 40px rgba(212, 42, 74, .45); }
+/* o horizonte: o degradê como a luz que fica no pé da página, uma linha fina e um brilho desfocado em cima dela */
+.fim__horizonte { position: absolute; left: -10%; right: -10%; bottom: 0; height: 46%; pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), var(--degrade); opacity: .55; filter: blur(60px); transform: translateY(55%); }
+/* o mesmo horizonte no pé das páginas da conta (Minha conta, pedido, endereços, dados), que eram escuras demais (Gabriel, 02/12):
+   fica atrás do conteúdo; overflow: clip para não cortar o cartão preso ao rolar */
+.luz-pe { position: relative; isolation: isolate; overflow: clip; }
+.luz-pe > .fim__horizonte { z-index: -1; height: clamp(300px, 36vw, 560px); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fim { view-timeline: --fim block; }
+    .fim__nomes li a { animation: acende-nome linear both; animation-timeline: --fim; animation-range: entry calc(30% + var(--i) * 9%) entry calc(46% + var(--i) * 9%); }
+    .fim__horizonte { animation: nasce linear both; animation-timeline: --fim; animation-range: entry 20% cover 60%; }
+  }
+}
+@keyframes acende-nome { from { opacity: .28; } to { opacity: 1; } }
+@keyframes nasce { from { opacity: 0; transform: translateY(80%); } to { opacity: .55; transform: translateY(55%); } }
+
+/* ---------- Rodapé: colunas curtas e o logo enorme preenchido pelo degradê, que acende ao chegar e corre devagar ---------- */
+.rodape { position: relative; overflow: hidden; background: var(--preto); color: #fff; padding: clamp(56px, 7vw, 96px) var(--margem) 0; }
+.rodape__topo { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 40px clamp(24px, 4vw, 64px); }
+.rodape__frase { max-width: 16ch; font-family: var(--titulo); font-weight: 500; font-size: 22px; line-height: 1.2; letter-spacing: var(--titulo-espaco); text-transform: uppercase; }
+.rodape__frase small { display: block; margin-top: 12px; font: 300 15px/1.5 var(--corpo); letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, .6); }
+.rodape h3 { margin-bottom: 14px; font-size: 13px; font-weight: 400; color: rgba(255, 255, 255, .5); }
+.rodape ul { list-style: none; display: grid; gap: 2px; }
+.rodape ul a { position: relative; display: inline-block; padding: 6px 0; font-size: 15px; color: rgba(255, 255, 255, .88); }
+/* ao passar o mouse, um fio no degradê se acende embaixo do link */
+.rodape ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: var(--degrade); transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.2, .7, .1, 1); }
+.rodape ul a:hover::after, .rodape ul a:focus-visible::after { transform: scaleX(1); }
+.rodape__marca { width: 100%; aspect-ratio: 1174 / 456; margin-top: clamp(48px, 6vw, 88px);
+  background: linear-gradient(90deg, #521638, #b8366f, #d42a4a, #e3470c, #d42a4a, #b8366f, #521638); background-size: 300% 100%;
+  -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTE3NCIgaGVpZ2h0PSI0NTYiIHZpZXdCb3g9IjAgMCAxMTc0IDQ1NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEwMTguMTEgMzA3LjI5NUMxMDA2LjMxIDMwNy4yOTUgOTk4LjA5NiAzMDQuNTAzIDk5My40NjYgMjk4LjkyQzk4OC44MzYgMjkzLjMzNyA5ODYuNTIxIDI4Ni40NjUgOTg2LjUyMSAyNzguMzA1Qzk4Ni41MjEgMjcxLjE0NyA5ODcuNzkxIDI2My43MDIgOTkwLjMzIDI1NS45NzJDOTkyLjg2OSAyNDguMjQxIDk5NS43MDYgMjQxLjI5OCA5OTguODQzIDIzNS4xNDJMMTAyNS4wNSAxODMuNjA0Qzk5OC42ODkgMTgzLjYwNCAxMDAzLjIzIDE1My4zMjYgMTA0MS40OCAxNTMuMzI2QzEwNDYuMDYgMTQyLjEzMiAxMDc0LjMyIDc4LjIzOTcgMTA3OC4yMSA2OC45ODIyQzEwODQuMzkgNTQuMjcxNyAxMDk2LjgyIDQ3LjYzOCAxMTA4LjY5IDUyLjgyNTVDMTEyMC41NiA1OC4wMTMgMTEyMS40NSA3MS43ODk0IDExMTYuNzYgODEuNDQ2N0MxMTEyLjA3IDkxLjEwNCAxMDc5LjczIDE1My4zMjYgMTA3OS43MyAxNTMuMzI2SDExNTQuNTVDMTE4MC4yMSAxNTMuMzI2IDExNzkuMDUgMTgyLjUzIDExNTIuODQgMTgyLjUzSDEwNjYuOTVMMTA1MS4yNyAyMTIuNTk0TDEwMzcuMzggMjM5Ljg2NkMxMDM1LjU4IDI0My4zMDIgMTAzMy43OSAyNDcuMzEgMTAzMiAyNTEuODkyQzEwMzAuMzYgMjU2LjMzIDEwMjkuNTQgMjYwLjI2NyAxMDI5LjU0IDI2My43MDJDMTAyOS41NCAyNjcuOTk3IDEwMzEuNjMgMjcwLjE0NSAxMDM1LjgxIDI3MC4xNDVDMTA0MC41OSAyNzAuMTQ1IDEwNDcuMDEgMjY4LjIxMiAxMDU1LjA4IDI2NC4zNDdDMTA2My4xNCAyNjAuNDgxIDEwOTYuMDYgMjQxLjI1OSAxMTA1LjIgMjM1Ljk4QzExMjMuMDUgMjI1LjY3MyAxMTE5LjM4IDI1Ni40MjYgMTA5OC44NiAyNjguMjc1QzEwODcuNSAyNzYuMTY0IDEwNTUuNDUgMjk4LjQ5IDEwNDUuODkgMzAxLjkyNkMxMDM2LjMzIDMwNS41MDUgMTAyNy4wNyAzMDcuMjk1IDEwMTguMTEgMzA3LjI5NVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik04MDcuODE3IDMwNy4yOTVDNzk3LjcyIDMwNy4yOTUgNzg4LjYzMyAzMDQuOTg3IDc4MC41NTUgMzAwLjM3MUM3NzIuNjMzIDI5NS43NTYgNzY4LjY3MiAyODcuMDQ1IDc2OC42NzIgMjc0LjI0MUM3NjguNjcyIDI3My4xOTggNzY5LjEzOCAyNzAuMjIgNzcwLjA3IDI2NS4zMDdDNzcxLjE1NyAyNjAuMzkzIDc3My4wMjEgMjU0LjE0IDc3NS42NjIgMjQ2LjU0NkM3NzguOTI0IDIzNy4xNjYgODE1Ljk4MiAxNzkuOTIgODI0LjgyNiAxNjAuODkyQzgzMy42NzEgMTQxLjg2NCA4NjcuNTI4IDE1Mi42NTIgODYwLjU4NyAxNjcuMDI3Qzg1My42NDYgMTgxLjQwMyA4MjguMjI4IDIyNC41MSA4MjMuNTY4IDIzNC45MzJDODA5LjQyOCAyNjcuNjQ3IDgyMS4wMjMgMjc5Ljk4MyA4NTYuMDQ5IDI1OS43MjNDODY1LjIxNCAyNTQuMzYzIDg3My43NTggMjQ3LjY2MyA4ODEuNjggMjM5LjYyM0M4ODkuNjAyIDIzMS40MzMgODk2LjY3IDIyMi43OTggOTAyLjg4MyAyMTMuNzE1QzkwOS4wOTcgMjA0LjYzMiA5MTQuMzAxIDE5Ni4yOTQgOTE4LjQ5NSAxODguNzAxQzkyNi4yNSAxNzUuMzIgOTI4LjAzOCAxNzAuNTkzIDkzNy4yNTkgMTU4LjAxNUM5NDUuNjE2IDE0Ni42MTYgOTc2Ljc5NSAxNTQuMTI3IDk2OS40MTIgMTY4LjUzMkM5NjUuMDYzIDE3Ny4wMTkgOTU3LjcxOCAxOTMuMDE5IDk1Mi4yODEgMjAyLjk5NUM5NDYuNTMzIDIxMy40MTcgOTQxLjQ4NSAyMjQuMDYzIDkzNy4xMzUgMjM0LjkzMkM5MzIuOTQxIDI0NS42NTMgOTMwLjg0NCAyNTUuMTgyIDkzMC44NDQgMjYzLjUyQzkzMC44NDQgMjY4Ljg4IDkzNC4yNjIgMjcxLjU2IDk0MS4wOTYgMjcxLjU2Qzk1MS41MDQgMjcxLjU2IDk2NS4wMTggMjY2LjQyNCA5ODEuNjQgMjU2LjE1QzEwMjQuODMgMjI5LjY1NSA5OTkuMjI5IDI2MS45MDIgOTkwLjQ5NCAyODAuMjcxQzk3NS44OTIgMjg5Ljk0OSA5NjEuNjc5IDI5Ny4yNDUgOTQ3Ljg1NCAzMDIuMTU4QzkzMy41NjMgMzA3LjM2OSA5MjEuNjAyIDMwOC41NjEgOTExLjk3MSAzMDUuNzMyQzg5MS45NjMgMjk5Ljg1NSA4OTcuMDQ3IDI3MS45MzYgOTAxLjI1MiAyNTYuODJDODg4LjE0MSAyNzUuNjcxIDg2OS41NjUgMjkwLjQ1OCA4NDguNTkzIDI5OS40NzhDODM2LjYzMiAzMDQuNjg5IDgyMy4wNCAzMDcuMjk1IDgwNy44MTcgMzA3LjI5NVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik02ODcuOTIzIDE0NS44MTFDNjk0LjQyMyAxNDUuODExIDcwMC4xMSAxNDYuNTkgNzA0Ljk4NSAxNDguMTQ3QzcxNS45NDggMTUxLjY1IDcyNC4yNTkgMTU2LjY1OCA3MjcuMTg2IDE2OC4yNUM3MzIuOTQ4IDE2MC41NTIgNzQxLjI2MiAxNTMuMjQ1IDc0OC42MzYgMTUzLjI0NUM3NTguNDczIDE1My4yNDUgNzc0LjE3OCAxNTkuNzgyIDc2Ny40NyAxNzEuNzIyTDcxNy4wMzEgMjgwLjI3OEM3MTcuMTYgMjgwLjE5OCA3OTMuMjMxIDIzMy4yOTMgODA5LjAwMiAxOTcuNzY3QzgwOS4wMDIgMTk3Ljc2NyA4MDguNjQxIDI0NC42MzYgODA1LjAxMiAyNTguNTAyQzc1OC4xNzYgMjg4Ljk0OSA2OTcuODk0IDMyOC45MDYgNjk3Ljg5NCAzMjguOTA2QzY5Ny44OTQgMzI4LjkwNiA2NjcuMzA0IDM4OC4wNDMgNjQ2Ljk5NiA0MjUuMzAyQzYwNC43MDEgNTAyLjg5OCA0NzMuMzM3IDQxNC4yNDcgNTYzLjU3OSAzNDYuNzY2QzU5NC45ODggMzIzLjI3OSA2MzUuMTA0IDMxOC4wMDQgNjYyLjg3NSAyOTkuMjUyQzY3Mi45MiAyOTIuNDY4IDY3OC44NzQgMjg0Ljc2MiA2ODUuNzA4IDI3Mi42MDhDNjc0LjMzMyAyODIuNjYxIDY2My41NSAyODkuODExIDY1My4zNTcgMjk0LjA1OUM2NDMuMTY0IDI5OC4xNjUgNjM0LjY3IDMwMC4yMTggNjI3Ljg3NSAzMDAuMjE4QzYxNi4wNTcgMzAwLjIxOCA2MDYuMjMzIDI5NS4yNjMgNTk4LjQwNCAyODUuMzUxQzU5MC43MjIgMjc1LjQ0IDU4Ni44ODIgMjYyLjk3OSA1ODYuODgyIDI0Ny45N0M1ODYuODgyIDIzMi4zOTUgNTg5Ljk4NSAyMTguMzA2IDU5Ni4xODkgMjA1LjcwNUM2MDIuNTQxIDE5My4xMDMgNjEwLjY2NSAxODIuMzQyIDYyMC41NjIgMTczLjQyMkM2MzAuMzEyIDE2NC42NDMgNjQxLjA5NiAxNTcuODQ3IDY1Mi45MTQgMTUzLjAzM0M2NjQuODc5IDE0OC4yMTkgNjc2LjU0OSAxNDUuODExIDY4Ny45MjMgMTQ1LjgxMVpNNjU2Ljg4NCAzMzcuNzY0QzY1Ni44MTcgMzM3Ljc4NiA2MDEuOTI4IDM1NS43NzkgNTgxLjU5NCAzNzEuNjA3QzU0Ny43OTkgMzk3LjkxNCA1OTMuMTA4IDQ0MS4yNDQgNjE3LjYzMSA0MDkuNTI3QzYzNC4zNDEgMzg3LjkxNiA2NTYuODIzIDMzNy45IDY1Ni44ODQgMzM3Ljc2NFpNNjc5LjUwMyAxODMuMTkyQzY3MC4xOTcgMTgzLjE5MiA2NjEuNDA4IDE4Ni4wMjQgNjUzLjEzNSAxOTEuNjg3QzY0NS4wMTEgMTk3LjIwOSA2MzguMzYzIDIwNC41MDEgNjMzLjE5MyAyMTMuNTYzQzYyOC4xNyAyMjIuNDgzIDYyNS42NTkgMjMxLjk3MSA2MjUuNjU5IDI0Mi4wMjRDNjI1LjY1OSAyNDYuODM4IDYyNi42OTMgMjUxLjc5NCA2MjguNzYxIDI1Ni44OTFDNjMwLjgyOSAyNjEuOTg4IDYzNiAyNjQuNTM3IDY0NC4yNzIgMjY0LjUzN0M2NDguODUxIDI2NC41MzcgNjU0LjYxMiAyNjEuODQ3IDY2MS41NTUgMjU2LjQ2NkM2NjguNDk4IDI1MC45NDQgNjc1LjE0NiAyNDQuNTAxIDY4MS40OTggMjM3LjEzOEM2ODcuOTk3IDIyOS43NzYgNjkzLjQ2MiAyMjIuNzY3IDY5Ny44OTQgMjE2LjExMkM3MDguMzYxIDIwMC4zOTQgNzAyLjE5NyAxODMuMTkyIDY3OS41MDMgMTgzLjE5MloiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0zNzkuNjI2IDMwNy4yOTRDMzc0LjM5OSAzMDcuMjk0IDM3MC4yOTIgMzA1LjcxOSAzNjcuMzA0IDMwMi41N0MzNjQuMzE3IDI5OS40MiAzNjIuODI0IDI5NS41NTUgMzYyLjgyNCAyOTAuOTc0QzM2Mi44MjQgMjg3LjI1MiAzNjUuMDY0IDI4MC4zMDggMzY5LjU0NSAyNzAuMTQ0QzM3NC4wMjUgMjU5LjgzNiAzNzkuMjUzIDI0OC44MTMgMzg1LjIyNyAyMzcuMDc0QzM5Mi44NDQgMjIxLjc1NiAzOTkuNTY1IDIwOC41MTMgNDA1LjM5IDE5Ny4zNDdDNDExLjIxNSAxODYuMDM3IDQxNS41NDYgMTc3LjQ0OCA0MTguMzg0IDE3MS41NzhDNDIxLjM3MSAxNjUuNDIyIDQyNS4xMDUgMTYwLjg0MSA0MjkuNTg2IDE1Ny44MzVDNDM0LjA2NyAxNTQuODI4IDQzOC40NzMgMTUzLjMyNSA0NDIuODA0IDE1My4zMjVDNDQ2LjM4OCAxNTMuMzI1IDQ0OS42IDE1NC42MTMgNDUyLjQzNyAxNTcuMTlDNDU1LjI3NSAxNTkuNjI0IDQ1Ni42OTQgMTYzLjI3NSA0NTYuNjk0IDE2OC4xNDJDNDU2LjY5NCAxNzAuMDAzIDQ1Ni40NyAxNzIuMDA3IDQ1Ni4wMjIgMTc0LjE1NUM0NTUuNTc0IDE3Ni4zMDIgNDU0Ljc1MiAxNzguNTkzIDQ1My41NTggMTgxLjAyN0M0NTguMTg4IDE3NS40NDMgNDY1LjA1OCAxNzAuMDAzIDQ3NC4xNjkgMTY0LjcwNkM0OTcuMTM2IDE1MC45OTIgNTM1LjAxNCAxMjkuMzUxIDU1MC43ODUgMTUxLjkyMUM1NzQuMTkxIDE4NS40MTggNTI5LjI4MSAyMjguNDU5IDUxOC45NzUgMjU3LjA0NUM1MTMuNzE1IDI2Ny40OSA1MjAuODA0IDI2OS43NDIgNTI5LjI4MSAyNjYuNzA4QzU0MC40ODMgMjYyLjcgNTUxLjYxIDI1Ny42MTcgNTYyLjY2MiAyNTEuNDYxQzU3My44NjQgMjQ1LjMwNiA1ODQuMDk1IDIzOC45MzUgNTkzLjM1NSAyMzIuMzVDNjI0LjI4NSAyMTAuNzAyIDYxNS45MTQgMjMyLjM1IDYxMi44NDYgMjUyLjEwNkM2MDEuOTQzIDI1OS41NSA1OTEuNzEyIDI2Ni40OTMgNTgyLjE1MyAyNzIuOTM2QzU3Mi43NDQgMjc5LjIzNSA1NjIuNzM3IDI4NC45NjEgNTUyLjEzMyAyOTAuMTE1QzU0MS41MjggMjk1LjI2OSA1MjguOTA4IDI5OS44NSA1MTQuMjcxIDMwMy44NThDNTA2LjY1NCAzMDYuMTQ5IDUwMC4xNTcgMzA3LjI5NCA0OTQuNzggMzA3LjI5NEM0NzkuNTQ1IDMwNy4yOTQgNDcxLjkyOCAyOTkuMjc3IDQ3MS45MjggMjgzLjI0M0M0NzEuOTI4IDI4Mi4yNDEgNDcxLjkyOCAyODEuMzEgNDcxLjkyOCAyODAuNDUxQzQ3Mi4wNzggMjc5LjQ0OSA0NzIuMjI3IDI3OC4zNzYgNDcyLjM3NiAyNzcuMjNDNDcyLjgyNCAyNzAuNzg4IDQ3NS4yMTQgMjYzLjM0NCA0NzkuNTQ1IDI1NC44OTdDNDgzLjg3NyAyNDYuMzA4IDQ4OC41ODEgMjM3Ljg2MSA0OTMuNjYgMjI5LjU1OEM0OTguNzM4IDIyMS41NDEgNTA3LjQ5NCAyMDkuMTU0IDUxMS41MjcgMjAyLjEzOUM1MTUuNTU5IDE5NS4xMjQgNTE3LjU3NiAxODkuODk4IDUxNy41NzYgMTg2LjQ2M0M1MTcuNTc2IDE4MS4zMDkgNTE1LjAzNyAxNzguNzMyIDUwOS45NTkgMTc4LjczMkM1MDAuNTQ5IDE3OC43MzIgNDg3LjMxMiAxODYuMjUyIDQ3OC42NDkgMTkxLjU0OUM0NzAuMTM2IDE5Ni44NDYgNDYyLjA3MSAyMDMuNTc0IDQ1NC40NTQgMjExLjczNEM0NDYuOTg2IDIxOS43NTEgNDQwLjExNSAyMjguMTk4IDQzMy44NDMgMjM3LjA3NEM0MjcuNTcgMjQ1LjgwNyA0MjIuMDQzIDI1My43NTIgNDE3LjI2NCAyNjAuOTFDNDEzLjgyOSAyNjYuMzUgNDEwLjQ2OCAyNzIuNzIxIDQwNy4xODIgMjgwLjAyMkM0MDQuMDQ2IDI4Ny4zMjMgNDAwLjMxMiAyOTMuNjk0IDM5NS45ODEgMjk5LjEzNEMzOTEuNzk5IDMwNC41NzQgMzg2LjM0NyAzMDcuMjk0IDM3OS42MjYgMzA3LjI5NFoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0zNjMuNDA4IDEzMS40MjJDMzU0LjE0OCAxMzEuNDIyIDM0Ny42NTEgMTMwLjA2MiAzNDMuOTE3IDEyNy4zNDJDMzQwLjE4MyAxMjQuNDc5IDMzOC4wOTIgMTIwLjc1NiAzMzcuNjQ0IDExNi4xNzVDMzM3LjY0NCAxMDkuNDQ3IDM0MC4xODMgMTAyLjg2MSAzNDUuMjYxIDk2LjQxOTFDMzUwLjQ4OSA4OS44MzM3IDM1OC4xOCA4Ni41NDEgMzY4LjMzNyA4Ni41NDFDMzc2Ljk5OSA4Ni41NDEgMzgzLjA0OCA4OC4xODc0IDM4Ni40ODMgOTEuNDgwMUMzODkuOTE5IDk0LjYyOTYgMzkxLjYzNiA5OC42MzgxIDM5MS42MzYgMTAzLjUwNkMzOTEuNjM2IDEwOC45NDYgMzg5LjM5NiAxMTQuOTU4IDM4NC45MTUgMTIxLjU0NEMzODAuNTg0IDEyOC4xMjkgMzczLjQxNSAxMzEuNDIyIDM2My40MDggMTMxLjQyMlpNMzA4LjUyIDMwNy4yOTVDMjk2LjQyMiAzMDcuMjk1IDI4Ni44NjMgMzA0LjM2IDI3OS44NDMgMjk4LjQ5QzI3Mi45NzMgMjkyLjQ3OCAyNjkuNTM4IDI4My4xNzIgMjY5LjUzOCAyNzAuNTc0QzI2OS41MzggMjYxLjg0MSAyNzEuMTgxIDI1My4xOCAyNzQuNDY2IDI0NC41OUMyNzcuOTAyIDIzNS44NTggMjgxLjYzNSAyMjcuNjk3IDI4NS42NjggMjIwLjExQzI4OS44NSAyMTIuMzc5IDI5My4xMzYgMjA1LjY1MSAyOTUuNTI2IDE5OS45MjRDMjk2LjI3MiAxOTguMDYzIDI5Ny41NDIgMTk1LjIgMjk5LjMzNCAxOTEuMzM1QzMwMS4yNzYgMTg3LjQ2OSAzMDMuMjkyIDE4My41MzIgMzA1LjM4MyAxNzkuNTI0TDMxMyAxNjQuNDkyQzMxNS41MzkgMTYwLjQ4MyAzMTguNDUyIDE1Ny42MiAzMjEuNzM4IDE1NS45MDJDMzI1LjAyMyAxNTQuMTg0IDMyOC4zODQgMTUzLjMyNSAzMzEuODE5IDE1My4zMjVDMzM3LjQ5NSAxNTMuMzI1IDM0Mi4zNDkgMTU1LjExNSAzNDYuMzgxIDE1OC42OTRDMzUwLjU2MyAxNjIuMTMgMzUyLjY1NCAxNjYuNTY4IDM1Mi42NTQgMTcyLjAwOEMzNTIuNTA1IDE3My4yOTYgMzUyLjI4MSAxNzQuNTg1IDM1MS45ODIgMTc1Ljg3M0MzNTEuODMzIDE3Ny4xNjIgMzUxLjM4NSAxNzguNDUgMzUwLjYzOCAxNzkuNzM5QzM0Ny4zNTIgMTg1LjQ2NSAzNDQuNTE0IDE5MC44MzQgMzQyLjEyNSAxOTUuODQ0QzMzOS43MzUgMjAwLjcxMiAzMzcuMjcxIDIwNS42NTEgMzM0LjczMSAyMTAuNjYxQzMzMi42NCAyMTQuODEzIDMzMC4wMjcgMjE5Ljg5NSAzMjYuODkgMjI1LjkwOEMzMjMuNzU0IDIzMS45MjEgMzIwLjk5MSAyMzguMDA1IDMxOC42MDEgMjQ0LjE2MUMzMTYuMjExIDI1MC4xNzQgMzE1LjAxNyAyNTUuNTQyIDMxNS4wMTcgMjYwLjI2NkMzMTUuMDE3IDI2NC4xMzIgMzE1Ljk4NyAyNjYuNzA5IDMxNy45MjkgMjY3Ljk5N0MzMjAuMDIgMjY5LjE0MiAzMjIuOTMyIDI2OS43MTUgMzI2LjY2NiAyNjkuNzE1QzMzMi42NCAyNjkuNzE1IDMzOS4yMTIgMjY3LjkyNSAzNDYuMzgxIDI2NC4zNDZDMzUzLjcgMjYwLjc2NyAzNjAuNjQ1IDI1Ni4zMyAzNjcuMjE2IDI1MS4wMzNDMzc0LjA4NyAyNDUuNzM2IDM4MC40MzQgMjQwLjM2NyAzODYuMjU5IDIzNC45MjdDMzkyLjA4NCAyMjkuMzQ0IDM5Ni40MTYgMjI0LjgzNCAzOTkuMjUzIDIyMS4zOThDNDAyLjA5MSAyMTguNjc4IDQwNS4wNzggMjE3LjMxOCA0MDguMjE1IDIxNy4zMThDNDEwLjkwMyAyMTcuMzE4IDQxMy4wNjkgMjE4LjQ2NCA0MTQuNzEyIDIyMC43NTRDNDE2LjUwNCAyMjMuMDQ1IDQxNy40IDIyNS45NzkgNDE3LjQgMjI5LjU1OEM0MTcuNCAyMzIuODUxIDQxNi41MDQgMjM2LjM1OSA0MTQuNzEyIDI0MC4wODFDNDEzLjA2OSAyNDMuODAzIDQxMC4zMDYgMjQ3LjMxIDQwNi40MjIgMjUwLjYwM0MzOTYuNTY1IDI2MC4xOTUgMzg2LjI1OSAyNjkuMzU3IDM3NS41MDYgMjc4LjA5QzM2NC43NTIgMjg2LjY4IDM1My43IDI5My42OTQgMzQyLjM0OSAyOTkuMTM1QzMzMS4xNDcgMzA0LjU3NSAzMTkuODcxIDMwNy4yOTUgMzA4LjUyIDMwNy4yOTVaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMzQuODUxOSAzMDcuMjk2QzI5LjA3OTMgMzA3LjI5NiAyNC41MzM0IDMwNS40OTcgMjEuMjE0MiAzMDEuOTAxQzE3Ljg5NSAyOTguNDQzIDE2LjIzNTMgMjk0LjE1NSAxNi4yMzUzIDI4OS4wMzZDMTYuMjM1MyAyODUuMDI1IDE2Ljk1NjkgMjgxLjE1MiAxOC40MDAxIDI3Ny40MTdDMTkuODQzMiAyNzMuNjgyIDIxLjcxOTMgMjcwLjIyNCAyNC4wMjgzIDI2Ny4wNDJMMTE1LjkxNiA5OS4xNTc5QzEyMy41OTYgODcuNjkwMyAxMzYuMTUyIDU3LjQzNTggMTYwLjE2MSA3MC43MzIxQzE4MS42ODUgODIuNjUyNiAxNTYuNjI5IDEyMi45NzcgMTQ2Ljk4NCAxMzkuODVDMTQxLjIxMSAxNDkuODA5IDEzMy4xMyAxNjMuNTczIDEyMi43MzkgMTgxLjE0MUMxMTMuMDcgMTk3LjE4NyAxMDMuMjU3IDIxMi43NDkgOTMuMjk5MSAyMjcuODI2QzgzLjQ4NTggMjQyLjc2NiA3My45NjEgMjU2LjI1MyA2NC43MjQ5IDI2OC4yODdDODcuNTI2NiAyNjYuMDc0IDEwOS4zMTggMjU5LjAxOSAxMzAuMDk5IDI0Ny4xMjNDMTUwLjg4IDIzNS4yMjcgMTY5LjIwOCAyMjAuNzAyIDE4NS4wODMgMjAzLjU1QzIwMC44MTMgMTg2LjY3NCAyMTMuMDggMTY4LjgyOSAyMjEuODgzIDE1MC4wMTdDMjMwLjgzMSAxMzEuMDY2IDIzNS4zMDQgMTEzLjYzNyAyMzUuMzA0IDk3LjcyODlDMjM1LjMwNCA3OS4xOTI5IDIzMC40NyA2My45NzY4IDIyMC44MDEgNTIuMDgwNkMyMTEuMTMyIDQwLjE4NDQgMTk2LjE5NSAzNC4yMzYzIDE3NS45OTEgMzQuMjM2M0MxNjMuNTggMzQuMjM2MyAxNTEuMDk3IDM1LjY4ODcgMTM4LjU0MiAzOC41OTM2QzEyNi4xMzEgNDEuNDk4NSAxMTQuNjU4IDQ1LjQ0MDkgMTA0LjEyMyA1MC40MjA3QzkzLjU4NzggNTUuMjYyMiA4NC44NTY3IDYwLjcyNjEgNzcuOTI5NyA2Ni44MTI1QzcxLjI5MTIgNzMuNzI4OSA2Ni4xNjgxIDc5Ljc0NjIgNjIuNTYwMiA4NC44NjQzQzU5LjA5NjcgODkuOTgyNSA1NC44Mzk0IDk1LjUxNTYgNDkuNzg4NCAxMDEuNDY0QzQ1LjQ1OSAxMDYuMzA1IDQwLjg0MDkgMTEwLjI0OCAzNS45MzQyIDExMy4yOTFDMzEuMDI3NiAxMTYuMzM0IDI1LjI1NSAxMTcuODU2IDE4LjYxNjUgMTE3Ljg1NkM2LjIwNTUxIDExNy44NTYgMCAxMTIuNTk5IDAgMTAyLjA4NkMwIDkxLjk4ODIgNC44MzQ1MiA4MS4wNjAzIDE0LjUwMzYgNjkuMzAyNEMyNC4zMTY5IDU3LjU0NDYgMzcuNTIxNyA0Ni40MDkyIDU0LjExNzggMzUuODk2MkM3MC41Njk2IDI1LjUyMTYgODkuNjkxMyAxNi45NDUzIDExMS40ODMgMTAuMTY3MkMxMzMuMjc0IDMuMzg5MTYgMTU1Ljg1OSAwLjAwMDEyMjA3IDE3OS4yMzggMC4wMDAxMjIwN0MyMDQuMDYgMC4wMDAxMjIwNyAyMjQuNDgxIDQuNTY0OTUgMjQwLjUgMTMuNjk0NkMyNTYuNjYzIDIyLjY4NTkgMjY4LjY0MSAzNC45Mjc5IDI3Ni40MzQgNTAuNDIwN0MyODQuMzcxIDY1LjkxMzQgMjg4LjM0IDgzLjIwNDQgMjg4LjM0IDEwMi4yOTRDMjg4LjM0IDEyMS41MjEgMjgzLjc5NCAxNDEuNzg2IDI3NC43MDIgMTYzLjA4OUMyNjUuNzU1IDE4NC4yNTMgMjUyLjU1IDIwNC41MTggMjM1LjA4OCAyMjMuODg0QzIxNy43NyAyNDMuMTEyIDE5Ni42MjggMjU5LjY0MiAxNzEuNjYyIDI3My40NzVDMTUyLjkwMSAyODMuODQ5IDEzMi4wNDcgMjkyLjA4IDEwOS4xMDIgMjk4LjE2NkM4Ni4xNTU2IDMwNC4yNTMgNjEuNDA1NyAzMDcuMjk2IDM0Ljg1MTkgMzA3LjI5NloiIGZpbGw9ImJsYWNrIi8+Cjwvc3ZnPgo=") center / contain no-repeat; mask: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTE3NCIgaGVpZ2h0PSI0NTYiIHZpZXdCb3g9IjAgMCAxMTc0IDQ1NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEwMTguMTEgMzA3LjI5NUMxMDA2LjMxIDMwNy4yOTUgOTk4LjA5NiAzMDQuNTAzIDk5My40NjYgMjk4LjkyQzk4OC44MzYgMjkzLjMzNyA5ODYuNTIxIDI4Ni40NjUgOTg2LjUyMSAyNzguMzA1Qzk4Ni41MjEgMjcxLjE0NyA5ODcuNzkxIDI2My43MDIgOTkwLjMzIDI1NS45NzJDOTkyLjg2OSAyNDguMjQxIDk5NS43MDYgMjQxLjI5OCA5OTguODQzIDIzNS4xNDJMMTAyNS4wNSAxODMuNjA0Qzk5OC42ODkgMTgzLjYwNCAxMDAzLjIzIDE1My4zMjYgMTA0MS40OCAxNTMuMzI2QzEwNDYuMDYgMTQyLjEzMiAxMDc0LjMyIDc4LjIzOTcgMTA3OC4yMSA2OC45ODIyQzEwODQuMzkgNTQuMjcxNyAxMDk2LjgyIDQ3LjYzOCAxMTA4LjY5IDUyLjgyNTVDMTEyMC41NiA1OC4wMTMgMTEyMS40NSA3MS43ODk0IDExMTYuNzYgODEuNDQ2N0MxMTEyLjA3IDkxLjEwNCAxMDc5LjczIDE1My4zMjYgMTA3OS43MyAxNTMuMzI2SDExNTQuNTVDMTE4MC4yMSAxNTMuMzI2IDExNzkuMDUgMTgyLjUzIDExNTIuODQgMTgyLjUzSDEwNjYuOTVMMTA1MS4yNyAyMTIuNTk0TDEwMzcuMzggMjM5Ljg2NkMxMDM1LjU4IDI0My4zMDIgMTAzMy43OSAyNDcuMzEgMTAzMiAyNTEuODkyQzEwMzAuMzYgMjU2LjMzIDEwMjkuNTQgMjYwLjI2NyAxMDI5LjU0IDI2My43MDJDMTAyOS41NCAyNjcuOTk3IDEwMzEuNjMgMjcwLjE0NSAxMDM1LjgxIDI3MC4xNDVDMTA0MC41OSAyNzAuMTQ1IDEwNDcuMDEgMjY4LjIxMiAxMDU1LjA4IDI2NC4zNDdDMTA2My4xNCAyNjAuNDgxIDEwOTYuMDYgMjQxLjI1OSAxMTA1LjIgMjM1Ljk4QzExMjMuMDUgMjI1LjY3MyAxMTE5LjM4IDI1Ni40MjYgMTA5OC44NiAyNjguMjc1QzEwODcuNSAyNzYuMTY0IDEwNTUuNDUgMjk4LjQ5IDEwNDUuODkgMzAxLjkyNkMxMDM2LjMzIDMwNS41MDUgMTAyNy4wNyAzMDcuMjk1IDEwMTguMTEgMzA3LjI5NVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik04MDcuODE3IDMwNy4yOTVDNzk3LjcyIDMwNy4yOTUgNzg4LjYzMyAzMDQuOTg3IDc4MC41NTUgMzAwLjM3MUM3NzIuNjMzIDI5NS43NTYgNzY4LjY3MiAyODcuMDQ1IDc2OC42NzIgMjc0LjI0MUM3NjguNjcyIDI3My4xOTggNzY5LjEzOCAyNzAuMjIgNzcwLjA3IDI2NS4zMDdDNzcxLjE1NyAyNjAuMzkzIDc3My4wMjEgMjU0LjE0IDc3NS42NjIgMjQ2LjU0NkM3NzguOTI0IDIzNy4xNjYgODE1Ljk4MiAxNzkuOTIgODI0LjgyNiAxNjAuODkyQzgzMy42NzEgMTQxLjg2NCA4NjcuNTI4IDE1Mi42NTIgODYwLjU4NyAxNjcuMDI3Qzg1My42NDYgMTgxLjQwMyA4MjguMjI4IDIyNC41MSA4MjMuNTY4IDIzNC45MzJDODA5LjQyOCAyNjcuNjQ3IDgyMS4wMjMgMjc5Ljk4MyA4NTYuMDQ5IDI1OS43MjNDODY1LjIxNCAyNTQuMzYzIDg3My43NTggMjQ3LjY2MyA4ODEuNjggMjM5LjYyM0M4ODkuNjAyIDIzMS40MzMgODk2LjY3IDIyMi43OTggOTAyLjg4MyAyMTMuNzE1QzkwOS4wOTcgMjA0LjYzMiA5MTQuMzAxIDE5Ni4yOTQgOTE4LjQ5NSAxODguNzAxQzkyNi4yNSAxNzUuMzIgOTI4LjAzOCAxNzAuNTkzIDkzNy4yNTkgMTU4LjAxNUM5NDUuNjE2IDE0Ni42MTYgOTc2Ljc5NSAxNTQuMTI3IDk2OS40MTIgMTY4LjUzMkM5NjUuMDYzIDE3Ny4wMTkgOTU3LjcxOCAxOTMuMDE5IDk1Mi4yODEgMjAyLjk5NUM5NDYuNTMzIDIxMy40MTcgOTQxLjQ4NSAyMjQuMDYzIDkzNy4xMzUgMjM0LjkzMkM5MzIuOTQxIDI0NS42NTMgOTMwLjg0NCAyNTUuMTgyIDkzMC44NDQgMjYzLjUyQzkzMC44NDQgMjY4Ljg4IDkzNC4yNjIgMjcxLjU2IDk0MS4wOTYgMjcxLjU2Qzk1MS41MDQgMjcxLjU2IDk2NS4wMTggMjY2LjQyNCA5ODEuNjQgMjU2LjE1QzEwMjQuODMgMjI5LjY1NSA5OTkuMjI5IDI2MS45MDIgOTkwLjQ5NCAyODAuMjcxQzk3NS44OTIgMjg5Ljk0OSA5NjEuNjc5IDI5Ny4yNDUgOTQ3Ljg1NCAzMDIuMTU4QzkzMy41NjMgMzA3LjM2OSA5MjEuNjAyIDMwOC41NjEgOTExLjk3MSAzMDUuNzMyQzg5MS45NjMgMjk5Ljg1NSA4OTcuMDQ3IDI3MS45MzYgOTAxLjI1MiAyNTYuODJDODg4LjE0MSAyNzUuNjcxIDg2OS41NjUgMjkwLjQ1OCA4NDguNTkzIDI5OS40NzhDODM2LjYzMiAzMDQuNjg5IDgyMy4wNCAzMDcuMjk1IDgwNy44MTcgMzA3LjI5NVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik02ODcuOTIzIDE0NS44MTFDNjk0LjQyMyAxNDUuODExIDcwMC4xMSAxNDYuNTkgNzA0Ljk4NSAxNDguMTQ3QzcxNS45NDggMTUxLjY1IDcyNC4yNTkgMTU2LjY1OCA3MjcuMTg2IDE2OC4yNUM3MzIuOTQ4IDE2MC41NTIgNzQxLjI2MiAxNTMuMjQ1IDc0OC42MzYgMTUzLjI0NUM3NTguNDczIDE1My4yNDUgNzc0LjE3OCAxNTkuNzgyIDc2Ny40NyAxNzEuNzIyTDcxNy4wMzEgMjgwLjI3OEM3MTcuMTYgMjgwLjE5OCA3OTMuMjMxIDIzMy4yOTMgODA5LjAwMiAxOTcuNzY3QzgwOS4wMDIgMTk3Ljc2NyA4MDguNjQxIDI0NC42MzYgODA1LjAxMiAyNTguNTAyQzc1OC4xNzYgMjg4Ljk0OSA2OTcuODk0IDMyOC45MDYgNjk3Ljg5NCAzMjguOTA2QzY5Ny44OTQgMzI4LjkwNiA2NjcuMzA0IDM4OC4wNDMgNjQ2Ljk5NiA0MjUuMzAyQzYwNC43MDEgNTAyLjg5OCA0NzMuMzM3IDQxNC4yNDcgNTYzLjU3OSAzNDYuNzY2QzU5NC45ODggMzIzLjI3OSA2MzUuMTA0IDMxOC4wMDQgNjYyLjg3NSAyOTkuMjUyQzY3Mi45MiAyOTIuNDY4IDY3OC44NzQgMjg0Ljc2MiA2ODUuNzA4IDI3Mi42MDhDNjc0LjMzMyAyODIuNjYxIDY2My41NSAyODkuODExIDY1My4zNTcgMjk0LjA1OUM2NDMuMTY0IDI5OC4xNjUgNjM0LjY3IDMwMC4yMTggNjI3Ljg3NSAzMDAuMjE4QzYxNi4wNTcgMzAwLjIxOCA2MDYuMjMzIDI5NS4yNjMgNTk4LjQwNCAyODUuMzUxQzU5MC43MjIgMjc1LjQ0IDU4Ni44ODIgMjYyLjk3OSA1ODYuODgyIDI0Ny45N0M1ODYuODgyIDIzMi4zOTUgNTg5Ljk4NSAyMTguMzA2IDU5Ni4xODkgMjA1LjcwNUM2MDIuNTQxIDE5My4xMDMgNjEwLjY2NSAxODIuMzQyIDYyMC41NjIgMTczLjQyMkM2MzAuMzEyIDE2NC42NDMgNjQxLjA5NiAxNTcuODQ3IDY1Mi45MTQgMTUzLjAzM0M2NjQuODc5IDE0OC4yMTkgNjc2LjU0OSAxNDUuODExIDY4Ny45MjMgMTQ1LjgxMVpNNjU2Ljg4NCAzMzcuNzY0QzY1Ni44MTcgMzM3Ljc4NiA2MDEuOTI4IDM1NS43NzkgNTgxLjU5NCAzNzEuNjA3QzU0Ny43OTkgMzk3LjkxNCA1OTMuMTA4IDQ0MS4yNDQgNjE3LjYzMSA0MDkuNTI3QzYzNC4zNDEgMzg3LjkxNiA2NTYuODIzIDMzNy45IDY1Ni44ODQgMzM3Ljc2NFpNNjc5LjUwMyAxODMuMTkyQzY3MC4xOTcgMTgzLjE5MiA2NjEuNDA4IDE4Ni4wMjQgNjUzLjEzNSAxOTEuNjg3QzY0NS4wMTEgMTk3LjIwOSA2MzguMzYzIDIwNC41MDEgNjMzLjE5MyAyMTMuNTYzQzYyOC4xNyAyMjIuNDgzIDYyNS42NTkgMjMxLjk3MSA2MjUuNjU5IDI0Mi4wMjRDNjI1LjY1OSAyNDYuODM4IDYyNi42OTMgMjUxLjc5NCA2MjguNzYxIDI1Ni44OTFDNjMwLjgyOSAyNjEuOTg4IDYzNiAyNjQuNTM3IDY0NC4yNzIgMjY0LjUzN0M2NDguODUxIDI2NC41MzcgNjU0LjYxMiAyNjEuODQ3IDY2MS41NTUgMjU2LjQ2NkM2NjguNDk4IDI1MC45NDQgNjc1LjE0NiAyNDQuNTAxIDY4MS40OTggMjM3LjEzOEM2ODcuOTk3IDIyOS43NzYgNjkzLjQ2MiAyMjIuNzY3IDY5Ny44OTQgMjE2LjExMkM3MDguMzYxIDIwMC4zOTQgNzAyLjE5NyAxODMuMTkyIDY3OS41MDMgMTgzLjE5MloiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0zNzkuNjI2IDMwNy4yOTRDMzc0LjM5OSAzMDcuMjk0IDM3MC4yOTIgMzA1LjcxOSAzNjcuMzA0IDMwMi41N0MzNjQuMzE3IDI5OS40MiAzNjIuODI0IDI5NS41NTUgMzYyLjgyNCAyOTAuOTc0QzM2Mi44MjQgMjg3LjI1MiAzNjUuMDY0IDI4MC4zMDggMzY5LjU0NSAyNzAuMTQ0QzM3NC4wMjUgMjU5LjgzNiAzNzkuMjUzIDI0OC44MTMgMzg1LjIyNyAyMzcuMDc0QzM5Mi44NDQgMjIxLjc1NiAzOTkuNTY1IDIwOC41MTMgNDA1LjM5IDE5Ny4zNDdDNDExLjIxNSAxODYuMDM3IDQxNS41NDYgMTc3LjQ0OCA0MTguMzg0IDE3MS41NzhDNDIxLjM3MSAxNjUuNDIyIDQyNS4xMDUgMTYwLjg0MSA0MjkuNTg2IDE1Ny44MzVDNDM0LjA2NyAxNTQuODI4IDQzOC40NzMgMTUzLjMyNSA0NDIuODA0IDE1My4zMjVDNDQ2LjM4OCAxNTMuMzI1IDQ0OS42IDE1NC42MTMgNDUyLjQzNyAxNTcuMTlDNDU1LjI3NSAxNTkuNjI0IDQ1Ni42OTQgMTYzLjI3NSA0NTYuNjk0IDE2OC4xNDJDNDU2LjY5NCAxNzAuMDAzIDQ1Ni40NyAxNzIuMDA3IDQ1Ni4wMjIgMTc0LjE1NUM0NTUuNTc0IDE3Ni4zMDIgNDU0Ljc1MiAxNzguNTkzIDQ1My41NTggMTgxLjAyN0M0NTguMTg4IDE3NS40NDMgNDY1LjA1OCAxNzAuMDAzIDQ3NC4xNjkgMTY0LjcwNkM0OTcuMTM2IDE1MC45OTIgNTM1LjAxNCAxMjkuMzUxIDU1MC43ODUgMTUxLjkyMUM1NzQuMTkxIDE4NS40MTggNTI5LjI4MSAyMjguNDU5IDUxOC45NzUgMjU3LjA0NUM1MTMuNzE1IDI2Ny40OSA1MjAuODA0IDI2OS43NDIgNTI5LjI4MSAyNjYuNzA4QzU0MC40ODMgMjYyLjcgNTUxLjYxIDI1Ny42MTcgNTYyLjY2MiAyNTEuNDYxQzU3My44NjQgMjQ1LjMwNiA1ODQuMDk1IDIzOC45MzUgNTkzLjM1NSAyMzIuMzVDNjI0LjI4NSAyMTAuNzAyIDYxNS45MTQgMjMyLjM1IDYxMi44NDYgMjUyLjEwNkM2MDEuOTQzIDI1OS41NSA1OTEuNzEyIDI2Ni40OTMgNTgyLjE1MyAyNzIuOTM2QzU3Mi43NDQgMjc5LjIzNSA1NjIuNzM3IDI4NC45NjEgNTUyLjEzMyAyOTAuMTE1QzU0MS41MjggMjk1LjI2OSA1MjguOTA4IDI5OS44NSA1MTQuMjcxIDMwMy44NThDNTA2LjY1NCAzMDYuMTQ5IDUwMC4xNTcgMzA3LjI5NCA0OTQuNzggMzA3LjI5NEM0NzkuNTQ1IDMwNy4yOTQgNDcxLjkyOCAyOTkuMjc3IDQ3MS45MjggMjgzLjI0M0M0NzEuOTI4IDI4Mi4yNDEgNDcxLjkyOCAyODEuMzEgNDcxLjkyOCAyODAuNDUxQzQ3Mi4wNzggMjc5LjQ0OSA0NzIuMjI3IDI3OC4zNzYgNDcyLjM3NiAyNzcuMjNDNDcyLjgyNCAyNzAuNzg4IDQ3NS4yMTQgMjYzLjM0NCA0NzkuNTQ1IDI1NC44OTdDNDgzLjg3NyAyNDYuMzA4IDQ4OC41ODEgMjM3Ljg2MSA0OTMuNjYgMjI5LjU1OEM0OTguNzM4IDIyMS41NDEgNTA3LjQ5NCAyMDkuMTU0IDUxMS41MjcgMjAyLjEzOUM1MTUuNTU5IDE5NS4xMjQgNTE3LjU3NiAxODkuODk4IDUxNy41NzYgMTg2LjQ2M0M1MTcuNTc2IDE4MS4zMDkgNTE1LjAzNyAxNzguNzMyIDUwOS45NTkgMTc4LjczMkM1MDAuNTQ5IDE3OC43MzIgNDg3LjMxMiAxODYuMjUyIDQ3OC42NDkgMTkxLjU0OUM0NzAuMTM2IDE5Ni44NDYgNDYyLjA3MSAyMDMuNTc0IDQ1NC40NTQgMjExLjczNEM0NDYuOTg2IDIxOS43NTEgNDQwLjExNSAyMjguMTk4IDQzMy44NDMgMjM3LjA3NEM0MjcuNTcgMjQ1LjgwNyA0MjIuMDQzIDI1My43NTIgNDE3LjI2NCAyNjAuOTFDNDEzLjgyOSAyNjYuMzUgNDEwLjQ2OCAyNzIuNzIxIDQwNy4xODIgMjgwLjAyMkM0MDQuMDQ2IDI4Ny4zMjMgNDAwLjMxMiAyOTMuNjk0IDM5NS45ODEgMjk5LjEzNEMzOTEuNzk5IDMwNC41NzQgMzg2LjM0NyAzMDcuMjk0IDM3OS42MjYgMzA3LjI5NFoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0zNjMuNDA4IDEzMS40MjJDMzU0LjE0OCAxMzEuNDIyIDM0Ny42NTEgMTMwLjA2MiAzNDMuOTE3IDEyNy4zNDJDMzQwLjE4MyAxMjQuNDc5IDMzOC4wOTIgMTIwLjc1NiAzMzcuNjQ0IDExNi4xNzVDMzM3LjY0NCAxMDkuNDQ3IDM0MC4xODMgMTAyLjg2MSAzNDUuMjYxIDk2LjQxOTFDMzUwLjQ4OSA4OS44MzM3IDM1OC4xOCA4Ni41NDEgMzY4LjMzNyA4Ni41NDFDMzc2Ljk5OSA4Ni41NDEgMzgzLjA0OCA4OC4xODc0IDM4Ni40ODMgOTEuNDgwMUMzODkuOTE5IDk0LjYyOTYgMzkxLjYzNiA5OC42MzgxIDM5MS42MzYgMTAzLjUwNkMzOTEuNjM2IDEwOC45NDYgMzg5LjM5NiAxMTQuOTU4IDM4NC45MTUgMTIxLjU0NEMzODAuNTg0IDEyOC4xMjkgMzczLjQxNSAxMzEuNDIyIDM2My40MDggMTMxLjQyMlpNMzA4LjUyIDMwNy4yOTVDMjk2LjQyMiAzMDcuMjk1IDI4Ni44NjMgMzA0LjM2IDI3OS44NDMgMjk4LjQ5QzI3Mi45NzMgMjkyLjQ3OCAyNjkuNTM4IDI4My4xNzIgMjY5LjUzOCAyNzAuNTc0QzI2OS41MzggMjYxLjg0MSAyNzEuMTgxIDI1My4xOCAyNzQuNDY2IDI0NC41OUMyNzcuOTAyIDIzNS44NTggMjgxLjYzNSAyMjcuNjk3IDI4NS42NjggMjIwLjExQzI4OS44NSAyMTIuMzc5IDI5My4xMzYgMjA1LjY1MSAyOTUuNTI2IDE5OS45MjRDMjk2LjI3MiAxOTguMDYzIDI5Ny41NDIgMTk1LjIgMjk5LjMzNCAxOTEuMzM1QzMwMS4yNzYgMTg3LjQ2OSAzMDMuMjkyIDE4My41MzIgMzA1LjM4MyAxNzkuNTI0TDMxMyAxNjQuNDkyQzMxNS41MzkgMTYwLjQ4MyAzMTguNDUyIDE1Ny42MiAzMjEuNzM4IDE1NS45MDJDMzI1LjAyMyAxNTQuMTg0IDMyOC4zODQgMTUzLjMyNSAzMzEuODE5IDE1My4zMjVDMzM3LjQ5NSAxNTMuMzI1IDM0Mi4zNDkgMTU1LjExNSAzNDYuMzgxIDE1OC42OTRDMzUwLjU2MyAxNjIuMTMgMzUyLjY1NCAxNjYuNTY4IDM1Mi42NTQgMTcyLjAwOEMzNTIuNTA1IDE3My4yOTYgMzUyLjI4MSAxNzQuNTg1IDM1MS45ODIgMTc1Ljg3M0MzNTEuODMzIDE3Ny4xNjIgMzUxLjM4NSAxNzguNDUgMzUwLjYzOCAxNzkuNzM5QzM0Ny4zNTIgMTg1LjQ2NSAzNDQuNTE0IDE5MC44MzQgMzQyLjEyNSAxOTUuODQ0QzMzOS43MzUgMjAwLjcxMiAzMzcuMjcxIDIwNS42NTEgMzM0LjczMSAyMTAuNjYxQzMzMi42NCAyMTQuODEzIDMzMC4wMjcgMjE5Ljg5NSAzMjYuODkgMjI1LjkwOEMzMjMuNzU0IDIzMS45MjEgMzIwLjk5MSAyMzguMDA1IDMxOC42MDEgMjQ0LjE2MUMzMTYuMjExIDI1MC4xNzQgMzE1LjAxNyAyNTUuNTQyIDMxNS4wMTcgMjYwLjI2NkMzMTUuMDE3IDI2NC4xMzIgMzE1Ljk4NyAyNjYuNzA5IDMxNy45MjkgMjY3Ljk5N0MzMjAuMDIgMjY5LjE0MiAzMjIuOTMyIDI2OS43MTUgMzI2LjY2NiAyNjkuNzE1QzMzMi42NCAyNjkuNzE1IDMzOS4yMTIgMjY3LjkyNSAzNDYuMzgxIDI2NC4zNDZDMzUzLjcgMjYwLjc2NyAzNjAuNjQ1IDI1Ni4zMyAzNjcuMjE2IDI1MS4wMzNDMzc0LjA4NyAyNDUuNzM2IDM4MC40MzQgMjQwLjM2NyAzODYuMjU5IDIzNC45MjdDMzkyLjA4NCAyMjkuMzQ0IDM5Ni40MTYgMjI0LjgzNCAzOTkuMjUzIDIyMS4zOThDNDAyLjA5MSAyMTguNjc4IDQwNS4wNzggMjE3LjMxOCA0MDguMjE1IDIxNy4zMThDNDEwLjkwMyAyMTcuMzE4IDQxMy4wNjkgMjE4LjQ2NCA0MTQuNzEyIDIyMC43NTRDNDE2LjUwNCAyMjMuMDQ1IDQxNy40IDIyNS45NzkgNDE3LjQgMjI5LjU1OEM0MTcuNCAyMzIuODUxIDQxNi41MDQgMjM2LjM1OSA0MTQuNzEyIDI0MC4wODFDNDEzLjA2OSAyNDMuODAzIDQxMC4zMDYgMjQ3LjMxIDQwNi40MjIgMjUwLjYwM0MzOTYuNTY1IDI2MC4xOTUgMzg2LjI1OSAyNjkuMzU3IDM3NS41MDYgMjc4LjA5QzM2NC43NTIgMjg2LjY4IDM1My43IDI5My42OTQgMzQyLjM0OSAyOTkuMTM1QzMzMS4xNDcgMzA0LjU3NSAzMTkuODcxIDMwNy4yOTUgMzA4LjUyIDMwNy4yOTVaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMzQuODUxOSAzMDcuMjk2QzI5LjA3OTMgMzA3LjI5NiAyNC41MzM0IDMwNS40OTcgMjEuMjE0MiAzMDEuOTAxQzE3Ljg5NSAyOTguNDQzIDE2LjIzNTMgMjk0LjE1NSAxNi4yMzUzIDI4OS4wMzZDMTYuMjM1MyAyODUuMDI1IDE2Ljk1NjkgMjgxLjE1MiAxOC40MDAxIDI3Ny40MTdDMTkuODQzMiAyNzMuNjgyIDIxLjcxOTMgMjcwLjIyNCAyNC4wMjgzIDI2Ny4wNDJMMTE1LjkxNiA5OS4xNTc5QzEyMy41OTYgODcuNjkwMyAxMzYuMTUyIDU3LjQzNTggMTYwLjE2MSA3MC43MzIxQzE4MS42ODUgODIuNjUyNiAxNTYuNjI5IDEyMi45NzcgMTQ2Ljk4NCAxMzkuODVDMTQxLjIxMSAxNDkuODA5IDEzMy4xMyAxNjMuNTczIDEyMi43MzkgMTgxLjE0MUMxMTMuMDcgMTk3LjE4NyAxMDMuMjU3IDIxMi43NDkgOTMuMjk5MSAyMjcuODI2QzgzLjQ4NTggMjQyLjc2NiA3My45NjEgMjU2LjI1MyA2NC43MjQ5IDI2OC4yODdDODcuNTI2NiAyNjYuMDc0IDEwOS4zMTggMjU5LjAxOSAxMzAuMDk5IDI0Ny4xMjNDMTUwLjg4IDIzNS4yMjcgMTY5LjIwOCAyMjAuNzAyIDE4NS4wODMgMjAzLjU1QzIwMC44MTMgMTg2LjY3NCAyMTMuMDggMTY4LjgyOSAyMjEuODgzIDE1MC4wMTdDMjMwLjgzMSAxMzEuMDY2IDIzNS4zMDQgMTEzLjYzNyAyMzUuMzA0IDk3LjcyODlDMjM1LjMwNCA3OS4xOTI5IDIzMC40NyA2My45NzY4IDIyMC44MDEgNTIuMDgwNkMyMTEuMTMyIDQwLjE4NDQgMTk2LjE5NSAzNC4yMzYzIDE3NS45OTEgMzQuMjM2M0MxNjMuNTggMzQuMjM2MyAxNTEuMDk3IDM1LjY4ODcgMTM4LjU0MiAzOC41OTM2QzEyNi4xMzEgNDEuNDk4NSAxMTQuNjU4IDQ1LjQ0MDkgMTA0LjEyMyA1MC40MjA3QzkzLjU4NzggNTUuMjYyMiA4NC44NTY3IDYwLjcyNjEgNzcuOTI5NyA2Ni44MTI1QzcxLjI5MTIgNzMuNzI4OSA2Ni4xNjgxIDc5Ljc0NjIgNjIuNTYwMiA4NC44NjQzQzU5LjA5NjcgODkuOTgyNSA1NC44Mzk0IDk1LjUxNTYgNDkuNzg4NCAxMDEuNDY0QzQ1LjQ1OSAxMDYuMzA1IDQwLjg0MDkgMTEwLjI0OCAzNS45MzQyIDExMy4yOTFDMzEuMDI3NiAxMTYuMzM0IDI1LjI1NSAxMTcuODU2IDE4LjYxNjUgMTE3Ljg1NkM2LjIwNTUxIDExNy44NTYgMCAxMTIuNTk5IDAgMTAyLjA4NkMwIDkxLjk4ODIgNC44MzQ1MiA4MS4wNjAzIDE0LjUwMzYgNjkuMzAyNEMyNC4zMTY5IDU3LjU0NDYgMzcuNTIxNyA0Ni40MDkyIDU0LjExNzggMzUuODk2MkM3MC41Njk2IDI1LjUyMTYgODkuNjkxMyAxNi45NDUzIDExMS40ODMgMTAuMTY3MkMxMzMuMjc0IDMuMzg5MTYgMTU1Ljg1OSAwLjAwMDEyMjA3IDE3OS4yMzggMC4wMDAxMjIwN0MyMDQuMDYgMC4wMDAxMjIwNyAyMjQuNDgxIDQuNTY0OTUgMjQwLjUgMTMuNjk0NkMyNTYuNjYzIDIyLjY4NTkgMjY4LjY0MSAzNC45Mjc5IDI3Ni40MzQgNTAuNDIwN0MyODQuMzcxIDY1LjkxMzQgMjg4LjM0IDgzLjIwNDQgMjg4LjM0IDEwMi4yOTRDMjg4LjM0IDEyMS41MjEgMjgzLjc5NCAxNDEuNzg2IDI3NC43MDIgMTYzLjA4OUMyNjUuNzU1IDE4NC4yNTMgMjUyLjU1IDIwNC41MTggMjM1LjA4OCAyMjMuODg0QzIxNy43NyAyNDMuMTEyIDE5Ni42MjggMjU5LjY0MiAxNzEuNjYyIDI3My40NzVDMTUyLjkwMSAyODMuODQ5IDEzMi4wNDcgMjkyLjA4IDEwOS4xMDIgMjk4LjE2NkM4Ni4xNTU2IDMwNC4yNTMgNjEuNDA1NyAzMDcuMjk2IDM0Ljg1MTkgMzA3LjI5NloiIGZpbGw9ImJsYWNrIi8+Cjwvc3ZnPgo=") center / contain no-repeat; animation: corre 18s linear infinite; }
+@keyframes corre { to { background-position: 150% 0; } }
+.rodape__pe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: clamp(20px, 3vw, 36px); padding: 20px 0 calc(22px + env(safe-area-inset-bottom, 0px)); font-size: 13px; color: rgba(255, 255, 255, .5); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* o logo sobe e acende de baixo para cima quando o rodapé chega */
+    .rodape { view-timeline: --rodape block; }
+    .rodape__marca { animation: corre 18s linear infinite, acende-logo linear both; animation-timeline: auto, --rodape; animation-range: normal, entry 30% exit 0%; }
+  }
+}
+@keyframes acende-logo { from { clip-path: inset(100% 0 0 0); opacity: .2; transform: translateY(8%); } to { clip-path: inset(0 0 0 0); opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rodape__marca { animation: none; } }
+
+
+
+[hidden] { display: none !important; }   /* hidden sempre esconde, mesmo com display definido */
+/* ---------- Sacola ---------- */
+.topo__sacola { position: relative; }
+.topo__conta { position: absolute; top: 6px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--degrade); color: #fff; font: 500 10px/16px var(--corpo); text-align: center; }
+.topo__conta:empty { display: none; }
+/* abre como o menu: um círculo de luz nascendo da sacola; no PC uma coluna à direita, no celular a tela toda */
+.sacola { position: fixed; top: 0; right: 0; bottom: 0; z-index: 45; display: flex; flex-direction: column; width: min(460px, 100vw); background: var(--noite); color: #fff;
+  padding-top: env(safe-area-inset-top, 0px); clip-path: circle(0 at var(--sx, 90%) var(--sy, 40px)); transition: clip-path .8s cubic-bezier(.6, 0, .2, 1); }
+.sacola.aberta { clip-path: circle(150vmax at var(--sx, 90%) var(--sy, 40px)); }
+.sacola-aberta .veu { opacity: 1; pointer-events: auto; z-index: 44; }
+.sacola__topo { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 14px; }
+.sacola__titulo { font-family: var(--titulo); font-weight: 500; font-size: 18px; letter-spacing: var(--titulo-espaco); text-transform: uppercase; }
+.sacola__qtd { margin-left: 6px; font: 300 14px var(--corpo); letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, .5); }
+.sacola__fechar { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: #fff; cursor: pointer; }
+.sacola__rola { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 24px 24px; }
+/* régua do Leve 2: o fio enche no degradê da marca até 2 luminárias */
+.regua { padding: 4px 0 6px; }   /* sem fundo (o cinza não ficava bem no preto) */
+.regua__frase { font-size: 14px; }
+.regua__frase b { font-weight: 400; color: #fff; }
+.regua__fio { position: relative; height: 3px; margin-top: 12px; border-radius: 3px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.regua__fio b { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--cheio, 0)); background: var(--degrade); transition: transform .8s cubic-bezier(.2, .7, .1, 1); }
+.regua--cheia .regua__fio { box-shadow: 0 0 14px rgba(212, 42, 74, .55); }
+.regua__pontas { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: rgba(255, 255, 255, .45); }
+/* itens */
+.sacola__itens { list-style: none; margin-top: 18px; }
+.item { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.item__foto { width: 84px; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #1a1410; }
+.item__foto img { width: 100%; height: 100%; object-fit: cover; }
+.item__nome { display: block; font-size: 26px; line-height: 1.05; color: #fff; }
+.item__nome.nome--nuvem { font-size: 20px; } .item__nome.nome--polis { font-size: 22px; }
+.item__cor { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: rgba(255, 255, 255, .62); }
+.item__cor i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.item__prazo { margin-top: 2px; font-size: 12px; color: rgba(255, 255, 255, .45); }
+.qtd { display: inline-flex; align-items: center; margin-top: 10px; border-radius: 999px; background: rgba(255, 255, 255, .08); }
+.qtd button { width: 32px; height: 32px; border: 0; background: none; color: #fff; font-size: 16px; cursor: pointer; }
+.qtd span { min-width: 18px; text-align: center; font-size: 14px; }
+.item__direita { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; }
+.item__preco { font-size: 15px; white-space: nowrap; }
+.item__pix { font-size: 12px; color: rgba(255, 255, 255, .5); white-space: nowrap; }
+.item__tirar { padding: 6px 0; border: 0; background: none; color: rgba(255, 255, 255, .5); font: 300 12px var(--corpo); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.item { animation: entra-item .6s cubic-bezier(.2, .7, .1, 1) both; }
+@keyframes entra-item { from { opacity: 0; transform: translateY(8px); } }
+/* vazia */
+.sacola__vazia { padding: 36px 0 12px; text-align: center; }
+.sacola__vazia-frase { font-family: var(--titulo); font-weight: 500; font-size: 20px; text-transform: uppercase; letter-spacing: var(--titulo-espaco); }
+.sacola__vazia-apoio { margin-top: 8px; font-size: 14px; color: rgba(255, 255, 255, .6); }
+/* sugestões: as outras peças, com o nome na letra de cada uma */
+.sugere { margin-top: 24px; }
+.sugere__titulo { font-size: 13px; color: rgba(255, 255, 255, .55); }
+.sugere__lista { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 112px; gap: 10px; margin: 10px -24px 0; padding: 0 24px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; }
+.sugere__lista::-webkit-scrollbar { display: none; }
+.sugere__lista li { scroll-snap-align: start; }
+.sugere__foto { display: block; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #1a1410; }
+.sugere__foto img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.85); transition: filter .5s; }
+.sugere li:hover .sugere__foto img { filter: brightness(1.05); }
+.sugere .nome { display: block; margin-top: 6px; font-size: 19px; line-height: 1.1; }
+.sugere .nome--nuvem { font-size: 15px; } .sugere .nome--polis { font-size: 16px; }
+.sugere__mais { margin-top: 4px; padding: 6px 0; border: 0; background: none; color: rgba(255, 255, 255, .7); font: 300 12px var(--corpo); cursor: pointer; }
+.sugere__mais:hover { color: #fff; }
+/* frete e cupom em abas que abrem */
+.aba { margin-top: 14px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.aba summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; list-style: none; cursor: pointer; font-size: 15px; }
+.aba summary::-webkit-details-marker { display: none; }
+.aba__sinal { position: relative; width: 14px; height: 14px; }
+.aba__sinal::before, .aba__sinal::after { content: ""; position: absolute; left: 0; top: 6.5px; width: 14px; height: 1.2px; background: currentColor; transition: transform .35s; }
+.aba__sinal::after { transform: rotate(90deg); }
+.aba[open] .aba__sinal::after { transform: rotate(0); }
+.aba__corpo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; padding-bottom: 14px; }
+.campo { flex: 1 1 160px; display: grid; gap: 6px; }
+.campo__rotulo { font-size: 12px; color: rgba(255, 255, 255, .5); }
+.campo input { height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .08); color: #fff; font: 300 16px var(--corpo); outline: none; }
+.campo input:focus { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5); }
+.aba__botao { height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8); color: #fff; font: 400 13px var(--corpo); cursor: pointer; transition: background .3s, color .3s; }
+.aba__botao:hover { background: #fff; color: var(--preto); }
+.aba__ajuda { width: 100%; font-size: 12px; color: rgba(255, 255, 255, .55); text-decoration: underline; text-underline-offset: 3px; }
+.aba__erro { width: 100%; font-size: 13px; color: #ff8a7a; }
+.frete__opcoes { list-style: none; width: 100%; display: grid; gap: 8px; }
+.frete__opcoes label { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .05); cursor: pointer; font-size: 14px; }
+.frete__opcoes small { display: block; font-size: 12px; color: rgba(255, 255, 255, .5); }
+.frete__opcoes input { accent-color: #d42a4a; }
+.frete__opcoes label:has(input:checked) { background: rgba(255, 255, 255, .1); }
+.cupom__ok { width: 100%; font-size: 14px; }
+.cupom__ok span { color: #fff; }
+.cupom__tirar { margin-left: 8px; border: 0; background: none; color: rgba(255, 255, 255, .55); font: 300 13px var(--corpo); text-decoration: underline; cursor: pointer; }
+/* pé fixo: contas, total no pix e finalizar */
+.sacola__pe { padding: 16px 24px calc(18px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(255, 255, 255, .08); background: rgba(0, 0, 0, .25); }
+.contas { display: grid; gap: 4px; font-size: 13px; }
+.contas div { display: flex; justify-content: space-between; color: rgba(255, 255, 255, .62); }
+.contas dd { color: #fff; }
+.contas .desconto { color: #ffb38a; }
+.contas div[hidden] { display: none; }
+.total { margin-top: 12px; }
+.total__rotulo { font-size: 12px; color: rgba(255, 255, 255, .55); }
+.total__valor { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.total__valor strong { font-family: var(--titulo); font-weight: 500; font-size: 30px; letter-spacing: .01em; }
+.total__selo { padding: 4px 10px; border-radius: 999px; background: var(--degrade); font-size: 11px; }
+.total__parcelas { margin-top: 2px; font-size: 13px; color: rgba(255, 255, 255, .62); }
+.total__parcelas b { font-weight: 400; color: #fff; }
+.sacola__finalizar { display: block; margin-top: 14px; padding: 15px 0; border-radius: 999px; background: var(--degrade); color: #fff; text-align: center; font: 500 14px/1 var(--corpo); letter-spacing: .03em; transition: filter .3s, box-shadow .3s; }
+.sacola__finalizar:hover { filter: brightness(1.1); box-shadow: 0 0 30px rgba(212, 42, 74, .45); }
+.sacola__continuar { display: block; width: 100%; margin-top: 6px; padding: 10px 0; border: 0; background: none; color: rgba(255, 255, 255, .6); font: 300 13px var(--corpo); cursor: pointer; }
+.resumo__abre { display: none; }
+.sacola--vazia .sacola__rola { display: flex; flex-direction: column; justify-content: center; padding-bottom: 12vh; }   /* a sacola vazia fica no meio da tela */
+.sacola--vazia .sacola__pe, .sacola--vazia .regua, .sacola--vazia .aba { display: none; }
+@media (prefers-reduced-motion: reduce) { .sacola, .regua__fio b, .item { transition: none !important; animation: none !important; } }
+@media (max-width: 820px) {
+  /* no celular o resumo dos descontos abre e fecha, para sobrar tela para as peças */
+  .resumo__abre { display: flex; align-items: center; justify-content: space-between; min-height: 32px; list-style: none; cursor: pointer; font-size: 13px; color: rgba(255, 255, 255, .62); }
+  .resumo__abre::-webkit-details-marker { display: none; }
+  .resumo[open] .resumo__abre { margin-bottom: 4px; }
+  .sacola__continuar { display: none; }
+  .sacola { width: 100vw; } .sacola__topo { padding: 14px 20px 10px; } .sacola__rola { padding: 0 20px 20px; } .sacola__pe { padding-left: 20px; padding-right: 20px; } .sugere__lista { margin: 10px -20px 0; padding: 0 20px 4px; } }
+
+
+/* ---------- Busca ---------- */
+.busca { position: fixed; left: 0; right: 0; top: var(--bt, 104px); z-index: 25; max-height: calc(100svh - var(--bt, 104px)); overflow-y: auto; overscroll-behavior: contain; background: var(--noite); color: #fff;
+  clip-path: circle(0 at var(--bx, 90%) var(--by, 0)); transition: clip-path .8s cubic-bezier(.6, 0, .2, 1); }
+.busca.aberta { clip-path: circle(150vmax at var(--bx, 90%) var(--by, 0)); }
+.busca-aberta .veu { opacity: 1; pointer-events: auto; }
+.busca__forma { position: relative; display: flex; align-items: center; gap: 12px; padding: 18px var(--margem) 14px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.busca__lupa { flex: none; width: 18px; height: 18px; color: rgba(255, 255, 255, .6); }
+/* o campo: discreto, na letra do texto, sem caixa (só o fio de baixo da forma) */
+.busca__campo { flex: 1; min-width: 0; height: 52px; border: 0; background: none; color: #fff; outline: none; -webkit-appearance: none; appearance: none;
+  font: 300 18px var(--corpo); letter-spacing: .01em; }
+.busca__campo::placeholder { color: rgba(255, 255, 255, .3); }
+.busca__campo::-webkit-search-cancel-button { display: none; }
+.busca__limpar { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; cursor: pointer; }
+.busca__fechar { height: 40px; padding: 0 4px; border: 0; background: none; color: rgba(255, 255, 255, .7); font: 400 14px var(--corpo); cursor: pointer; }
+.busca__fechar:hover { color: #fff; }
+/* o fio de luz embaixo do campo acende no degradê enquanto se digita */
+.busca__forma::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--degrade); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2, .7, .1, 1); }
+.busca--digitando .busca__forma::after { transform: scaleX(1); }
+.busca__corpo { padding: 22px var(--margem) 34px; }
+.busca__rotulo { font-size: 13px; color: rgba(255, 255, 255, .5); }
+/* só os nomes, cada um na sua letra, com o preço embaixo (sem fotos, pedido do Gabriel em 01/12) */
+.busca__pecas { list-style: none; display: grid; grid-template-columns: repeat(6, max-content); gap: 14px clamp(28px, 3.4vw, 56px); margin-top: 12px; }
+.busca__peca { display: block; padding: 4px 0; color: rgba(255, 255, 255, .82); transition: color .3s; }
+.busca__peca:hover, .busca__peca:focus-visible { color: #fff; }
+.busca__peca .nome { display: flex; align-items: center; height: 42px; font-size: 30px; line-height: 1; }   /* mesma altura em todos: os preços alinham */
+.busca__peca .nome--nuvem { font-size: 23px; } .busca__peca .nome--polis { font-size: 25px; }
+.busca__peca-info { display: block; margin-top: 2px; font-size: 12px; color: rgba(255, 255, 255, .55); }
+.busca__pecas li { animation: entra-item .5s cubic-bezier(.2, .7, .1, 1) both; animation-delay: calc(var(--i, 0) * 40ms); }
+.busca__paginas { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.busca__paginas a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 14px; transition: background .3s; }
+.busca__paginas a:hover { background: rgba(255, 255, 255, .2); }
+.busca__rotulo--paginas { margin-top: 26px; }
+.busca__nada { padding: 10px 0 4px; }
+.busca__nada-frase { font-family: var(--titulo); font-weight: 500; font-size: 20px; text-transform: uppercase; letter-spacing: .04em; }
+.busca__nada-apoio { margin-top: 6px; font-size: 14px; color: rgba(255, 255, 255, .6); }
+.busca__tudo { display: inline-block; margin-top: 24px; font-size: 14px; color: rgba(255, 255, 255, .75); text-decoration: underline; text-underline-offset: 4px; }
+.busca mark { background: none; color: #fff; text-decoration: underline; text-decoration-color: #d42a4a; text-underline-offset: 3px; }
+@media (max-width: 820px) {
+  .busca { bottom: 0; max-height: none; }
+  .busca__forma { padding: 16px 20px 14px; gap: 10px; }
+  .busca__campo { height: 44px; font-size: 16px; }   /* 16 px: o iPhone não dá zoom no campo */
+  .busca__corpo { padding: 18px 20px 28px; }
+  .busca__pecas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .busca, .busca__pecas li { transition: none !important; animation: none !important; } }
+
+/* ---------- Ao rolar: o texto sobe de leve ao entrar e a foto assenta (zoom de 1,06 para 1) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* a linha do tempo é a faixa inteira: o texto termina de subir quando a faixa ainda está entrando, e nunca fica apagado com ela na tela */
+    .banner:not(.banner--abre) { view-timeline: --faixa block; }
+    .banner:not(.banner--abre) .banner__texto > * { animation: sobe linear both; animation-timeline: --faixa; animation-range: entry 15% entry 70%; }
+    .banner:not(.banner--abre) .banner__texto > :nth-child(2) { animation-range: entry 22% entry 76%; }
+    .banner:not(.banner--abre) .banner__texto > :nth-child(n+3) { animation-range: entry 30% entry 84%; }
+    .banner:not(.banner--abre) > picture img { animation: assenta linear both; animation-timeline: --faixa; animation-range: entry 0% cover 50%; }
+  }
+}
+@keyframes sobe { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes assenta { from { transform: scale(1.06); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .giro span { transition: none; } }
+
+/* ---------- A luz acende uma vez, ao abrir ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .banner--abre picture img { animation: acende 2.6s cubic-bezier(.3, 0, .2, 1) .15s both; }
+  .banner--abre .banner__texto { animation: surge 1.4s ease 1.2s both; }
+}
+@keyframes acende { from { filter: brightness(.12); } 50% { filter: brightness(.55); } to { filter: none; } }
+@keyframes surge { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Celular ---------- */
+@media (max-width: 820px) {
+  .topo__linha { height: 60px; }
+  .topo__logo img { height: 28px; }
+  .topo__menu { display: none; }
+
+  .topo__abrir-texto { display: none; }
+  .painel { display: none; }
+  .faixa-a { font-size: 10px; letter-spacing: .12em; }
+
+  .banner { min-height: 156vw; }
+  /* Nuvem no celular: a mesma foto horizontal do computador, menor e encostada embaixo, para caberem a luminária e o gato; em cima ela some no preto, onde fica o texto */
+  #nuvem { background: #000; }
+  #nuvem > picture img { inset: auto 0 0 0; height: 90%; object-position: 96% 50%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%); mask-image: linear-gradient(to bottom, transparent, #000 16%); }   /* como na La Chambre: a altura acompanha a largura do celular */
+  .banner--abre { min-height: calc(100svh - 89px); }   /* a abertura divide a primeira tela com a faixa e o cabeçalho */   /* a abertura divide a primeira tela com o aviso e o cabeçalho */
+  .banner::after { background: linear-gradient(to top, rgba(0, 0, 0, .72), rgba(0, 0, 0, .25) 34%, transparent 52%); }
+  .banner--dir { justify-content: flex-start; text-align: left; }
+  .banner--dir .apoio { margin-left: 0; }
+  .banner__texto { padding: 0 20px 40px; }
+  /* texto em cima: o escuro vem de cima */
+  .m-topo { align-items: flex-start; }
+  .m-topo::after { background: linear-gradient(to bottom, rgba(0, 0, 0, .7), rgba(0, 0, 0, .25) 34%, transparent 52%); }
+  .m-topo .banner__texto { padding: 36px 20px 0; }
+  /* texto à direita */
+  .banner.m-dir { justify-content: flex-end; text-align: right; }
+  .banner.m-dir .apoio { margin-left: auto; }
+  /* texto no meio */
+  .banner.m-centro { justify-content: center; text-align: center; }
+  .banner.m-centro .apoio { margin-left: auto; margin-right: auto; }
+  .banner.m-centro .banner__texto, .banner.m-dir .banner__texto { width: 100%; }
+  /* texto dividido: o nome em cima e o preço com o botão embaixo, para a luminária ficar livre no meio */
+  .banner.m-dividido { text-align: center; }
+  .banner.m-dividido::after { background: linear-gradient(rgba(0, 0, 0, .6), transparent 26%, transparent 72%, rgba(0, 0, 0, .7)); }
+  .banner.m-dividido .banner__texto { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; max-width: none; padding: 26px 20px 30px; }
+  .banner.m-dividido .preco { margin-top: auto; }
+  .banner.m-dividido .botao { margin-top: 10px; }
+  .apoio { font-size: .95em; }
+  #polis picture img { object-position: 32% center; }
+
+  .rodape__topo { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
+  .rodape__frase { grid-column: 1 / -1; }
+  .rodape__pe { flex-direction: column; }
+  .fim__nomes { gap: 2px 22px; }
+  .fim__nomes a { font-size: 44px; }
+  .fim__nomes .nome--nuvem { font-size: 34px; }
+  .fim__nomes .nome--polis { font-size: 38px; }
+
+}
+
+/* ---------- Posição do texto em cada faixa (computador): varia como na La Chambre e fica sempre longe da luminária ---------- */
+@media (min-width: 821px) {
+  .banner[class*="p-"] .banner__texto { --dentro: calc(var(--sobra) + clamp(var(--margem), 11vw, 230px)); max-width: none; }
+  .p-topo-esq, .p-topo-dir { align-items: flex-start; }
+  .p-topo-esq .banner__texto, .p-topo-dir .banner__texto { padding-top: clamp(56px, 8vw, 140px); padding-bottom: 0; }
+  .p-topo-esq .banner__texto, .p-meio-esq .banner__texto { padding-left: var(--dentro); }
+  .banner.p-topo-dir, .banner.p-meio-dir { justify-content: flex-end; text-align: right; }
+  .p-topo-dir .banner__texto, .p-meio-dir .banner__texto { padding-right: var(--dentro); }
+  .p-topo-dir .apoio, .p-meio-dir .apoio { margin-left: auto; }
+  .p-meio-esq, .p-meio-dir { align-items: center; }
+  .p-meio-esq .banner__texto, .p-meio-dir .banner__texto { padding-bottom: 0; }
+  .banner.p-centro-baixo { justify-content: center; text-align: center; }
+  .p-centro-baixo .apoio { margin-inline: auto; }
+  /* o escuro da foto acompanha o lugar do texto */
+  .p-topo-esq::after { background: radial-gradient(ellipse 75% 85% at 0% 0%, rgba(0, 0, 0, .62), rgba(0, 0, 0, .2) 55%, transparent 75%); }
+  .p-topo-dir::after { background: radial-gradient(ellipse 75% 85% at 100% 0%, rgba(0, 0, 0, .62), rgba(0, 0, 0, .2) 55%, transparent 75%); }
+  .p-meio-esq::after { background: linear-gradient(to right, rgba(0, 0, 0, .6), rgba(0, 0, 0, .18) 42%, transparent 60%); }
+  .p-meio-dir::after { background: linear-gradient(to left, rgba(0, 0, 0, .6), rgba(0, 0, 0, .18) 42%, transparent 60%); }
+}
+/* ---------- Página não encontrada ---------- */
+.nf { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 96px); align-items: center; min-height: calc(100svh - 112px); padding: clamp(28px, 3vw, 48px) var(--lado) clamp(48px, 5vw, 80px); background: var(--preto); color: #fff; }
+.nf-titulo { font-family: var(--titulo); font-weight: 500; font-size: calc(clamp(48px, 6vw, 104px) * var(--titulo-escala)); line-height: var(--titulo-linha); letter-spacing: var(--titulo-espaco); text-transform: uppercase; }
+.nf-frase { max-width: 30em; margin-top: 18px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; color: rgba(255, 255, 255, .66); }
+.nf-busca { display: flex; align-items: center; gap: 10px; max-width: 460px; margin-top: clamp(24px, 2.6vw, 36px); padding: 0 8px 0 18px; border-radius: 999px; background: rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: box-shadow .3s; }
+.nf-busca:focus-within { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5); }
+.nf-busca svg { flex: none; color: rgba(255, 255, 255, .5); }
+.nf-busca input { flex: 1; min-width: 0; height: 52px; border: 0; background: none; color: #fff; font: 300 16px var(--corpo); outline: none; }
+.nf-busca input::placeholder { color: rgba(255, 255, 255, .4); }
+.nf-busca button { flex: none; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #fff; font: 400 14px var(--corpo); cursor: pointer; transition: background .3s; }
+.nf-busca button:hover { background: rgba(255, 255, 255, .22); }
+.nf-botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
+.nf-botoes .fim__botao, .nf-botoes .botao { margin-top: 0; }
+.nf-botoes .fim__botao { padding: 14px 24px; font-size: 14px; }
+.nf-botoes .botao { padding: 12px 22px; font-size: 14px; }
+
+/* a luminária sorteada: começa apagada e acende */
+.nf-luz { justify-self: end; width: min(100%, 520px); }
+.nf-luz__foto { display: block; aspect-ratio: 4 / 5; max-height: calc(100svh - 112px - 160px); margin-left: auto; border-radius: 16px; overflow: hidden; background: #0d0805; }
+.nf-luz__foto img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.1) saturate(.2); transition: filter 2.6s cubic-bezier(.3, .1, .2, 1) .5s; }
+.nf--acesa .nf-luz__foto img { filter: brightness(.95) saturate(1); }
+.nf-luz__nome { display: inline-block; margin-top: 10px; font-size: 30px; line-height: 1.1; opacity: 0; transition: opacity 1.2s 2.2s; }
+.nf--acesa .nf-luz__nome { opacity: 1; }
+.nf-luz__nome.nome--nuvem { font-size: 23px; } .nf-luz__nome.nome--polis { font-size: 25px; }
+
+@media (max-width: 900px) {
+  .nf { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 22px; min-height: 0; padding-top: 20px; }
+  .nf-luz { order: -1; justify-self: stretch; width: auto; display: flex; align-items: flex-end; gap: 14px; }
+  .nf-luz__foto { width: 38%; flex: none; margin: 0; border-radius: 12px; }
+  .nf-luz__nome { margin: 0 0 4px; }
+  .nf-titulo { font-size: calc(40px * var(--titulo-escala)); }
+  .nf-frase { margin-top: 12px; }
+  .nf-busca { margin-top: 20px; }
+  .nf-botoes { margin-top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .nf-luz__foto img, .nf-luz__nome { transition: none; } }
+</style>
+</head>
+<body>
+
+<!-- Faixa de promoções (opção A, escolha do Gabriel): fina, preta, em cima do cabeçalho, as frases trocam uma por vez -->
+<div class="faixa-a" role="note"><div class="giro" data-giro><span class="ativa">Leve 2 luminárias: 5% de desconto e frete grátis</span><span>10% de desconto no pix</span><span>Retirada grátis em Presidente Prudente</span></div></div>
+<header class="topo" id="topo">
+  <div class="topo__linha">
+    <button class="topo__abrir" aria-label="Abrir menu" aria-expanded="false"><span class="topo__abrir-icone" aria-hidden="true"><span></span><span></span></span><span class="topo__abrir-texto">Menu</span></button>
+    <a class="topo__logo" href="index.html" aria-label="Dingut, início"><img src="logo.svg" alt="Dingut" width="1174" height="456"></a>
+    <div class="topo__icones">
+      <button class="topo__busca" aria-label="Buscar" aria-expanded="false" aria-controls="busca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      <button class="topo__sacola" aria-label="Abrir a sacola" aria-expanded="false" aria-controls="sacola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="topo__conta" aria-hidden="true">1</span></button>
+    </div>
+  </div>
+  <span class="topo__fio" aria-hidden="true"></span>
+
+  <!-- Menu do computador: no jeito do menu do celular (luz baixa, os nomes acendem um por um, a foto da acesa aparece por trás) -->
+  <div class="painel" id="painel" hidden>
+    <div class="painel__luz" aria-hidden="true">
+      <img data-k="bruder" src="fotos/menu/bruder.webp" alt="" class="ativa">
+      <img data-k="nuvem" src="fotos/menu/nuvem.webp" alt="">
+      <img data-k="puffy" src="fotos/menu/puffy.webp" alt="">
+      <img data-k="mellow" src="fotos/menu/mellow.webp" alt="">
+      <img data-k="polis" src="fotos/menu/polis.webp" alt="">
+      <img data-k="vento" src="fotos/menu/vento.webp" alt="">
+    </div>
+    <div class="painel__dentro">
+      <p class="painel__rotulo" style="--i:0">Luminárias</p>
+      <ul class="painel__nomes">
+        <li style="--i:1"><a class="painel__nome ativa" data-k="bruder" href="produto.html?p=bruder"><span class="nome nome--bruder">Bruder</span><span class="painel__preco">R$ 288 no pix</span></a></li>
+        <li style="--i:2"><a class="painel__nome" data-k="nuvem" href="produto.html?p=nuvem"><span class="nome nome--nuvem">Nuvem</span><span class="painel__preco">R$ 180 no pix</span></a></li>
+        <li style="--i:3"><a class="painel__nome" data-k="puffy" href="produto.html?p=puffy"><span class="nome nome--puffy">Puffy</span><span class="painel__preco">R$ 288 no pix</span></a></li>
+        <li style="--i:4"><a class="painel__nome" data-k="mellow" href="produto.html?p=mellow"><span class="nome nome--mellow">Mellow</span><span class="painel__preco">R$ 288 no pix</span></a></li>
+        <li style="--i:5"><a class="painel__nome" data-k="polis" href="produto.html?p=polis"><span class="nome nome--polis">Pólis</span><span class="painel__preco">R$ 180 no pix</span></a></li>
+        <li style="--i:6"><a class="painel__nome" data-k="vento" href="produto.html?p=vento"><span class="nome nome--vento">Vento</span><span class="painel__preco">R$ 180 no pix</span></a></li>
+      </ul>
+      <div class="painel__pe" style="--i:8">
+        <ul class="painel__secoes">
+          <li><a href="luminarias.html">Todas as luminárias</a></li>
+          <li><a href="sobre.html">Sobre a Dingut</a></li>
+          <li><a href="empresas.html">Para empresas</a></li>
+        </ul>
+        <ul class="painel__pequenos">
+          <li><a href="perguntas.html">Perguntas frequentes</a></li>
+          <li><a href="envio.html">Envio e prazos</a></li>
+          <li><a href="garantia.html">Garantia e trocas</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+      <ul class="painel__conta" style="--i:9">
+        <li><a href="conta.html">Minha conta</a></li>
+        <li><a href="https://instagram.com/dingut.br" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://wa.me/5518991571135" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="privacidade.html">Política de privacidade</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- Menu do celular: tela cheia (fora do cabeçalho: o desfoque dele prenderia a gaveta) -->
+<div class="gaveta" id="gaveta" hidden>
+  <div class="gaveta__luz" aria-hidden="true">
+    <img data-k="bruder" src="fotos/menu/bruder.webp" alt="" class="ativa">
+    <img data-k="nuvem" src="fotos/menu/nuvem.webp" alt="">
+    <img data-k="puffy" src="fotos/menu/puffy.webp" alt="">
+    <img data-k="mellow" src="fotos/menu/mellow.webp" alt="">
+    <img data-k="polis" src="fotos/menu/polis.webp" alt="">
+    <img data-k="vento" src="fotos/menu/vento.webp" alt="">
+  </div>
+  <nav class="gaveta__dentro" aria-label="Menu">
+    <p class="gaveta__rotulo" style="--i:0">Luminárias</p>
+    <ul class="gaveta__nomes">
+      <li style="--i:1"><a class="gaveta__nome ativa" data-k="bruder" href="produto.html?p=bruder"><span class="nome nome--bruder">Bruder</span><span class="gaveta__preco">R$ 288 no pix</span></a></li>
+      <li style="--i:2"><a class="gaveta__nome" data-k="nuvem" href="produto.html?p=nuvem"><span class="nome nome--nuvem">Nuvem</span><span class="gaveta__preco">R$ 180 no pix</span></a></li>
+      <li style="--i:3"><a class="gaveta__nome" data-k="puffy" href="produto.html?p=puffy"><span class="nome nome--puffy">Puffy</span><span class="gaveta__preco">R$ 288 no pix</span></a></li>
+      <li style="--i:4"><a class="gaveta__nome" data-k="mellow" href="produto.html?p=mellow"><span class="nome nome--mellow">Mellow</span><span class="gaveta__preco">R$ 288 no pix</span></a></li>
+      <li style="--i:5"><a class="gaveta__nome" data-k="polis" href="produto.html?p=polis"><span class="nome nome--polis">Pólis</span><span class="gaveta__preco">R$ 180 no pix</span></a></li>
+      <li style="--i:6"><a class="gaveta__nome" data-k="vento" href="produto.html?p=vento"><span class="nome nome--vento">Vento</span><span class="gaveta__preco">R$ 180 no pix</span></a></li>
+    </ul>
+    <ul class="gaveta__secoes" style="--i:8">
+      <li><a href="luminarias.html">Todas as luminárias</a></li>
+      <li><a href="sobre.html">Sobre a Dingut</a></li>
+      <li><a href="empresas.html">Para empresas</a></li>
+    </ul>
+    <ul class="gaveta__pequenos" style="--i:9">
+      <li><a href="perguntas.html">Perguntas frequentes</a></li>
+      <li><a href="envio.html">Envio e prazos</a></li>
+      <li><a href="garantia.html">Garantia e trocas</a></li>
+      <li><a href="contato.html">Contato</a></li>
+      <li><a href="privacidade.html">Política de privacidade</a></li>
+    </ul>
+    <div class="gaveta__pe" style="--i:10">
+      <a href="conta.html">Minha conta</a>
+      <a href="https://instagram.com/dingut.br" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/5518991571135" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </nav>
+</div>
+<div class="veu" aria-hidden="true"></div>
+<!-- Busca: abre como o menu (círculo nascendo da lupa), na luz baixa; mostra as luminárias e as páginas que combinam com o que se digita -->
+<div class="busca" id="busca" role="dialog" aria-label="Buscar" hidden>
+  <form class="busca__forma" action="busca.html" method="get" role="search">
+    <svg class="busca__lupa" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input class="busca__campo" id="busca-campo" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="O que você procura?" aria-label="O que você procura?">
+    <button class="busca__limpar" type="button" aria-label="Limpar" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="busca__fechar" type="button" aria-label="Fechar a busca">Fechar</button>
+  </form>
+  <div class="busca__corpo">
+    <p class="busca__rotulo busca__rotulo--pecas">Luminárias</p>
+    <ul class="busca__pecas"></ul>
+    <p class="busca__rotulo busca__rotulo--paginas" hidden>Páginas</p>
+    <ul class="busca__paginas"></ul>
+    <div class="busca__nada" hidden>
+      <p class="busca__nada-frase">Nada por aqui com <span></span>.</p>
+      <p class="busca__nada-apoio">Tente o nome de uma luminária, uma cor (vermelha, verde…) ou "mini".</p>
+    </div>
+    <a class="busca__tudo" href="busca.html" hidden>Ver todos os resultados</a>
+  </div>
+</div>
+
+<!-- Sacola: as mesmas informações da sacola oficial (régua do Leve 2, itens, sugestões, frete, cupom, descontos, total no pix, parcelas, finalizar), na luz baixa -->
+<aside class="sacola" id="sacola" aria-label="Sua sacola" hidden>
+  <div class="sacola__topo">
+    <h2 class="sacola__titulo">Sua sacola <span class="sacola__qtd"></span></h2>
+    <button class="sacola__fechar" aria-label="Fechar a sacola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <div class="sacola__rola">
+    <div class="regua">
+      <p class="regua__frase" aria-live="polite"></p>
+      <div class="regua__fio" aria-hidden="true"><b></b></div>
+      <div class="regua__pontas" aria-hidden="true"><span>1</span><span>2 luminárias</span></div>
+    </div>
+    <ul class="sacola__itens"></ul>
+    <div class="sacola__vazia" hidden>
+      <p class="sacola__vazia-frase">Sua sacola está vazia.</p>
+      <p class="sacola__vazia-apoio">Que tal acender uma luz baixa por aqui?</p>
+      <a class="botao" href="luminarias.html">Ver as luminárias</a>
+    </div>
+    <details class="aba" id="aba-frete">
+      <summary>Calcular frete <span class="aba__sinal" aria-hidden="true"></span></summary>
+      <form class="aba__corpo frete" novalidate>
+        <label class="campo"><span class="campo__rotulo">CEP</span><input id="sacola-cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></label>
+        <button class="aba__botao" type="submit">Calcular</button>
+        <a class="aba__ajuda" href="https://buscacepinter.correios.com.br/" target="_blank" rel="noopener">Não sei meu CEP</a>
+        <p class="aba__erro" hidden>Digite os 8 números do CEP.</p>
+        <ul class="frete__opcoes" hidden></ul>
+      </form>
+    </details>
+    <details class="aba" id="aba-cupom">
+      <summary>Cupom de desconto <span class="aba__sinal" aria-hidden="true"></span></summary>
+      <form class="aba__corpo cupom" novalidate>
+        <label class="campo"><span class="campo__rotulo">Código</span><input id="sacola-cupom" name="cupom" autocomplete="off" autocapitalize="characters" placeholder="Digite o cupom"></label>
+        <button class="aba__botao" type="submit">Aplicar</button>
+        <p class="aba__erro" hidden>Não encontramos esse cupom.</p>
+        <p class="cupom__ok" hidden><span></span> <button type="button" class="cupom__tirar">Excluir cupom</button></p>
+      </form>
+    </details>
+  </div>
+  <div class="sacola__pe">
+    <details class="resumo" open>
+      <summary class="resumo__abre">Descontos e frete <span class="aba__sinal" aria-hidden="true"></span></summary>
+    <dl class="contas">
+      <div><dt>Subtotal (sem frete)</dt><dd class="c-sub"></dd></div>
+      <div class="c-linha-combo"><dt>5% OFF Combo</dt><dd class="c-combo desconto"></dd></div>
+      <div class="c-linha-cupom"><dt>Desconto do cupom</dt><dd class="c-cupom desconto"></dd></div>
+      <div class="c-linha-pix"><dt>Desconto do pix</dt><dd class="c-pix desconto"></dd></div>
+      <div><dt>Frete</dt><dd class="c-frete"></dd></div>
+    </dl>
+    </details>
+    <div class="total">
+      <p class="total__rotulo">Total no pix</p>
+      <p class="total__valor"><strong class="c-total-pix"></strong><span class="total__selo">−10% no pix</span></p>
+      <p class="total__parcelas">ou <span class="c-total"></span> em 4x de <b class="c-parcela"></b> sem juros</p>
+    </div>
+    <a class="sacola__finalizar" href="carrinho.html">Finalizar compra</a>
+    <button class="sacola__continuar" type="button">Continuar vendo</button>
+  </div>
+</aside>
+
+
+<main class="nf luz-pe">
+  <div>
+    <h1 class="nf-titulo">Esta página não existe</h1>
+    <p class="nf-frase">O link pode ter mudado ou ter um erro de digitação. Busque o que procura ou siga por um dos caminhos abaixo.</p>
+    <form class="nf-busca" action="busca.html" method="get" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="O que você procura?" aria-label="O que você procura?">
+      <button type="submit">Buscar</button>
+    </form>
+    <div class="nf-botoes">
+      <a class="fim__botao" href="index.html">Ir para o início</a>
+      <a class="botao" href="luminarias.html">Ver as luminárias</a>
+    </div>
+  </div>
+  <figure class="nf-luz">
+    <a class="nf-luz__foto js-nf-link" href="luminarias.html"><img class="js-nf-foto" src="fotos/todas/nuvem/capa.webp" alt=""></a>
+    <figcaption><a class="nome nf-luz__nome js-nf-nome" href="luminarias.html"></a></figcaption>
+  </figure>
+  <span class="fim__horizonte" aria-hidden="true"></span>
+</main>
+
+<footer class="rodape">
+  <div class="rodape__topo">
+    <p class="rodape__frase">Luz baixa, conversa longa.<small>Luminárias de mesa desenhadas parte a parte, em Presidente Prudente, por dois irmãos.</small></p>
+    <div>
+      <h3>Luminárias</h3>
+      <ul><li><a href="produto.html?p=bruder">Bruder</a></li><li><a href="produto.html?p=nuvem">Nuvem</a></li><li><a href="produto.html?p=puffy">Puffy</a></li><li><a href="produto.html?p=mellow">Mellow</a></li><li><a href="produto.html?p=polis">Pólis</a></li><li><a href="produto.html?p=vento">Vento</a></li></ul>
+    </div>
+    <div>
+      <h3>Ajuda</h3>
+      <ul><li><a href="envio.html">Envio e prazos</a></li><li><a href="garantia.html">Garantia</a></li><li><a href="perguntas.html">Dúvidas</a></li><li><a href="contato.html">Contato</a></li></ul>
+    </div>
+    <div>
+      <h3>Dingut</h3>
+      <ul><li><a href="sobre.html">A Dingut</a></li><li><a href="empresas.html">Para empresas</a></li><li><a href="#">Instagram</a></li><li><a href="conta.html">Entrar</a></li></ul>
+    </div>
+  </div>
+  <div class="rodape__marca" role="img" aria-label="Dingut"></div>
+  <div class="rodape__pe"><span>© 2026 Dingut</span><span>Presidente Prudente, SP</span><span>10% de desconto no pix</span></div>
+</footer>
+
+<script>
+
+  // Quem está navegando pelo teclado (só aí o foco muda de lugar sozinho ao abrir e fechar janelas)
+  addEventListener('keydown', function (e) { if (e.key === 'Tab') window.dgTeclado = true; });
+  addEventListener('pointerdown', function () { window.dgTeclado = false; });
+
+  // Busca (protótipo): filtra as luminárias e as páginas enquanto se digita; Enter leva aos resultados (busca.html)
+  (function () {
+    var L = 'https://dingut.com.br';
+    var PECAS = [
+      { k: 'bruder', n: 'Bruder', p: 'R$ 288 no pix', t: 'grande anéis anel frisos irmão base vermelha vermelho' },
+      { k: 'nuvem', n: 'Nuvem', p: 'R$ 180 no pix', t: 'mini linhas curvas nuvem base azul-escura azul escuro' },
+      { k: 'puffy', n: 'Puffy', p: 'R$ 288 no pix', t: 'grande bolhas linhas base amarela amarelo' },
+      { k: 'mellow', n: 'Mellow', p: 'R$ 288 no pix', t: 'grande bolhas lisa macia base verde' },
+      { k: 'polis', n: 'Pólis', p: 'R$ 180 no pix', t: 'mini cilindro caneluras coluna base preta preto' },
+      { k: 'vento', n: 'Vento', p: 'R$ 180 no pix', t: 'mini tecido torcido quadrada base bege' }
+    ];
+    PECAS.forEach(function (p) { p.t += ' luminaria luminarias abajur lampada mesa'; });   // jeitos comuns de procurar
+    var CORES = 'vermelha vermelho azul azul-escura bege preta preto amarela amarelo verde cor cores base';
+    var PAGINAS = [
+      ['Todas as luminárias', '/produtos/', 'luminarias produtos todas catalogo loja'],
+      ['Sobre a Dingut', '/sobre-a-dingut/', 'sobre dingut historia quem somos irmaos'],
+      ['Perguntas frequentes', '/perguntas-frequentes/', 'perguntas duvidas faq ajuda lampada'],
+      ['Envio e prazos', '/envio-e-prazos/', 'envio frete prazo entrega correios retirada'],
+      ['Garantia e trocas', '/garantia-trocas-e-devolucoes/', 'garantia troca devolucao defeito'],
+      ['Para empresas', '/para-empresas/', 'empresas empresa atacado quantidade revenda escritorio clinica decorado'],
+      ['Contato', '/contato/', 'contato whatsapp email falar'],
+      ['Política de privacidade', '/politica-de-privacidade/', 'privacidade dados cookies'],
+      ['Minha conta', '/account/login/', 'conta login entrar pedido acompanhar']
+    ];
+    var b = document.getElementById('busca'), campo = document.getElementById('busca-campo'), lupa = document.querySelector('.topo__busca'), topo = document.getElementById('topo'), corpo = document.body;
+    var sem = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+    var marca = function (nome, q) { if (!q) return nome; var i = sem(nome).indexOf(q); return i < 0 ? nome : nome.slice(0, i) + '<mark>' + nome.slice(i, i + q.length) + '</mark>' + nome.slice(i + q.length); };
+    function filtra() {
+      var q = sem(campo.value.trim()), palavras = q.split(/\s+/).filter(Boolean);
+      var bate = function (texto) { return palavras.every(function (w) { return sem(texto).indexOf(w) >= 0; }); };
+      var pecas = q ? PECAS.filter(function (p) { return bate(p.n + ' ' + p.t + (palavras.some(function (w) { return CORES.indexOf(w) >= 0; }) ? '' : '')); }) : PECAS;
+      // uma cor sozinha mostra todas (toda peça tem as seis cores de base)
+      if (q && palavras.every(function (w) { return sem(CORES).indexOf(w) >= 0; })) pecas = PECAS;
+      var paginas = q ? PAGINAS.filter(function (p) { return bate(p[0] + ' ' + p[2]); }) : [];
+      b.querySelector('.busca__pecas').innerHTML = pecas.map(function (p, i) {
+        return '<li style="--i:' + i + '"><a class="busca__peca" href="produto.html?p=' + p.k + '">' +
+          '<span class="nome nome--' + p.k + '">' + p.n + '</span><span class="busca__peca-info">' + p.p + '</span></a></li>';
+      }).join('');
+      b.querySelector('.busca__rotulo--pecas').hidden = !pecas.length;
+      b.querySelector('.busca__rotulo--paginas').hidden = !paginas.length;
+      b.querySelector('.busca__paginas').innerHTML = paginas.map(function (p) { return '<li><a href="' + L + p[1] + '">' + marca(p[0], q) + '</a></li>'; }).join('');
+      var nada = q && !pecas.length && !paginas.length;
+      b.querySelector('.busca__nada').hidden = !nada; b.querySelector('.busca__nada span').textContent = '"' + campo.value.trim() + '"';
+      var tudo = b.querySelector('.busca__tudo'); tudo.hidden = !q; tudo.href = 'busca.html?q=' + encodeURIComponent(campo.value.trim());
+      b.querySelector('.busca__limpar').hidden = !q; b.classList.toggle('busca--digitando', !!q);
+    }
+    campo.addEventListener('input', filtra);
+    b.querySelector('.busca__limpar').addEventListener('click', function () { campo.value = ''; filtra(); campo.focus(); });
+    function abre() {
+      var r = lupa.getBoundingClientRect(), fim = Math.max(0, topo.getBoundingClientRect().bottom);
+      b.style.setProperty('--bt', fim + 'px'); b.style.setProperty('--bx', (r.left + r.width / 2) + 'px'); b.style.setProperty('--by', (r.top + r.height / 2 - fim) + 'px');
+      b.hidden = false; filtra();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.add('aberta'); }); });
+      corpo.classList.add('busca-aberta', 'menu-aberto'); lupa.setAttribute('aria-expanded', 'true');
+      campo.focus({ preventScroll: true });   // o teclado do celular já sobe junto
+    }
+    function fecha() {
+      if (b.hidden) return;
+      b.classList.remove('aberta'); corpo.classList.remove('busca-aberta', 'menu-aberto'); lupa.setAttribute('aria-expanded', 'false');
+      clearTimeout(b._t); b._t = setTimeout(function () { b.hidden = true; }, 850); campo.blur();
+    }
+    lupa.addEventListener('click', function () { b.hidden || !b.classList.contains('aberta') ? abre() : fecha(); });
+    b.querySelector('.busca__fechar').addEventListener('click', fecha);
+    document.querySelector('.veu').addEventListener('click', fecha);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecha(); });
+  })();
+
+  // Sacola (protótipo): começa com uma Bruder vermelha; tudo se refaz como na sacola oficial
+  (function () {
+    var PECAS = {
+      bruder: { nome: 'Bruder', preco: 320 }, puffy: { nome: 'Puffy', preco: 320 }, mellow: { nome: 'Mellow', preco: 320 },
+      nuvem: { nome: 'Nuvem', preco: 200 }, polis: { nome: 'Pólis', preco: 200 }, vento: { nome: 'Vento', preco: 200 }
+    };
+    var CRIA = { bruder: 'vermelho', nuvem: 'azul-escuro', vento: 'bege', polis: 'preto', puffy: 'amarelo', mellow: 'verde' };   // a cor dos criadores de cada peça (pronta entrega)
+    var CORF = { 'azul-escuro': ['azul-escura', '#26365a'], vermelho: ['vermelha', '#9a2a24'], bege: ['bege', '#c8b596'], preto: ['preta', '#2b2927'], amarelo: ['amarela', '#c9962e'], verde: ['verde', '#3f5a43'] };   // no feminino (base vermelha)
+    var CUPONS = { BEMVINDO: 0.05 };
+    var itens = [{ k: 'bruder', cor: 'vermelho', q: 1 }], cupom = null, frete = null, cepOk = false;
+    // a sacola é lembrada entre as páginas (o carrinho.html lê e muda a mesma lista)
+    function le() { try { var g = JSON.parse(localStorage.getItem('dg-sacola')); if (g && Array.isArray(g.itens)) { itens = g.itens; cupom = g.cupom || null; } } catch (e) {} }
+    function guarda() { try { localStorage.setItem('dg-sacola', JSON.stringify({ itens: itens, cupom: cupom })); } catch (e) {} }
+    le();
+    var s = document.getElementById('sacola'), corpo = document.body, botao = document.querySelector('.topo__sacola'), veu = document.querySelector('.veu');
+    var reais = function (v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+    var $ = function (q) { return s.querySelector(q); };
+    function qtdTotal() { return itens.reduce(function (a, i) { return a + i.q; }, 0); }
+    function desenha() {
+      var n = qtdTotal(), sub = itens.reduce(function (a, i) { return a + PECAS[i.k].preco * i.q; }, 0);
+      var combo = n >= 2 ? sub * 0.05 : 0, base = sub - combo, desc = cupom ? base * CUPONS[cupom] : 0, pecas = base - desc;
+      var fr = n >= 2 ? 0 : (frete ? frete.v : null), pix = pecas * 0.10, total = pecas + (fr || 0), totalPix = pecas - pix + (fr || 0);
+      s.classList.toggle('sacola--vazia', !n);
+      $('.sacola__vazia').hidden = !!n;
+      $('.sacola__qtd').textContent = n ? '(' + n + (n > 1 ? ' peças)' : ' peça)') : '';
+      document.querySelector('.topo__conta').textContent = n || '';
+      var frase = n >= 2 ? '<b>Frete grátis</b> e 5% de desconto nesta compra.' : 'Falta <b>1 luminária</b> para 5% de desconto e frete grátis.';
+      $('.regua__frase').innerHTML = frase;
+      $('.regua').style.setProperty('--cheio', Math.min(1, n / 2)); $('.regua').classList.toggle('regua--cheia', n >= 2);
+      $('.sacola__itens').innerHTML = itens.map(function (i, x) {
+        var p = PECAS[i.k], cor = i.cor || CRIA[i.k], c = CORF[cor], pronta = cor === CRIA[i.k];
+        return '<li class="item"><a class="item__foto" href="https://dingut.com.br/produtos/' + i.k + '/"><img src="' + (pronta ? 'fotos/menu/' + i.k + '.webp' : 'fotos/todas/' + i.k + '/' + cor + '-5.webp') + '" alt=""></a>' +
+          '<div><a class="nome nome--' + i.k + ' item__nome" href="https://dingut.com.br/produtos/' + i.k + '/">' + p.nome + '</a>' +
+          '<p class="item__cor"><i style="--c:' + c[1] + '"></i>Base ' + c[0] + '</p><p class="item__prazo">' + (pronta ? 'Pronta entrega' : 'Pré-venda, sai até 7 de dez.') + '</p>' +
+          '<div class="qtd"><button type="button" data-menos="' + x + '" aria-label="Tirar uma">−</button><span>' + i.q + '</span><button type="button" data-mais="' + x + '" aria-label="Pôr mais uma">+</button></div></div>' +
+          '<div class="item__direita"><div><p class="item__preco">' + reais(p.preco * i.q) + '</p><p class="item__pix">' + reais(p.preco * i.q * 0.9) + ' no pix</p></div>' +
+          '<button type="button" class="item__tirar" data-tirar="' + x + '">Remover</button></div></li>';
+      }).join('');
+      $('.c-sub').textContent = reais(sub);
+      $('.c-linha-combo').hidden = !combo; $('.c-combo').textContent = '−' + reais(combo);
+      $('.c-linha-cupom').hidden = !desc; $('.c-cupom').textContent = '−' + reais(desc);
+      $('.c-linha-pix').hidden = !pix; $('.c-pix').textContent = '−' + reais(pix);
+      $('.c-frete').textContent = n >= 2 ? 'Grátis' : (frete ? (frete.v ? reais(frete.v) : 'Grátis') : 'Calcule para ver');
+      $('.c-total-pix').textContent = reais(totalPix); $('.c-total').textContent = reais(total); $('.c-parcela').textContent = reais(total / 4);
+      // com 2 luminárias o frete fica grátis também nas opções
+      s.querySelectorAll('.frete__opcoes [data-v]').forEach(function (e) { var v = +e.dataset.v; e.textContent = n >= 2 || !v ? 'Grátis' : reais(v); });
+      guarda();
+    }
+    s.addEventListener('click', function (e) {
+      var d = e.target.dataset;
+      if (d.mais) { itens[+d.mais].q++; desenha(); }
+      else if (d.menos) { var i = itens[+d.menos]; if (--i.q < 1) itens.splice(+d.menos, 1); desenha(); }
+      else if (d.tirar) { itens.splice(+d.tirar, 1); desenha(); }
+    });
+    // frete (valores de exemplo do protótipo; na loja vêm do Nuvem Envio)
+    $('.frete').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var cep = $('#sacola-cep').value.replace(/\D/g, ''), erro = $('.frete .aba__erro'), lista = $('.frete__opcoes');
+      if (cep.length !== 8) { erro.hidden = false; lista.hidden = true; return; }
+      erro.hidden = true; $('#sacola-cep').value = cep.slice(0, 5) + '-' + cep.slice(5);
+      var ops = [['pac', 'Nuvem Envio Econômico', 'de 5 a 8 dias úteis', 32.9], ['sedex', 'Nuvem Envio Expresso', 'de 2 a 4 dias úteis', 48.9], ['retira', 'Retirar em Presidente Prudente', 'a combinar com a gente', 0]];
+      lista.innerHTML = ops.map(function (o, i) { return '<li><label><input type="radio" name="envio" value="' + o[0] + '"' + (i === 0 ? ' checked' : '') + ' data-preco="' + o[3] + '"><span>' + o[1] + '<small>' + o[2] + '</small></span><span data-v="' + o[3] + '"></span></label></li>'; }).join('');
+      lista.hidden = false; frete = { v: ops[0][3] };
+      lista.querySelectorAll('input').forEach(function (r) { r.addEventListener('change', function () { frete = { v: +r.dataset.preco }; desenha(); }); });
+      desenha();
+    });
+    $('#sacola-cep').addEventListener('input', function (e) { var v = e.target.value.replace(/\D/g, '').slice(0, 8); e.target.value = v.length > 5 ? v.slice(0, 5) + '-' + v.slice(5) : v; });
+    // cupom (no protótipo vale o BEMVINDO, o cupom de primeira compra da loja)
+    $('.cupom').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var c = $('#sacola-cupom').value.trim().toUpperCase(), erro = $('.cupom .aba__erro'), ok = $('.cupom__ok');
+      if (!CUPONS[c]) { erro.hidden = false; return; }
+      cupom = c; erro.hidden = true; ok.hidden = false; ok.querySelector('span').textContent = c + ' aplicado: ' + Math.round(CUPONS[c] * 100) + '% de desconto.'; desenha();
+    });
+    $('.cupom__tirar').addEventListener('click', function () { cupom = null; $('.cupom__ok').hidden = true; $('#sacola-cupom').value = ''; desenha(); });
+    // abrir e fechar (círculo nascendo do ícone da sacola)
+    function abre() {
+      var r = botao.getBoundingClientRect(), sr = { left: innerWidth - s.offsetWidth };
+      s.hidden = false; s.style.setProperty('--sx', (r.left + r.width / 2 - Math.max(0, innerWidth - Math.min(460, innerWidth))) + 'px'); s.style.setProperty('--sy', (r.top + r.height / 2) + 'px');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { s.classList.add('aberta'); }); });
+      corpo.classList.add('sacola-aberta', 'menu-aberto'); botao.setAttribute('aria-expanded', 'true');
+      if (window.dgTeclado) setTimeout(function () { $('.sacola__fechar').focus({ preventScroll: true }); }, 500);
+    }
+    function fecha() {
+      if (s.hidden) return;
+      s.classList.remove('aberta'); corpo.classList.remove('sacola-aberta', 'menu-aberto'); botao.setAttribute('aria-expanded', 'false');
+      clearTimeout(s._t); s._t = setTimeout(function () { s.hidden = true; }, 850); if (window.dgTeclado) botao.focus({ preventScroll: true });
+    }
+    botao.addEventListener('click', function () { s.hidden || !s.classList.contains('aberta') ? abre() : fecha(); });
+    $('.sacola__fechar').addEventListener('click', fecha); $('.sacola__continuar').addEventListener('click', fecha);
+    veu.addEventListener('click', fecha);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecha(); });
+    // outras páginas (a da peça) põem luminárias aqui: dgSacola.poe([{ k: 'bruder', cor: 'vermelho' }, ...])
+    window.dgSacola = { poe: function (lista) {
+      lista.forEach(function (n) { var i = itens.find(function (x) { return x.k === n.k && (x.cor || CRIA[x.k]) === n.cor; }); if (i) i.q++; else itens.push({ k: n.k, cor: n.cor, q: 1 }); });
+      desenha(); abre();
+    }, recarrega: function () { le(); desenha(); } };
+    if (matchMedia('(max-width: 820px)').matches) $('.resumo').open = false;
+    desenha();
+  })();
+  // Frases que trocam uma por vez (faixa A e pílula C)
+  (function () {
+    var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-giro]').forEach(function (g) {
+      var s = g.querySelectorAll('span'), i = 0;
+      setInterval(function () {
+        var ant = s[i]; i = (i + 1) % s.length;
+        ant.classList.remove('ativa'); ant.classList.add('saindo');
+        s[i].classList.remove('saindo'); s[i].classList.add('ativa');
+        setTimeout(function () { ant.classList.remove('saindo'); }, 750);
+      }, calmo ? 6000 : 4200);
+    });
+  })();
+
+  // Menus (protótipo): painel das luminárias no computador, gaveta de tela cheia no celular
+  (function () {
+    var corpo = document.body, topo = document.getElementById('topo'), painel = document.getElementById('painel'),
+        gaveta = document.getElementById('gaveta'), botaoPainel = topo.querySelector('.topo__abrir'), largo = matchMedia('(min-width: 821px)'),
+        botaoGaveta = topo.querySelector('.topo__abrir'), veu = document.querySelector('.veu'), espera = null;
+    function abre(el, botao, classe) {
+      clearTimeout(el._fecha); el.hidden = false;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add(classe); }); });
+      botao.setAttribute('aria-expanded', 'true'); corpo.classList.add('menu-aberto');
+    }
+    function fecha(el, botao, classe) {
+      if (el.hidden) return;
+      el.classList.remove(classe); botao.setAttribute('aria-expanded', 'false'); corpo.classList.remove('menu-aberto');
+      el._fecha = setTimeout(function () { el.hidden = true; }, 900);
+    }
+    // computador: abre ao clicar ou ao parar o mouse em "Luminárias"; fecha ao sair do cabeçalho
+    function abrePainel() {
+      var r = botaoPainel.getBoundingClientRect(), fim = topo.getBoundingClientRect().bottom;
+      painel.style.setProperty('--cx', (r.left + r.width / 2) + 'px'); painel.style.setProperty('--cy', (r.top + r.height / 2 - fim) + 'px');
+      abre(painel, botaoPainel, 'aberto');
+    }
+    // nomes do painel: acendem um por um; o mouse num nome acende ele na hora e para a sequência
+    (function () {
+      var nomesP = painel.querySelectorAll('.painel__nome'), luzesP = painel.querySelectorAll('.painel__luz img'), vezP = 0, cicloP = null;
+      var calmoP = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function acendeP(n) { vezP = n; nomesP.forEach(function (x, k) { x.classList.toggle('ativa', k === n); }); luzesP.forEach(function (f) { f.classList.toggle('ativa', f.dataset.k === nomesP[n].dataset.k); }); }
+      nomesP.forEach(function (x, k) { ['mouseenter', 'focus'].forEach(function (ev) { x.addEventListener(ev, function () { clearInterval(cicloP); cicloP = null; acendeP(k); }); }); });
+      painel.addEventListener('transitionend', function (e) {
+        if (e.target !== painel || e.propertyName !== 'clip-path') return;
+        if (painel.classList.contains('aberto') && !cicloP && !calmoP) cicloP = setInterval(function () { acendeP((vezP + 1) % nomesP.length); }, 1900);
+        if (!painel.classList.contains('aberto')) { clearInterval(cicloP); cicloP = null; acendeP(0); }
+      });
+    })();
+    // celular: hambúrguer abre e fecha a gaveta
+    botaoGaveta.addEventListener('click', function () {
+      if (largo.matches) { painel.hidden || !painel.classList.contains('aberto') ? (abrePainel(), botaoGaveta.setAttribute('aria-label', 'Fechar menu')) : (fecha(painel, botaoPainel, 'aberto'), botaoGaveta.setAttribute('aria-label', 'Abrir menu')); return; }
+      gaveta.style.setProperty('--topo-fim', Math.max(0, topo.getBoundingClientRect().bottom) + 'px');
+      if (gaveta.classList.contains('aberta')) { fecha(gaveta, botaoGaveta, 'aberta'); corpo.classList.remove('menu-celular'); botaoGaveta.setAttribute('aria-label', 'Abrir menu'); }
+      else {
+        var r = botaoGaveta.getBoundingClientRect(), fim = Math.max(0, topo.getBoundingClientRect().bottom);
+        gaveta.style.setProperty('--cx', (r.left + r.width / 2) + 'px'); gaveta.style.setProperty('--cy', (r.top + r.height / 2 - fim) + 'px');
+        abre(gaveta, botaoGaveta, 'aberta'); corpo.classList.add('menu-celular'); botaoGaveta.setAttribute('aria-label', 'Fechar menu');
+      }
+    });
+    // nomes que acendem um por um; tocar (ou passar o dedo) num nome acende ele e para a sequência
+    var nomes = gaveta.querySelectorAll('.gaveta__nome'), luzes = gaveta.querySelectorAll('.gaveta__luz img'), vez = 0, ciclo = null;
+    var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function acende(n) {
+      vez = n;
+      nomes.forEach(function (x, k) { x.classList.toggle('ativa', k === n); });
+      luzes.forEach(function (f) { f.classList.toggle('ativa', f.dataset.k === nomes[n].dataset.k); });
+    }
+    function para() { clearInterval(ciclo); ciclo = null; }
+    nomes.forEach(function (x, k) {
+      ['touchstart', 'mouseenter', 'focus'].forEach(function (ev) { x.addEventListener(ev, function () { para(); acende(k); }, { passive: true }); });
+    });
+    gaveta.addEventListener('transitionend', function (e) {
+      if (e.target !== gaveta || e.propertyName !== 'clip-path') return;
+      if (gaveta.classList.contains('aberta') && !ciclo && !calmo) ciclo = setInterval(function () { acende((vez + 1) % nomes.length); }, 1900);
+      if (!gaveta.classList.contains('aberta')) { para(); acende(0); }
+    });
+    // véu, Esc e links fecham tudo
+    function fechaTudo() { fecha(painel, botaoPainel, 'aberto'); fecha(gaveta, botaoGaveta, 'aberta'); corpo.classList.remove('menu-celular'); botaoGaveta.setAttribute('aria-label', 'Abrir menu'); }
+    veu.addEventListener('click', fechaTudo);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaTudo(); });
+    document.querySelectorAll('.painel a, .gaveta a').forEach(function (a) { a.addEventListener('click', fechaTudo); });
+  })();
+
+  // Não encontrada: sorteia uma luminária, que acende logo depois de a página abrir
+  (function () {
+    var m = document.querySelector('.nf'); if (!m) return;
+    var PECAS = [['bruder', 'Bruder'], ['nuvem', 'Nuvem'], ['puffy', 'Puffy'], ['mellow', 'Mellow'], ['polis', 'Pólis'], ['vento', 'Vento']];
+    var p = PECAS[Math.floor(Math.random() * PECAS.length)], img = m.querySelector('.js-nf-foto'), nome = m.querySelector('.js-nf-nome');
+    img.src = 'fotos/todas/' + p[0] + '/capa.webp'; img.alt = p[1] + ' acesa';
+    nome.textContent = p[1]; nome.classList.add('nome--' + p[0]);
+    m.querySelector('.js-nf-link').href = nome.href = 'produto.html?p=' + p[0];
+    var acende = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add('nf--acesa'); }); }); };
+    if (img.complete) acende(); else { img.addEventListener('load', acende); img.addEventListener('error', acende); }
+  })();
+</script>
+
+</body>
+</html>

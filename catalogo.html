@@ -1071,7 +1071,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var COR = {}; CORES.forEach(function (c) { COR[c[0]] = { nome: c[1], fem: c[2], hex: c[3] }; });
     var PADRAO = { linha: 'Linha Padrão', lampada: '12 W', peso: '565 g' }, MINI = { linha: 'Linha Mini', lampada: '9 W', peso: '380 g' };
     var junta = function (a, b) { var o = {}; [a, b].forEach(function (x) { for (var i in x) o[i] = x[i]; }); return o; };
-    // reais: "arquivo|enquadramento" (o enquadramento é opcional, em object-position); fotos que a página da luminária já usa (banner, Bom saber, cenas), sem repetir; a Bruder só com base vermelha
+    // a Vento fica só com as fotos de estúdio (Gabriel, 02/12); reais: "arquivo|enquadramento" (o enquadramento é opcional, em object-position); fotos que a página da luminária já usa (banner, Bom saber, cenas), sem repetir; a Bruder só com base vermelha
     var PECAS = {
       bruder: junta(PADRAO, { n: 'Bruder', cria: 'vermelho', chapeu: 'Irmão, em alemão', alt: '23,7 cm', larg: '19 cm', base: '11,4 cm',
         frase: 'Desenhada a partir dos balões de papel japoneses, com frisos de cima a baixo. O nome é "irmão" em alemão, como os dois que a desenharam.',
@@ -1090,7 +1090,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         reais: ['DSC05639.jpg', 'fotos/editadas/polis-mesa.jpg', 'DSC06202.jpg', 'DSC05501.jpg'] }),
       vento: junta(MINI, { n: 'Vento', cria: 'bege', chapeu: 'Dobras de tecido', alt: '20 cm', larg: '14,4 cm (quadrado)', base: '8,4 cm',
         frase: 'A mais delicada das luminárias, com dobras como as de um tecido levado pelo vento.',
-        reais: ['DSC05621.jpg', 'DSC05612.jpg', 'DSC05617.jpg', 'DSC05603.jpg'] })
+        reais: [] })
     };
     var ORDEM = ['bruder', 'nuvem', 'puffy', 'mellow', 'polis', 'vento'];
     var VISTAS = ['1', '5', '3', '6'];   // as 4 fotos de estúdio de cada cor, na ordem da loja
